@@ -1,0 +1,297 @@
+<!doctype html>
+<html lang="zh-Hant" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <!-- GSAP 由 prepare-composition.py 從 node_modules 複製（不走 CDN） -->
+    <script src="vendor/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Noto Sans TC"; font-weight: 400; src: url("fonts/NotoSansTC-Regular.otf"); }
+      @font-face { font-family: "Noto Sans TC"; font-weight: 700; src: url("fonts/NotoSansTC-Bold.otf"); }
+      @font-face { font-family: "Noto Sans TC"; font-weight: 900; src: url("fonts/NotoSansTC-Black.otf"); }
+      @font-face { font-family: "Noto Color Emoji"; src: url("fonts/NotoColorEmoji.ttf"); }
+
+      /* 配色：brands/banana-dailylife/brand.md */
+      :root {
+        --bg: #1e2a4a; --ink: #fff8e7; --hi: #ffffff; --muted: #b9beda;
+        --r1: #ff5a5f; --r2: #3fd6c6; --r3: #ffe14d; --r4: #a996ff;
+        --soft: rgba(255, 248, 231, 0.1);
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+      body { font-family: "Noto Sans TC", "Noto Color Emoji", sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+      #root { position: relative; width: 1080px; height: 1920px; background: var(--bg); overflow: hidden; }
+      .scene { position: absolute; inset: 0; }
+      .abs { position: absolute; }
+      .emo { font-family: "Noto Color Emoji", sans-serif; line-height: 1; }
+
+      .title { left: 65px; top: 210px; font-size: 108px; font-weight: 900; letter-spacing: 0.02em; line-height: 1.2; }
+      .pill {
+        display: inline-flex; align-items: center; gap: 12px; white-space: nowrap;
+        background: var(--hi); color: var(--bg); border-radius: 999px;
+        padding: 13px 37px; font-size: 44px; font-weight: 900; line-height: 1.2;
+      }
+      .badge {
+        width: 86px; height: 86px; border-radius: 50%; background: var(--hi); color: var(--bg);
+        display: grid; place-items: center; font-size: 64px; font-weight: 900; line-height: 1;
+      }
+      .card {
+        background: var(--soft); border-radius: 36px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 18px; text-align: center;
+      }
+      .ring { position: absolute; inset: -17px; border: 10px solid var(--hi); border-radius: 50px; }
+      .bubble {
+        background: var(--r1); color: var(--bg); border-radius: 40px; padding: 22px 44px;
+        font-size: 60px; font-weight: 900; line-height: 1.2; white-space: nowrap;
+      }
+      .row {
+        left: 65px; width: 950px; height: 210px; border-radius: 32px;
+        display: flex; align-items: center; justify-content: space-between; color: var(--bg); padding: 0 34px 0 40px;
+      }
+      .row .lab { display: flex; align-items: center; gap: 18px; font-size: 60px; font-weight: 900; white-space: nowrap; }
+      .row .lab .emo { font-size: 66px; }
+      .stamp { width: 58px; height: 58px; border-radius: 50%; border: 5px dashed rgba(30, 42, 74, 0.45); display: grid; place-items: center; position: relative; }
+      .stamp .on { position: absolute; inset: -5px; border-radius: 50%; background: var(--bg); display: grid; place-items: center; font-size: 34px; }
+
+      /* 字幕（無聲版放大一級：76px） */
+      #captions { position: absolute; left: 76px; right: 76px; top: 1375px; height: 205px; }
+      #captions p {
+        position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center;
+        text-align: center; font-size: 76px; font-weight: 700; line-height: 1.35; text-wrap: balance; opacity: 0;
+      }
+      #captions .kw { color: var(--r3); }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="35.03" data-width="1080" data-height="1920">
+
+      <audio id="voice" src="silent.m4a" data-start="0" data-duration="35.03" data-track-index="9" data-volume="1"></audio>
+
+      <!-- S1：開場標題卡（0–2.78） -->
+      <section id="g1" class="clip scene" data-start="0" data-duration="2.78" data-track-index="1">
+        <h1 class="abs title">洗澡一直<span style="color:var(--r3)">拖</span>？</h1>
+        <div id="s1-chip" class="abs card" style="left:330px;top:520px;width:420px;height:480px">
+          <span class="emo" style="font-size:210px">🛁</span>
+          <span style="font-size:64px;font-weight:900">洗澡</span>
+          <div id="s1-q" class="abs badge" style="right:-30px;top:-40px">?</div>
+        </div>
+      </section>
+
+      <!-- S2＋S3：以前催洗澡 → 變成小遊戲（2.78–11.76） -->
+      <section id="g2" class="clip scene" data-start="2.78" data-duration="8.98" data-track-index="1">
+        <div id="s2body" class="abs" data-layout-allow-overlap data-layout-allow-occlusion style="inset:0">
+          <div id="s2-then" class="abs pill" style="left:65px;top:220px;font-size:56px;padding:14px 48px">以前</div>
+          <div id="s2-kid" class="abs card" style="left:95px;top:380px;width:400px;height:460px">
+            <span style="position:relative;width:200px;height:200px">
+              <span id="s2-kid-a" class="abs emo" style="inset:0;font-size:200px">🧒</span>
+              <span id="s2-kid-b" class="abs emo" style="inset:0;font-size:200px">🙉</span>
+            </span>
+            <span id="s2-adhd" style="font-size:52px;font-weight:900">女兒・ADHD</span>
+          </div>
+          <div id="s2-clock" class="abs card" style="left:585px;top:380px;width:400px;height:460px">
+            <svg width="230" height="230" viewBox="0 0 230 230">
+              <circle cx="115" cy="115" r="100" fill="none" stroke="#fff8e7" stroke-width="16" />
+              <line x1="115" y1="115" x2="115" y2="62" stroke="#fff8e7" stroke-width="14" stroke-linecap="round" />
+              <line id="s2-hand" x1="115" y1="115" x2="115" y2="36" stroke="#ff5a5f" stroke-width="10" stroke-linecap="round" />
+              <circle cx="115" cy="115" r="12" fill="#fff8e7" />
+            </svg>
+            <span style="font-size:52px;font-weight:900">催好久</span>
+          </div>
+          <div id="b1" class="abs bubble" style="left:95px;top:900px">快去洗澡！</div>
+          <div id="b2" class="abs bubble" style="left:520px;top:1030px">快一點！</div>
+          <div id="b3" class="abs bubble" style="left:190px;top:1160px">我數到三！</div>
+        </div>
+        <div id="s3-card" class="abs" data-layout-allow-occlusion style="left:120px;top:560px;width:840px;height:400px;border-radius:48px;background:var(--r3);color:var(--bg);display:flex;align-items:center;justify-content:center;gap:30px">
+          <span class="emo" style="font-size:150px">🎮</span>
+          <span data-layout-allow-overlap style="font-size:92px;font-weight:900;line-height:1.2">洗澡<br />小遊戲</span>
+          <div id="s3-ring" class="ring" style="border-radius:62px"></div>
+        </div>
+      </section>
+
+      <!-- S4：3 步驟（11.76–20.51） -->
+      <section id="g4" class="clip scene" data-start="11.76" data-duration="8.75" data-track-index="1">
+        <h1 id="s4-title" class="abs title">3 步驟</h1>
+        <div id="row1" class="abs row" style="top:400px;background:var(--r3)">
+          <div class="lab">① <span class="emo">⏰</span>倒數計時</div>
+          <div id="s4-timer" style="position:relative;width:180px;height:180px">
+            <svg width="180" height="180" viewBox="0 0 180 180" style="transform:rotate(-90deg)">
+              <circle cx="90" cy="90" r="74" fill="#ffffff" stroke="rgba(30,42,74,0.25)" stroke-width="16" />
+              <circle id="s4-arc" cx="90" cy="90" r="74" fill="none" stroke="#3fd6c6" stroke-width="16" stroke-linecap="round" stroke-dasharray="465 465" stroke-dashoffset="0" />
+            </svg>
+            <span id="s4-num" class="abs" style="inset:0;display:grid;place-items:center;font-size:46px;font-weight:900;color:var(--bg);font-variant-numeric:tabular-nums">20:00</span>
+            <div id="s4-ring" class="ring" style="inset:-16px;border-radius:50%"></div>
+          </div>
+        </div>
+        <div id="row2" class="abs row" style="top:640px;background:var(--r2)">
+          <div class="lab">② <span class="emo">✅</span>時間內洗完</div>
+          <div id="s4-pts" class="pill" style="background:var(--bg);color:var(--ink);font-size:54px">+3 <span class="emo">⭐</span></div>
+        </div>
+        <div id="row3" class="abs row" style="top:880px;background:var(--r4)">
+          <div class="lab">③ <span class="emo">🎁</span>集滿換獎勵</div>
+          <div style="display:flex;gap:10px;align-items:center">
+            <div class="stamp"><div class="on emo">⭐</div></div>
+            <div class="stamp"><div class="on emo">⭐</div></div>
+            <div class="stamp"><div class="on emo">⭐</div></div>
+            <div class="stamp"><div class="on emo">⭐</div></div>
+            <div id="s4-gift" class="stamp"><div class="on emo">🎁</div></div>
+          </div>
+        </div>
+      </section>
+
+      <!-- S5：結果（20.51–25.76） -->
+      <section id="g5" class="clip scene" data-start="20.51" data-duration="5.25" data-track-index="1">
+        <h1 id="s5-title" class="abs title">結果</h1>
+        <div id="s5-a" class="abs card" style="left:95px;top:420px;width:400px;height:480px;background:var(--r1);color:var(--bg)">
+          <span class="emo" style="font-size:180px">🙉</span>
+          <span style="font-size:58px;font-weight:900">以前：拖</span>
+        </div>
+        <div id="s5-b" class="abs card" style="left:585px;top:420px;width:400px;height:480px;background:var(--r2);color:var(--bg)">
+          <span style="position:relative;width:180px;height:180px">
+            <span id="s5-run" class="abs emo" style="inset:0;font-size:180px">🏃</span>
+            <span id="s5-smile" class="abs emo" style="inset:0;font-size:180px">😄</span>
+          </span>
+          <span style="font-size:52px;font-weight:900;line-height:1.2">現在：<br />自己衝</span>
+          <div id="s5-ring" class="ring"></div>
+        </div>
+        <div id="s5-fast" class="abs" style="left:585px;top:950px;width:400px;text-align:center"><span class="pill" style="font-size:50px">很快洗完</span></div>
+      </section>
+
+      <!-- S6：結尾 CTA（25.76–35.03）；文字由 project.json 填入 -->
+      <section id="g6" class="clip scene" data-start="25.76" data-duration="9.27" data-track-index="1">
+        <div id="s6-name" class="abs" style="left:0;right:0;top:220px;text-align:center"><span class="pill" style="font-size:52px"><span class="emo">🍌</span> 香蕉</span></div>
+        <div id="s6-q" class="abs" data-cta="question" style="left:65px;right:65px;top:370px;text-align:center;font-size:72px;font-weight:900;line-height:1.3;white-space:nowrap">想讓孩子也自己衝去洗澡嗎？</div>
+        <div id="s6-card" class="abs" style="left:110px;top:540px;width:860px;height:280px;border-radius:48px;background:var(--hi);color:var(--bg);display:flex;align-items:center;justify-content:center;gap:28px">
+          <span class="emo" style="font-size:100px">💬</span>
+          <span style="font-size:80px;font-weight:900">留言</span>
+          <span id="s6-kw" data-cta="keyword" style="display:inline-block;background:var(--r3);border-radius:40px;padding:8px 40px;font-size:120px;font-weight:900;line-height:1.15">遊戲</span>
+        </div>
+        <!-- 網頁示意：手機框裡的倒數圈＋集點卡 -->
+        <div id="s6-phone" class="abs" style="left:415px;top:960px;width:250px;height:370px;border-radius:40px;border:8px solid var(--ink);background:#ffe14d;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:18px">
+          <svg width="150" height="150" viewBox="0 0 150 150" style="transform:rotate(-90deg)">
+            <circle cx="75" cy="75" r="58" fill="#fff" stroke="#fff3b0" stroke-width="16" />
+            <circle cx="75" cy="75" r="58" fill="none" stroke="#14a89a" stroke-width="16" stroke-linecap="round" stroke-dasharray="364 364" stroke-dashoffset="90" />
+          </svg>
+          <div style="display:grid;grid-template-columns:repeat(5,26px);gap:7px">
+            <i style="width:26px;height:26px;border-radius:50%;background:#6b4eff"></i><i style="width:26px;height:26px;border-radius:50%;background:#6b4eff"></i><i style="width:26px;height:26px;border-radius:50%;background:#6b4eff"></i><i style="width:26px;height:26px;border-radius:50%;border:3px dashed #1e2a4a55"></i><i style="width:26px;height:26px;border-radius:50%;border:3px dashed #1e2a4a55"></i>
+            <i style="width:26px;height:26px;border-radius:50%;border:3px dashed #1e2a4a55"></i><i style="width:26px;height:26px;border-radius:50%;border:3px dashed #1e2a4a55"></i><i style="width:26px;height:26px;border-radius:50%;border:3px dashed #1e2a4a55"></i><i style="width:26px;height:26px;border-radius:50%;border:3px dashed #1e2a4a55"></i><i style="width:26px;height:26px;border-radius:50%;border:3px dashed #1e2a4a55"></i>
+          </div>
+        </div>
+        <div id="s6-act" class="abs" data-cta="action-tail" style="left:65px;right:65px;top:850px;text-align:center;font-size:56px;font-weight:700;color:var(--ink)">送你任務計時集點網頁！</div>
+      </section>
+
+      <!-- 字幕（prepare-composition.py 依 transcript.srt 產生）；CTA 提問大字出現後隱藏 -->
+      <div id="captions" class="clip" data-start="0" data-duration="35.03" data-track-index="5" data-hide-from="27.66">
+        <!-- CAPTIONS:BEGIN -->
+        <p data-s="0.60" data-e="2.78">孩子一到洗澡就拖？</p>
+        <p data-s="2.78" data-e="3.89">我女兒有 ADHD</p>
+        <p data-s="3.89" data-e="5.84">洗澡總要催好久</p>
+        <p data-s="5.84" data-e="8.91" style="font-size:71px">她裝沒聽到，我越催她越不動</p>
+        <p data-s="8.91" data-e="11.76">後來我把洗澡變成小遊戲</p>
+        <p data-s="11.76" data-e="13.09">開倒數計時器</p>
+        <p data-s="13.09" data-e="15.04">讓她看得到時間</p>
+        <p data-s="15.04" data-e="17.67">時間內洗完，就拿到點數</p>
+        <p data-s="17.67" data-e="20.51">點數集滿，換她想要的獎勵</p>
+        <p data-s="20.51" data-e="22.29">結果她自己衝去洗</p>
+        <p data-s="22.29" data-e="23.80">很快就洗完</p>
+        <p data-s="23.80" data-e="25.76">而且是笑著去的</p>
+        <p data-s="25.76" data-e="27.66">我是香蕉</p>
+        <p data-s="27.66" data-e="30.72" style="font-size:71px">想讓孩子也自己衝去洗澡嗎？</p>
+        <p data-s="30.72" data-e="31.61">留言「遊戲」</p>
+        <p data-s="31.61" data-e="34.23">送你任務計時集點網頁！</p>
+        <!-- CAPTIONS:END -->
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const fadeUp = (s, t) => tl.fromTo(s, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, t);
+      const slideIn = (s, t) => tl.fromTo(s, { opacity: 0, x: -54 }, { opacity: 1, x: 0, duration: 0.45, ease: "power2.out" }, t);
+      const pop = (s, t) => tl.fromTo(s, { opacity: 0, y: -86, scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(2.2)" }, t);
+      const fadeIn = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "none" }, t);
+      const fadeOut = (s, t, to = 0) => tl.to(s, { opacity: to, duration: 0.35, ease: "none" }, t);
+      const breathe = (s, t, end, scale = 1.025) => {
+        const n = Math.max(1, Math.floor((end - t) / 1.1));
+        tl.to(s, { scale, duration: 0.55, ease: "sine.inOut", yoyo: true, repeat: n * 2 - 1 }, t);
+      };
+
+      // S1（0–2.78）：標題第 0 格就在
+      pop("#s1-q", 2.16);
+
+      // S2（2.78–8.91）
+      gsap.set(["#s2-kid-b", "#s2-adhd", "#b1", "#b2", "#b3"], { opacity: 0 });
+      fadeUp("#s2-then", 2.85);
+      pop("#s2-kid", 3.0);
+      fadeIn("#s2-adhd", 3.67);
+      pop("#s2-clock", 4.3);
+      pop("#b1", 4.78);
+      fadeOut("#s2-kid-a", 6.07);
+      fadeIn("#s2-kid-b", 6.07);
+      pop("#b2", 7.18);
+      pop("#b3", 7.58);
+      tl.fromTo("#s2-hand", { rotation: 0, svgOrigin: "115 115" }, { rotation: 720, svgOrigin: "115 115", duration: 1.6, ease: "power1.inOut" }, 7.18);
+      // S3（8.91–11.76）
+      fadeOut("#s2body", 8.91, 0.22);
+      pop("#s3-card", 10.25);
+      gsap.set("#s3-ring", { opacity: 0 });
+      fadeIn("#s3-ring", 10.69);
+      breathe("#s3-ring", 11.0, 11.7, 1.02);
+
+      // S4（11.76–20.51）
+      gsap.set(["#s4-timer", "#s4-ring", "#s4-pts", "#row3 .on"], { opacity: 0 });
+      fadeUp("#s4-title", 11.8);
+      slideIn("#row1", 11.8);
+      pop("#s4-timer", 11.98);
+      const clock = { s: 1200 }, num = document.getElementById("s4-num"), arc = document.getElementById("s4-arc");
+      const showClock = () => {
+        const s = Math.ceil(clock.s);
+        num.textContent = Math.floor(s / 60) + ":" + String(s % 60).padStart(2, "0");
+        arc.setAttribute("stroke-dashoffset", (465 * (1 - clock.s / 1200) * 8).toFixed(1));
+      };
+      tl.to(clock, { s: 1192, duration: 8.4, ease: "none", onUpdate: showClock }, 12.1);
+      fadeIn("#s4-ring", 13.53);
+      breathe("#s4-ring", 13.6, 15.8, 1.04);
+      slideIn("#row2", 15.04);
+      pop("#s4-pts", 16.82);
+      slideIn("#row3", 17.67);
+      gsap.utils.toArray("#row3 .on").forEach((el, i) => {
+        if (i < 4) tl.fromTo(el, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)" }, 18.11 + i * 0.15);
+      });
+      tl.fromTo("#s4-gift .on", { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.35, ease: "back.out(2.4)" }, 19.67);
+
+      // S5（20.51–25.76）
+      gsap.set(["#s5-smile", "#s5-ring"], { opacity: 0 });
+      fadeUp("#s5-title", 20.55);
+      tl.fromTo("#s5-a", { opacity: 0 }, { opacity: 1, duration: 0.35 }, 20.65);
+      pop("#s5-b", 21.62);
+      fadeUp("#s5-fast", 22.29);
+      fadeOut("#s5-run", 24.47);
+      fadeIn("#s5-smile", 24.47);
+      fadeIn("#s5-ring", 24.47);
+      breathe("#s5-ring", 24.6, 25.7, 1.02);
+
+      // S6 CTA（25.76–35.03）
+      fadeUp("#s6-name", 26.51);
+      fadeUp("#s6-q", 27.66);
+      pop("#s6-card", 30.72);
+      breathe("#s6-kw", 31.17, 35.0, 1.06);
+      fadeUp("#s6-phone", 32.4);
+      fadeUp("#s6-act", 32.0);
+
+      // 字幕：無聲版每則停到下一則出現為止
+      const hideFrom = +document.getElementById("captions").dataset.hideFrom || Infinity;
+      const caps = [...document.querySelectorAll("#captions p")];
+      caps.forEach((p, i) => {
+        const s = +p.dataset.s;
+        const next = caps[i + 1] ? +caps[i + 1].dataset.s : +p.dataset.e;
+        const e = Math.min(Math.max(+p.dataset.e, next), hideFrom);
+        if (s >= hideFrom) return;
+        tl.set(p, { opacity: 1 }, s);
+        tl.set(p, { opacity: 0 }, e);
+      });
+
+      tl.set({}, {}, 35.03);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

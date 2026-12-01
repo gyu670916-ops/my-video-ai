@@ -5,7 +5,11 @@
   "silent": true,
   "cta": {
     "question": "想讓孩子也自己衝去洗澡嗎？",
-    "action": "留言「遊戲」，送你我做的任務計時集點網頁！",
+    "action": "留言「遊戲」，送你任務計時集點網頁！",
     "keyword": "遊戲"
+  },
+  "caption": {
+    "px": 76,
+    "line_units": 12.2
   }
 }
