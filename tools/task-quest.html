@@ -1,0 +1,232 @@
+<title>小任務冒險</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Chiron+GoRound+TC:wght@400;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE occasion: a children's game, bright and cheerful
+   IDEA a kid's sticker card plus a big kitchen timer
+   PICTURE the countdown ring, drawn large, with the current task in its middle
+   COLOUR sunny yellow ground, navy ink, coral for time and action, mint for done, violet for points
+   TYPE Chiron GoRound TC (rounded) for everything, heavy weight for figures
+   LAYOUT laptop: timer left, tasks right; phone: timer, then tasks, stamps, rewards */
+:root{color-scheme:light dark;--bg:light-dark(#FFE14D,#1B2240);--card:light-dark(#FFFFFF,#283163);--ink:light-dark(#1E2A4A,#F4F2FF);--soft:light-dark(#5B6787,#B9BEDA);--coral:#FF5A5F;--mint:light-dark(#14A89A,#3FD6C6);--violet:light-dark(#6B4EFF,#A996FF);--line:light-dark(#1E2A4A22,#FFFFFF22);--track:light-dark(#FFF3B0,#1B2240)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.5 "Chiron GoRound TC","Noto Sans TC",system-ui,sans-serif;overflow-x:clip;margin:0}
+.band{padding-block:clamp(18px,3vw,40px);padding-left:max(5vw,16px,env(safe-area-inset-left,0px));padding-right:max(5vw,16px,env(safe-area-inset-right,0px));max-width:1240px;margin:0 auto}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap}
+h1{font-size:clamp(32px,6vw,48px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:900}
+h2{font-size:22px;margin:0 0 12px;font-weight:900}
+.pts{display:flex;align-items:center;gap:10px;background:var(--violet);color:#fff;border-radius:999px;padding:8px 20px 8px 10px;font-weight:900;font-size:28px;white-space:nowrap}
+.pts svg{width:38px;height:38px}
+.grid{display:grid;grid-template-columns:minmax(0,1.1fr) minmax(0,1fr);gap:20px;align-items:start}
+.card{background:var(--card);border-radius:28px;padding:22px;border:3px solid var(--ink);box-shadow:0 6px 0 var(--ink)}
+.stage{display:grid;justify-items:center;text-align:center;gap:14px}
+.ring{position:relative;width:min(100%,380px);aspect-ratio:1}
+.ring svg{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .mid{position:absolute;inset:0;display:grid;place-content:center;gap:2px}
+.big{font-size:clamp(52px,12vw,84px);font-weight:900;line-height:1;font-variant-numeric:tabular-nums}
+.tname{font-size:24px;font-weight:900}
+.icon{font-size:44px;line-height:1}
+.hint{color:var(--soft);font-size:15px}
+.late .big{color:var(--coral)}
+.btns{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+button{font:inherit;font-weight:700;border:3px solid var(--ink);border-radius:999px;padding:10px 20px;min-height:48px;background:var(--card);color:var(--ink);cursor:pointer;box-shadow:0 4px 0 var(--ink)}
+button:active{transform:translateY(3px);box-shadow:0 1px 0 var(--ink)}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--violet);outline-offset:2px}
+button:disabled{opacity:.4;cursor:not-allowed}
+.go{background:var(--coral);color:#fff;font-size:20px;padding:12px 28px}
+.done{background:var(--mint);color:#fff;font-size:20px;padding:12px 28px}
+.tasks{display:grid;grid-template-columns:repeat(auto-fill,minmax(140px,1fr));gap:12px}
+.task{display:grid;gap:4px;text-align:left;border-radius:22px;padding:14px;min-height:0}
+.task .icon{font-size:34px}
+.task b{font-size:18px}
+.task small{color:var(--soft);font-weight:400}
+.task.on{background:var(--track)}
+.stamps{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px}
+.st{aspect-ratio:1;border-radius:50%;border:2px dashed var(--line);display:grid;place-items:center}
+.st.f{border:0;background:var(--violet)}
+.st.f svg{width:70%;height:70%}
+.rw{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:12px 0;border-top:2px solid var(--line)}
+.rw:first-of-type{border-top:0}
+.cost{white-space:nowrap;color:var(--violet);font-weight:900}
+.log{list-style:none;margin:0;padding:0;font-size:15px}
+.log li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-top:1px solid var(--line)}
+.plus{color:var(--mint);font-weight:900;white-space:nowrap}.minus{color:var(--coral);font-weight:900;white-space:nowrap}
+.empty{color:var(--soft);padding:8px 0}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}
+.chips button{min-height:40px;padding:6px 14px;font-size:15px;box-shadow:0 2px 0 var(--ink)}
+details{margin-top:20px}
+summary{font-weight:900;font-size:20px;cursor:pointer;padding:6px 0}
+.row{display:grid;grid-template-columns:64px minmax(0,1fr) 84px 84px 48px;gap:8px;align-items:center;margin-bottom:8px}
+.row.r{grid-template-columns:minmax(0,1fr) 96px 48px}
+input,select{font:inherit;font-size:16px;border:2px solid var(--ink);border-radius:12px;padding:8px;background:var(--card);color:var(--ink);width:100%}
+.x{padding:0;min-height:44px;width:44px;box-shadow:none;border-width:2px}
+.lbl{font-size:13px;color:var(--soft);display:grid;grid-template-columns:64px minmax(0,1fr) 84px 84px 48px;gap:8px}
+.lbl.r{grid-template-columns:minmax(0,1fr) 96px 48px}
+.cheer{position:fixed;inset:0;background:color-mix(in srgb,var(--bg) 85%,transparent);display:grid;place-items:center;z-index:9;padding:16px}
+.cheer .card{text-align:center;max-width:360px;display:grid;gap:10px;justify-items:center}
+.burst{width:180px;height:120px}
+.burst path{transform-origin:90px 70px;animation:pop .7s ease-out both}
+@keyframes pop{from{transform:scale(0) rotate(-40deg)}to{transform:scale(1)}}
+@media(prefers-reduced-motion:reduce){.burst path{animation:none}#arc{transition:none!important}}
+.status{font-size:13px;color:var(--soft);margin-top:16px}
+@media(max-width:820px){.grid{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.row,.lbl{grid-template-columns:52px minmax(0,1fr) 64px 64px 44px}.stamps{gap:4px}}
+</style>
+
+<div class="band">
+  <header>
+    <h1>小任務冒險</h1>
+    <div class="pts" aria-label="目前點數"><svg viewBox="0 0 24 24"><path fill="#FFE14D" d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg><span id="ptsN">0</span></div>
+  </header>
+</div>
+
+<div class="band" style="padding-top:0">
+  <div class="grid">
+    <section class="card stage" id="stage" aria-live="polite"></section>
+    <div style="display:grid;gap:20px">
+      <section class="card"><h2>今天的任務</h2><div class="tasks" id="tasks"></div></section>
+      <section class="card"><h2>集點卡</h2><div class="stamps" id="stamps"></div><p class="hint" id="stampNote" style="margin:10px 0 0"></p></section>
+    </div>
+  </div>
+</div>
+
+<div class="band" style="padding-top:0">
+  <div class="grid">
+    <section class="card"><h2>獎勵兌換</h2><div id="rewards"></div></section>
+    <section class="card"><h2>最近完成</h2><ul class="log" id="log"></ul></section>
+  </div>
+
+  <details class="card" id="parent">
+    <summary>家長設定：任務、時間、點數、獎勵</summary>
+    <p class="hint">規則：時間內完成拿全部點數；超過時間才完成，拿一半（至少 1 點）。改完會自動儲存。</p>
+    <h2 style="margin-top:16px">任務</h2>
+    <div class="lbl"><span>圖示</span><span>名稱</span><span>分鐘</span><span>點數</span><span></span></div>
+    <div id="editTasks"></div>
+    <button id="addTask">＋ 新增任務</button>
+    <div class="chips" id="taskPresets"></div>
+    <h2 style="margin-top:24px">獎勵</h2>
+    <div class="lbl r"><span>名稱</span><span>需要點數</span><span></span></div>
+    <div id="editRewards"></div>
+    <button id="addReward">＋ 新增獎勵</button>
+    <div class="chips" id="rewardPresets"></div>
+    <h2 style="margin-top:24px">手動調整點數</h2>
+    <div class="btns" style="justify-content:flex-start"><button id="ptMinus">−1 點</button><button id="ptPlus">＋1 點</button><button id="ptReset">點數歸零</button></div>
+  </details>
+  <p class="status" id="status">讀取中…</p>
+</div>
+
+<div class="cheer" id="cheer" hidden></div>
+
+<script>
+{
+const ICONS=['🛁','🪥','👕','🎒','📚','🧸','🍽️','🛏️','🧦','🎹','🐶','🌱'];
+const TASK_PRESETS=[['🪥','刷牙',3,1],['👕','換睡衣',5,1],['🧸','收玩具',10,2],['📚','寫功課',30,3],['🎒','收書包',5,1]];
+const REWARD_PRESETS=[['看卡通 15 分鐘',5],['挑一張貼紙',3],['睡前多聽一個故事',4],['週末選晚餐',10]];
+let S={tasks:[],rewards:[],points:0,log:[]};
+let run=null,ref=null,saveT=null,confirmId=null,editingFocus=false;
+const $=id=>document.getElementById(id);
+const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const star=f=>`<svg viewBox="0 0 24 24"><path fill="${f}" d="M12 2l3 6.5 7 .8-5.2 4.8 1.4 7L12 17.6 5.8 21l1.4-7L2 9.3l7-.8z"/></svg>`;
+const mmss=s=>{const a=Math.abs(Math.round(s));return (s<0?'+':'')+Math.floor(a/60)+':'+String(a%60).padStart(2,'0')};
+
+function save(){
+  clearTimeout(saveT);
+  saveT=setTimeout(async()=>{
+    try{localStorage.setItem('taskquest',JSON.stringify(S))}catch(e){}
+    if(ref){try{await ref.set(JSON.parse(JSON.stringify(S)));$('status').textContent='已儲存，換手機或重開也會在。'}catch(e){$('status').textContent='這次沒存到雲端（'+(e.code||'錯誤')+'），先存在這台裝置。'}}
+  },400);
+}
+function change(fn){fn();render();save()}
+
+function renderStage(){
+  const st=$('stage');
+  if(!run){
+    st.innerHTML=`<div class="ring"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="none" stroke="var(--track)" stroke-width="18"/></svg><div class="mid"><div class="icon">⭐</div><div class="tname">選一個任務</div><div class="hint">按右邊的任務，準備開始倒數</div></div></div>`;
+    return;
+  }
+  const t=S.tasks.find(x=>x.id===run.id);if(!t){run=null;return renderStage()}
+  const total=t.min*60;
+  const left=run.started?(run.end-Date.now())/1000:total;
+  const pausedLeft=run.paused!=null?run.paused:left;
+  const L=run.paused!=null?pausedLeft:left;
+  const frac=Math.max(0,Math.min(1,L/total));
+  const C=2*Math.PI*88;
+  st.className='card stage'+(L<0?' late':'');
+  st.innerHTML=`<div class="ring"><svg viewBox="0 0 200 200"><circle cx="100" cy="100" r="88" fill="none" stroke="var(--track)" stroke-width="18"/><circle id="arc" cx="100" cy="100" r="88" fill="none" stroke="${L<0?'var(--coral)':'var(--mint)'}" stroke-width="18" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-frac)}" style="transition:stroke-dashoffset .9s linear"/></svg><div class="mid"><div class="icon">${esc(t.icon)}</div><div class="tname">${esc(t.name)}</div><div class="big">${mmss(L)}</div><div class="hint">${L<0?'時間到了，現在完成還有 '+half(t.pts)+' 點':'準時完成拿 '+t.pts+' 點'}</div></div></div>
+  <div class="btns">${!run.started?`<button class="go" data-a="start">開始倒數</button>`:run.paused!=null?`<button class="go" data-a="resume">繼續</button>`:`<button data-a="pause">暫停</button>`}${run.started?`<button class="done" data-a="finish">完成了！</button>`:''}<button data-a="cancel">換一個</button></div>`;
+}
+const half=p=>Math.max(1,Math.ceil(p/2));
+
+function render(){
+  $('ptsN').textContent=S.points;
+  renderStage();
+  $('tasks').innerHTML=S.tasks.length?S.tasks.map(t=>`<button class="task${run&&run.id===t.id?' on':''}" data-pick="${esc(t.id)}"><span class="icon">${esc(t.icon)}</span><b>${esc(t.name)}</b><small>${t.min} 分鐘・${t.pts} 點</small></button>`).join(''):`<p class="empty">還沒有任務。打開下面的「家長設定」新增一個。</p>`;
+  const card=S.points%30,cards=Math.floor(S.points/30);
+  $('stamps').innerHTML=Array.from({length:30},(_,i)=>`<div class="st${i<card?' f':''}">${i<card?star('#FFE14D'):''}</div>`).join('');
+  $('stampNote').textContent=(cards?`已經集滿 ${cards} 張卡！`:'')+`這張卡還差 ${30-card} 點集滿。`;
+  $('rewards').innerHTML=S.rewards.length?S.rewards.map(r=>{const ok=S.points>=r.cost,c=confirmId===r.id;return `<div class="rw"><div><b>${esc(r.name)}</b><div class="cost">${r.cost} 點</div></div><button ${ok?'':'disabled'} class="${c?'go':''}" data-redeem="${esc(r.id)}">${c?'確定兌換？':ok?'兌換':'還差 '+(r.cost-S.points)+' 點'}</button></div>`}).join(''):`<p class="empty">還沒有獎勵。在「家長設定」裡加一個孩子想要的。</p>`;
+  $('log').innerHTML=S.log.length?S.log.slice(0,8).map(l=>`<li><span>${esc(l.text)}<br><small class="hint">${esc(l.when)}</small></span><span class="${l.d>=0?'plus':'minus'}">${l.d>=0?'+':''}${l.d}</span></li>`).join(''):`<li class="empty">完成任務後會記在這裡。</li>`;
+  if(!editingFocus)renderEdit();
+}
+
+function renderEdit(){
+  $('editTasks').innerHTML=S.tasks.map(t=>`<div class="row" data-tid="${esc(t.id)}"><select data-f="icon" aria-label="圖示">${ICONS.concat(ICONS.includes(t.icon)?[]:[t.icon]).map(i=>`<option ${i===t.icon?'selected':''}>${esc(i)}</option>`).join('')}</select><input data-f="name" value="${esc(t.name)}" aria-label="任務名稱"><input data-f="min" type="number" min="1" max="120" value="${t.min}" aria-label="分鐘"><input data-f="pts" type="number" min="1" max="50" value="${t.pts}" aria-label="點數"><button class="x" data-deltask="${esc(t.id)}" aria-label="刪除">✕</button></div>`).join('');
+  $('editRewards').innerHTML=S.rewards.map(r=>`<div class="row r" data-rid="${esc(r.id)}"><input data-f="name" value="${esc(r.name)}" aria-label="獎勵名稱"><input data-f="cost" type="number" min="1" max="999" value="${r.cost}" aria-label="需要點數"><button class="x" data-delrw="${esc(r.id)}" aria-label="刪除">✕</button></div>`).join('');
+  $('taskPresets').innerHTML='<span class="hint">快速加入：</span>'+TASK_PRESETS.map((p,i)=>`<button data-tp="${i}">${p[0]} ${p[1]}</button>`).join('');
+  $('rewardPresets').innerHTML='<span class="hint">快速加入：</span>'+REWARD_PRESETS.map((p,i)=>`<button data-rp="${i}">${p[0]}</button>`).join('');
+}
+
+function cheer(t,got,late){
+  const c=$('cheer');c.hidden=false;
+  const rays=Array.from({length:8},(_,i)=>`<path style="animation-delay:${i*40}ms" transform="rotate(${i*45} 90 70)" d="M90 6l5 12-5 4-5-4z" fill="${['#FF5A5F','#14A89A','#6B4EFF','#FFB020'][i%4]}"/>`).join('');
+  c.innerHTML=`<div class="card"><svg class="burst" viewBox="0 0 180 120">${rays}<path d="M90 34l10 22 24 3-18 16 5 24-21-12-21 12 5-24-18-16 24-3z" fill="#FFE14D" stroke="#1E2A4A" stroke-width="3"/></svg><div class="tname">${late?'完成了！':'準時完成，太厲害了！'}</div><div class="big" style="color:var(--violet)">+${got}</div><div class="hint">${esc(t.icon)} ${esc(t.name)}</div><button class="done" data-a="close">好耶！</button></div>`;
+}
+
+document.addEventListener('click',e=>{
+  const b=e.target.closest('button');if(!b)return;
+  const a=b.dataset.a;
+  if(b.dataset.pick){if(run&&run.started&&run.id!==b.dataset.pick)return;run={id:b.dataset.pick,started:false,paused:null};render();$('stage').scrollIntoView({behavior:'smooth',block:'nearest'});return}
+  if(a==='start'){const t=S.tasks.find(x=>x.id===run.id);run.started=true;run.end=Date.now()+t.min*60000;render();return}
+  if(a==='pause'){run.paused=(run.end-Date.now())/1000;render();return}
+  if(a==='resume'){run.end=Date.now()+run.paused*1000;run.paused=null;render();return}
+  if(a==='cancel'){run=null;render();return}
+  if(a==='finish'){const t=S.tasks.find(x=>x.id===run.id);const L=run.paused!=null?run.paused:(run.end-Date.now())/1000;const late=L<0;const got=late?half(t.pts):t.pts;change(()=>{S.points+=got;S.log.unshift({text:t.icon+' '+t.name+(late?'（超時完成）':'（準時）'),d:got,when:new Date().toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})});S.log=S.log.slice(0,50)});run=null;render();cheer(t,got,late);return}
+  if(a==='close'){$('cheer').hidden=true;return}
+  if(b.dataset.redeem){const r=S.rewards.find(x=>x.id===b.dataset.redeem);if(!r||S.points<r.cost)return;if(confirmId!==r.id){confirmId=r.id;render();return}confirmId=null;change(()=>{S.points-=r.cost;S.log.unshift({text:'🎁 兌換：'+r.name,d:-r.cost,when:new Date().toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit'})})});return}
+  if(b.dataset.deltask){change(()=>{S.tasks=S.tasks.filter(t=>t.id!==b.dataset.deltask)});return}
+  if(b.dataset.delrw){change(()=>{S.rewards=S.rewards.filter(r=>r.id!==b.dataset.delrw)});return}
+  if(b.dataset.tp){const p=TASK_PRESETS[b.dataset.tp];change(()=>S.tasks.push({id:uid(),icon:p[0],name:p[1],min:p[2],pts:p[3]}));return}
+  if(b.dataset.rp){const p=REWARD_PRESETS[b.dataset.rp];change(()=>S.rewards.push({id:uid(),name:p[0],cost:p[1]}));return}
+  if(b.id==='addTask'){change(()=>S.tasks.push({id:uid(),icon:'⭐',name:'新任務',min:5,pts:1}));return}
+  if(b.id==='addReward'){change(()=>S.rewards.push({id:uid(),name:'新獎勵',cost:5}));return}
+  if(b.id==='ptPlus'){change(()=>S.points++);return}
+  if(b.id==='ptMinus'){change(()=>S.points=Math.max(0,S.points-1));return}
+  if(b.id==='ptReset'){if(b.dataset.sure){change(()=>S.points=0)}else{b.dataset.sure=1;b.textContent='再按一次確定歸零'}return}
+  if(confirmId){confirmId=null;render()}
+});
+$('parent').addEventListener('input',e=>{
+  const el=e.target,f=el.dataset.f;if(!f)return;
+  const tr=el.closest('[data-tid]'),rr=el.closest('[data-rid]');
+  editingFocus=true;
+  if(tr){const t=S.tasks.find(x=>x.id===tr.dataset.tid);if(!t)return;t[f]=f==='name'||f==='icon'?el.value:Math.max(1,parseInt(el.value)||1)}
+  if(rr){const r=S.rewards.find(x=>x.id===rr.dataset.rid);if(!r)return;r[f]=f==='name'?el.value:Math.max(1,parseInt(el.value)||1)}
+  render();save();
+});
+$('parent').addEventListener('focusout',()=>{editingFocus=false});
+
+setInterval(()=>{if(run&&run.started&&run.paused==null){renderStage()}},1000);
+
+function load(data){if(data&&Array.isArray(data.tasks)){S={tasks:data.tasks,rewards:data.rewards||[],points:data.points||0,log:data.log||[]}}render()}
+try{const l=JSON.parse(localStorage.getItem('taskquest')||'null');if(l)load(l);else render()}catch(e){render()}
+const timeout=setTimeout(()=>{$('status').textContent='沒連上雲端儲存，資料先存在這台裝置。'},10000);
+(async()=>{
+  const db=window.claude&&window.claude.use?await window.claude.use('db'):null;
+  if(!db){clearTimeout(timeout);$('status').textContent='資料存在這台裝置。';return}
+  ref=db.doc('home/state');
+  ref.onSnapshot(snap=>{clearTimeout(timeout);$('status').textContent='已連上雲端儲存，換手機或重開也會在。';if(snap.exists&&!editingFocus)load(JSON.parse(JSON.stringify(snap.data())))},err=>{clearTimeout(timeout);$('status').textContent='雲端讀取失敗，先用這台裝置的資料。'});
+})();
+}
+</script>
