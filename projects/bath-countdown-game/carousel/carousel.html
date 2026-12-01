@@ -1,0 +1,120 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Noto Sans TC";font-weight:400;src:url("../../../fonts/NotoSansTC-Regular.otf")}
+@font-face{font-family:"Noto Sans TC";font-weight:700;src:url("../../../fonts/NotoSansTC-Bold.otf")}
+@font-face{font-family:"Noto Sans TC";font-weight:900;src:url("../../../fonts/NotoSansTC-Black.otf")}
+@font-face{font-family:"Noto Color Emoji";src:url("../../../fonts/NotoColorEmoji.ttf")}
+:root{--bg:#1e2a4a;--ink:#fff8e7;--r1:#ff5a5f;--r2:#3fd6c6;--r3:#ffe14d;--r4:#a996ff;--muted:#b9beda}
+*{margin:0;padding:0;box-sizing:border-box}
+body{background:#000;font-family:"Noto Sans TC","Noto Color Emoji",sans-serif;color:var(--ink)}
+.s{width:1080px;height:1350px;background:var(--bg);position:relative;overflow:hidden;padding:150px 120px 140px;display:flex;flex-direction:column;justify-content:center;gap:44px}
+.emo{font-family:"Noto Color Emoji",sans-serif;line-height:1}
+.n{position:absolute;left:120px;top:70px;font-size:34px;font-weight:700;color:var(--muted)}
+.h{position:absolute;right:120px;bottom:64px;font-size:32px;font-weight:700;color:var(--muted)}
+h1{font-size:96px;font-weight:900;line-height:1.2}
+h1 em{font-style:normal;color:var(--r3)}
+p{font-size:48px;font-weight:700;line-height:1.5}
+.tag{display:inline-flex;align-self:flex-start;background:#fff;color:var(--bg);border-radius:999px;padding:12px 38px;font-size:40px;font-weight:900}
+.card{border-radius:44px;display:flex;align-items:center;justify-content:center;gap:28px;color:var(--bg);font-weight:900}
+.bubble{background:var(--r1);color:var(--bg);border-radius:36px;padding:18px 36px;font-size:46px;font-weight:900;white-space:nowrap;align-self:flex-start}
+.list li{list-style:none;display:flex;gap:24px;align-items:center;font-size:50px;font-weight:900;line-height:1.3;padding:26px 34px;border-radius:30px;color:var(--bg)}
+small{font-size:34px;color:var(--muted);font-weight:700}
+</style></head><body>
+
+<!-- 1 封面 -->
+<section class="s" style="background:var(--r3);color:var(--bg)">
+  <div class="n" style="color:var(--bg)">1/8</div>
+  <span class="emo" style="font-size:190px">🛁</span>
+  <h1 style="font-size:132px;line-height:1.15">洗澡不再<br>拖拖拉拉</h1>
+  <p style="font-size:52px">我家 ADHD 女兒的<br>3 步驟小遊戲 →</p>
+  <div class="h" style="color:var(--bg)">@banana.dailylife</div>
+</section>
+
+<!-- 2 以前 -->
+<section class="s">
+  <div class="n">2/8</div>
+  <span class="tag">以前</span>
+  <h1>以前一到洗澡<br>就開始<em style="color:var(--r1)">拖</em></h1>
+  <div style="display:flex;gap:40px;align-items:center">
+    <span class="emo" style="font-size:170px">🙉</span>
+    <div style="display:flex;flex-direction:column;gap:18px">
+      <div class="bubble">快去洗澡！</div><div class="bubble">快一點！</div><div class="bubble">我數到三！</div>
+    </div>
+  </div>
+  <p>她裝沒聽到，我越催她越不動。</p>
+  <div class="h">@banana.dailylife</div>
+</section>
+
+<!-- 3 步驟一 -->
+<section class="s">
+  <div class="n">3/8</div>
+  <span class="tag" style="background:var(--r3)">步驟 ①</span>
+  <h1>讓她<em>看得到</em>時間</h1>
+  <div style="position:relative;width:380px;height:380px;align-self:center">
+    <svg width="380" height="380" viewBox="0 0 200 200" style="transform:rotate(-90deg)"><circle cx="100" cy="100" r="84" fill="#fff8e7" stroke="#2c3a61" stroke-width="20"/><circle cx="100" cy="100" r="84" fill="none" stroke="#ffe14d" stroke-width="20" stroke-linecap="round" stroke-dasharray="528 528" stroke-dashoffset="120"/></svg>
+    <div style="position:absolute;inset:0;display:grid;place-items:center;font-size:96px;font-weight:900;color:var(--bg)">20:00</div>
+  </div>
+  <p>開 20 分鐘倒數計時器，<br>時間會一格一格變少。</p>
+  <div class="h">@banana.dailylife</div>
+</section>
+
+<!-- 4 步驟二 -->
+<section class="s">
+  <div class="n">4/8</div>
+  <span class="tag" style="background:var(--r2)">步驟 ②</span>
+  <h1>時間內洗完<br>就<em style="color:var(--r2)">加點</em></h1>
+  <div class="card" style="background:var(--r2);height:300px;font-size:150px">+3 <span class="emo" style="font-size:140px">⭐</span></div>
+  <p>20 分鐘內洗完，拿 3 點。</p>
+  <div class="h">@banana.dailylife</div>
+</section>
+
+<!-- 5 步驟三 -->
+<section class="s">
+  <div class="n">5/8</div>
+  <span class="tag" style="background:var(--r4)">步驟 ③</span>
+  <h1>集滿點數<br><em style="color:var(--r4)">換獎勵</em></h1>
+  <div style="background:var(--r4);border-radius:44px;padding:40px;display:grid;grid-template-columns:repeat(5,1fr);gap:24px;justify-items:center">
+    <span class="emo" style="font-size:96px">⭐</span><span class="emo" style="font-size:96px">⭐</span><span class="emo" style="font-size:96px">⭐</span><span class="emo" style="font-size:96px">⭐</span><span class="emo" style="font-size:96px">🎁</span>
+  </div>
+  <p>點數集滿，換她想要的獎勵。</p>
+  <div class="h">@banana.dailylife</div>
+</section>
+
+<!-- 6 結果 -->
+<section class="s">
+  <div class="n">6/8</div>
+  <span class="tag">結果</span>
+  <h1>她<em style="color:var(--r2)">自己衝去洗</em>了</h1>
+  <div style="display:grid;grid-template-columns:1fr 1fr;gap:32px">
+    <div class="card" style="background:var(--r1);height:360px;flex-direction:column;font-size:48px"><span class="emo" style="font-size:150px">🙉</span>以前：拖</div>
+    <div class="card" style="background:var(--r2);height:360px;flex-direction:column;font-size:48px;outline:10px solid #fff;outline-offset:8px"><span class="emo" style="font-size:150px">😄</span>現在：自己衝</div>
+  </div>
+  <p>很快就洗完，<br>而且是笑著去的。</p>
+  <div class="h">@banana.dailylife</div>
+</section>
+
+<!-- 7 重點整理 -->
+<section class="s" style="gap:34px">
+  <div class="n">7/8</div>
+  <h1 style="font-size:88px">洗澡小遊戲 <em>3 步驟</em></h1>
+  <ul class="list" style="display:flex;flex-direction:column;gap:22px">
+    <li style="background:var(--r3)">① <span class="emo">⏰</span> 開倒數，讓她看得到時間</li>
+    <li style="background:var(--r2)">② <span class="emo">✅</span> 時間內洗完，拿 3 點</li>
+    <li style="background:var(--r4)">③ <span class="emo">🎁</span> 點數集滿，換想要的獎勵</li>
+  </ul>
+  <small>這是我們家的經驗，每個孩子不一樣。</small>
+  <div class="h">@banana.dailylife</div>
+</section>
+
+<!-- 8 CTA -->
+<section class="s" style="align-items:center;text-align:center">
+  <div class="n">8/8</div>
+  <h1 style="font-size:80px">想讓孩子也<br>自己衝去洗澡嗎？</h1>
+  <div class="card" style="background:#fff;padding:40px 56px;font-size:80px;gap:24px">
+    <span class="emo" style="font-size:96px">💬</span>留言<span style="background:var(--r3);border-radius:32px;padding:6px 32px;font-size:110px">遊戲</span>
+  </div>
+  <p style="font-size:44px">送你任務計時集點網頁<br>任務、時間、點數、獎勵都能自己設定</p>
+  <div class="h">@banana.dailylife</div>
+</section>
+</body></html>
