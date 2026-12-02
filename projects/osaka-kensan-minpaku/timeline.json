@@ -74,7 +74,10 @@
    "id": "big",
    "start": 16.387,
    "end": 17.987,
-   "sub": null
+   "sub": [
+    "雙人房",
+    "Double room"
+   ]
   },
   {
    "id": "small1",
