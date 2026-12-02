@@ -67,9 +67,7 @@
         <div class="shade-bot"></div>
         <div id="s1-a" class="abs big" style="left:65px;right:65px;top:210px;font-size:96px;line-height:1.2">一定要來<br />勝尾寺的</div>
         <div id="s1-b" class="abs big" style="left:65px;top:450px;font-size:150px;line-height:1.1;color:var(--r3)">5 個原因</div>
-        <div id="s1-q" class="abs card" style="right:70px;top:930px;width:240px;height:320px;display:grid;place-items:center;transform:rotate(6deg)">
-          <span style="font-size:170px;font-weight:900;color:var(--r1)">?</span>
-        </div>
+        <div id="s1-q" class="abs tag" style="top:640px;font-size:56px;padding:14px 40px"><span class="emo" style="font-size:52px">❤️</span>第 5 個我最喜歡</div>
       </section>
 
       <!-- S2 第一（5.22–8.29） -->
@@ -208,7 +206,7 @@
       // S1（第 0 格就有標題）
       kenburns("#p1", 0, 4.65, 1.18, 1.26);
       gsap.set("#s1-q", { opacity: 0 });
-      pop("#s1-q", 2.94);
+      slideIn("#s1-q", 2.94);
 
       // S2
       kenburns("#p2", 4.65, 11.63, 1.0, 1.12);
