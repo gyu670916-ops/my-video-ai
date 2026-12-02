@@ -65,10 +65,7 @@
    "id": "stairs",
    "start": 14.007,
    "end": 16.387,
-   "sub": [
-    "樓梯有點陡，小朋友要小心",
-    "Steep stairs, watch the little ones"
-   ]
+   "sub": null
   },
   {
    "id": "big",

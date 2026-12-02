@@ -8,7 +8,7 @@
     {"id": "ih",     "src": "7748", "in": 5.10, "out": 7.20, "speech": false, "vo": "vo3-n.wav", "vo_in": 0.06, "vo_out": 2.16, "sub": ["廚房有 IH 雙口爐", "Two-burner IH stove"]},
     {"id": "dish",   "src": "7752", "in": 6.00, "out": 8.04, "speech": false, "vo": "vo4-n.wav", "vo_in": 0.16, "vo_out": 2.20, "sub": ["鍋具碗筷應有盡有", "Pots, bowls, chopsticks, all provided"]},
     {"id": "bath",   "src": "7754", "in": 1.60, "out": 4.00, "speech": false, "vo": "vo8-n.wav", "vo_in": 0.60, "vo_out": 2.36, "vo_at": 0.2, "sub": ["乾濕分離衛浴", "Wet & dry separated bathroom"]},
-    {"id": "stairs", "src": "7755", "in": 3.00, "out": 5.38, "speech": false, "vo": "vo5-n.wav", "vo_in": 0.04, "vo_out": 2.42, "sub": ["樓梯有點陡，小朋友要小心", "Steep stairs, watch the little ones"]},
+    {"id": "stairs", "src": "7755", "in": 3.00, "out": 5.38, "speech": false},
     {"id": "big",    "src": "7762", "in": 0.50, "out": 2.10, "speech": false, "vo": "vo11-n.wav", "vo_in": 0.14, "vo_out": 1.24, "vo_at": 0.15, "sub": ["雙人房", "Double room"]},
     {"id": "small1", "src": "7757", "in": 3.00, "out": 4.70, "speech": false, "vo": "vo9-n.wav", "vo_in": 0.22, "vo_out": 1.72, "vo_at": 0.1, "sub": ["這間是單人房", "This is the single room"]},
     {"id": "small2", "src": "7766", "in": 0.00, "out": 2.02, "speech": false, "vo": "vo7-n.wav", "vo_in": 0.30, "vo_out": 2.32, "sub": ["小孩睡這裡，不怕掉下來", "Kids sleep here, no falling off"]},
