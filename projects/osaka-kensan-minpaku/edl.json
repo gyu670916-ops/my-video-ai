@@ -4,13 +4,14 @@
     {"id": "price",  "src": "7758", "in": 7.20, "out": 9.40, "speech": false},
     {"id": "ext",    "src": "7747", "in": 0.20, "out": 2.70, "speech": false},
     {"id": "living", "src": "7748", "in": 0.50, "out": 4.60, "speech": true, "sub": ["小客廳有一台電視", "A cosy living room with a TV"]},
-    {"id": "dish",   "src": "7752", "in": 5.60, "out": 8.60, "speech": true, "sub": ["碗筷，這邊都有", "Bowls and chopsticks, all here"]},
+    {"id": "ih",     "src": "7748", "in": 5.10, "out": 6.90, "speech": true, "sub": ["流理台", "The kitchenette"]},
+    {"id": "dish",   "src": "7752", "in": 6.00, "out": 8.60, "speech": true, "sub": ["碗筷，這邊都有", "Bowls and chopsticks, all here"]},
     {"id": "bath",   "src": "7754", "in": 1.60, "out": 5.00, "speech": true, "sub": ["一樓的衛浴，乾濕分離", "1F bathroom, wet & dry separated"]},
     {"id": "stairs", "src": "7755", "in": 3.00, "out": 7.30, "speech": true, "sub": ["樓梯有點陡，小朋友要小心", "Steep stairs, watch the little ones"]},
-    {"id": "big",    "src": "7762", "in": 0.50, "out": 2.50, "speech": false},
+    {"id": "big",    "src": "7762", "in": 0.50, "out": 2.10, "speech": false},
     {"id": "small1", "src": "7757", "in": 3.00, "out": 4.90, "speech": true, "sub": ["房間，一人房", "The single room"]},
     {"id": "small2", "src": "7766", "in": 0.00, "out": 1.75, "speech": true, "sub": ["小孩睡這裡，不用擔心摔下來", "Kids sleep here, no worries about falling off"]},
-    {"id": "amen",   "src": "7767", "in": 1.20, "out": 4.20, "speech": false},
-    {"id": "outro",  "src": "7747", "in": 0.20, "out": 2.70, "speed": 0.5, "speech": false, "hold": 2.0}
+    {"id": "amen",   "src": "7767", "in": 1.20, "out": 3.80, "speech": false},
+    {"id": "outro",  "src": "7747", "in": 0.20, "out": 2.40, "speed": 0.5, "speech": false, "hold": 2.0}
   ]
 }

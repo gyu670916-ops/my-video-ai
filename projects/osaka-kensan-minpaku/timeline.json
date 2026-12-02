@@ -23,9 +23,18 @@
    ]
   },
   {
-   "id": "dish",
+   "id": "ih",
    "start": 8.8,
-   "end": 11.8,
+   "end": 10.6,
+   "sub": [
+    "流理台",
+    "The kitchenette"
+   ]
+  },
+  {
+   "id": "dish",
+   "start": 10.6,
+   "end": 13.2,
    "sub": [
     "碗筷，這邊都有",
     "Bowls and chopsticks, all here"
@@ -33,8 +42,8 @@
   },
   {
    "id": "bath",
-   "start": 11.8,
-   "end": 15.2,
+   "start": 13.2,
+   "end": 16.6,
    "sub": [
     "一樓的衛浴，乾濕分離",
     "1F bathroom, wet & dry separated"
@@ -42,8 +51,8 @@
   },
   {
    "id": "stairs",
-   "start": 15.2,
-   "end": 19.5,
+   "start": 16.6,
+   "end": 20.9,
    "sub": [
     "樓梯有點陡，小朋友要小心",
     "Steep stairs, watch the little ones"
@@ -51,14 +60,14 @@
   },
   {
    "id": "big",
-   "start": 19.5,
-   "end": 21.5,
+   "start": 20.9,
+   "end": 22.5,
    "sub": null
   },
   {
    "id": "small1",
-   "start": 21.5,
-   "end": 23.4,
+   "start": 22.5,
+   "end": 24.4,
    "sub": [
     "房間，一人房",
     "The single room"
@@ -66,22 +75,22 @@
   },
   {
    "id": "small2",
-   "start": 23.4,
-   "end": 25.167,
+   "start": 24.4,
+   "end": 26.167,
    "sub": [
-    "我還睡這裡，不用擔心摔下來",
-    "Sleep here, no worries about falling off"
+    "小孩睡這裡，不用擔心摔下來",
+    "Kids sleep here, no worries about falling off"
    ]
   },
   {
    "id": "amen",
-   "start": 25.167,
-   "end": 28.167,
+   "start": 26.167,
+   "end": 28.767,
    "sub": null
   },
   {
    "id": "outro",
-   "start": 28.167,
+   "start": 28.767,
    "end": 35.167,
    "sub": null
   }
