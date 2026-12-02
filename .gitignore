@@ -50,3 +50,4 @@ projects/*/inputs/*.png
 projects/*/inputs/*.heic
 projects/*/composition/img/
 projects/*/inputs/raw/
+projects/*/storyboard/qa/
