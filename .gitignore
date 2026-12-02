@@ -41,3 +41,10 @@ projects/*/storyboard/qa-sheet.jpg
 projects/*/storyboard/qa-final-facebox.jpg
 projects/*/composition-overlay/
 projects/*/composition-captions/
+
+# 使用者自己拍的照片素材
+projects/*/inputs/photos/
+projects/*/inputs/*.jpg
+projects/*/inputs/*.jpeg
+projects/*/inputs/*.png
+projects/*/inputs/*.heic
