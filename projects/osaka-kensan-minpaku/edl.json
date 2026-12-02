@@ -1,0 +1,21 @@
+{
+  "note": "剪輯表：每段 = 原始影片 IMG_xxxx 的 [in, out] 秒；speed < 1 = 慢動作；sub = 字幕（繁中／英文）。每段口播都用語音辨識重新確認過，剪掉贅字與聽不清楚的句子。",
+  "segments": [
+    {"id": "ext",    "src": "7747", "in": 0.20, "out": 2.70, "speed": 0.6, "speech": false},
+    {"id": "entry",  "src": "7751", "in": 0.00, "out": 1.36, "speed": 0.7, "speech": false},
+    {"id": "living", "src": "7748", "in": 0.50, "out": 4.60, "speech": true, "sub": ["小客廳有一台電視", "A cosy living room with a TV"]},
+    {"id": "dish",   "src": "7752", "in": 5.60, "out": 8.60, "speech": true, "sub": ["碗筷，這邊都有", "Bowls and chopsticks, all here"]},
+    {"id": "appl1",  "src": "7749", "in": 0.00, "out": 1.40, "speech": true, "sub": ["微波爐、烤箱", "Microwave, toaster oven"]},
+    {"id": "appl2",  "src": "7749", "in": 6.25, "out": 9.84, "speech": true, "sub": ["冰箱跟洗衣機，沒有烘衣功能", "Fridge and washer (no dryer)"]},
+    {"id": "bath",   "src": "7754", "in": 1.60, "out": 5.00, "speech": true, "sub": ["一樓的衛浴，乾濕分離", "1F bathroom, wet & dry separated"]},
+    {"id": "wc1",    "src": "7750", "in": 0.00, "out": 1.90, "speech": true, "sub": ["樓下有一間廁所", "One toilet downstairs"]},
+    {"id": "stairs", "src": "7755", "in": 3.00, "out": 7.30, "speech": true, "sub": ["樓梯有點陡，小朋友要小心", "Steep stairs, watch the little ones"]},
+    {"id": "big1",   "src": "7758", "in": 5.50, "out": 8.00, "speech": false},
+    {"id": "big2",   "src": "7762", "in": 0.50, "out": 2.50, "speech": false},
+    {"id": "small1", "src": "7757", "in": 3.00, "out": 4.90, "speech": true, "sub": ["房間，一人房", "The single room"]},
+    {"id": "small2", "src": "7766", "in": 0.00, "out": 1.75, "speech": true, "sub": ["我還睡這裡，不用擔心摔下來", "Sleeping on the floor, no falling off"]},
+    {"id": "wc2",    "src": "7756", "in": 0.00, "out": 1.25, "speech": true, "sub": ["二樓有個廁所", "Another toilet upstairs"]},
+    {"id": "amen",   "src": "7767", "in": 1.20, "out": 4.70, "speech": false},
+    {"id": "outro",  "src": "7747", "in": 0.20, "out": 2.70, "speed": 0.5, "speech": false, "hold": 3.0}
+  ]
+}

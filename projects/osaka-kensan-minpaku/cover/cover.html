@@ -1,0 +1,31 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:"Sans TC";font-weight:700;src:url("../composition/fonts/NotoSansTC-Bold.otf")}
+@font-face{font-family:"Sans TC";font-weight:900;src:url("../composition/fonts/NotoSansTC-Black.otf")}
+@font-face{font-family:"Serif TC";font-weight:700;src:url("../composition/fonts/NotoSerifTC-700.ttf")}
+@font-face{font-family:"Serif JP";font-weight:700;src:url("../composition/fonts/NotoSerifJP-700.ttf")}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;background:#000;color:#f6f0e4;font-family:"Sans TC",sans-serif}
+.bg{position:absolute;inset:0;background:url(bg.png) center/cover}
+.shade{position:absolute;inset:0;background:linear-gradient(rgba(0,0,0,.72) 0%,rgba(0,0,0,.45) 38%,rgba(0,0,0,.05) 60%,rgba(0,0,0,.35) 100%)}
+/* 個人頁格子顯示中間約 y 240～1680：重點都放在這裡 */
+.wrap{position:absolute;left:80px;right:80px;top:300px}
+.caps{font-weight:700;letter-spacing:.32em;font-size:30px;color:#d8b67a}
+.caps i{display:inline-block;width:70px;height:2px;background:#d8b67a;vertical-align:middle;margin-right:18px}
+h1{font-family:"Serif TC",serif;font-size:150px;line-height:1.12;margin-top:22px;text-shadow:0 4px 30px rgba(0,0,0,.45)}
+.jp{font-family:"Serif JP",serif;font-size:40px;color:#d8b67a;margin-top:14px}
+.line{font-size:50px;font-weight:900;margin-top:34px;text-shadow:0 2px 14px rgba(0,0,0,.6)}
+.pill{display:inline-block;margin-top:28px;background:#f6f0e4;color:#1b1713;border-radius:999px;padding:14px 34px;font-size:38px;font-weight:900}
+.handle{position:absolute;left:0;right:0;top:1600px;text-align:center;font-size:30px;letter-spacing:.14em;text-shadow:0 1px 8px rgba(0,0,0,.8)}
+</style></head><body>
+<div class="bg"></div><div class="shade"></div>
+<div class="wrap">
+  <div class="caps"><i></i>OSAKA · 大國町</div>
+  <h1>大阪獨棟<br>民宿開箱</h1>
+  <div class="jp">健杉民泊｜一棟貸しの宿</div>
+  <div class="line">整棟包下・最多 4 人・車站 5 分</div>
+  <div class="pill">2026 夏 全新裝修</div>
+</div>
+<div class="handle">@banana.dailylife</div>
+</body></html>

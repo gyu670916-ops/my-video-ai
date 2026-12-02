@@ -1,0 +1,131 @@
+{
+ "duration": 48.743,
+ "segments": [
+  {
+   "id": "ext",
+   "start": 0.0,
+   "end": 4.167,
+   "sub": null
+  },
+  {
+   "id": "entry",
+   "start": 4.167,
+   "end": 6.11,
+   "sub": null
+  },
+  {
+   "id": "living",
+   "start": 6.11,
+   "end": 10.21,
+   "sub": [
+    "小客廳有一台電視",
+    "A cosy living room with a TV"
+   ]
+  },
+  {
+   "id": "dish",
+   "start": 10.21,
+   "end": 13.21,
+   "sub": [
+    "碗筷，這邊都有",
+    "Bowls and chopsticks, all here"
+   ]
+  },
+  {
+   "id": "appl1",
+   "start": 13.21,
+   "end": 14.61,
+   "sub": [
+    "微波爐、烤箱",
+    "Microwave, toaster oven"
+   ]
+  },
+  {
+   "id": "appl2",
+   "start": 14.61,
+   "end": 18.21,
+   "sub": [
+    "冰箱跟洗衣機，沒有烘衣功能",
+    "Fridge and washer (no dryer)"
+   ]
+  },
+  {
+   "id": "bath",
+   "start": 18.21,
+   "end": 21.61,
+   "sub": [
+    "一樓的衛浴，乾濕分離",
+    "1F bathroom, wet & dry separated"
+   ]
+  },
+  {
+   "id": "wc1",
+   "start": 21.61,
+   "end": 23.51,
+   "sub": [
+    "樓下有一間廁所",
+    "One toilet downstairs"
+   ]
+  },
+  {
+   "id": "stairs",
+   "start": 23.51,
+   "end": 27.81,
+   "sub": [
+    "樓梯有點陡，小朋友要小心",
+    "Steep stairs, watch the little ones"
+   ]
+  },
+  {
+   "id": "big1",
+   "start": 27.81,
+   "end": 30.31,
+   "sub": null
+  },
+  {
+   "id": "big2",
+   "start": 30.31,
+   "end": 32.31,
+   "sub": null
+  },
+  {
+   "id": "small1",
+   "start": 32.31,
+   "end": 34.21,
+   "sub": [
+    "房間，一人房",
+    "The single room"
+   ]
+  },
+  {
+   "id": "small2",
+   "start": 34.21,
+   "end": 35.977,
+   "sub": [
+    "我還睡這裡，不用擔心摔下來",
+    "Sleeping on the floor, no falling off"
+   ]
+  },
+  {
+   "id": "wc2",
+   "start": 35.977,
+   "end": 37.243,
+   "sub": [
+    "二樓有個廁所",
+    "Another toilet upstairs"
+   ]
+  },
+  {
+   "id": "amen",
+   "start": 37.243,
+   "end": 40.743,
+   "sub": null
+  },
+  {
+   "id": "outro",
+   "start": 40.743,
+   "end": 48.743,
+   "sub": null
+  }
+ ]
+}
