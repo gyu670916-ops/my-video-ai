@@ -9,7 +9,7 @@
     {"id": "stairs", "src": "7755", "in": 3.00, "out": 7.30, "speech": true, "sub": ["樓梯有點陡，小朋友要小心", "Steep stairs, watch the little ones"]},
     {"id": "big",    "src": "7762", "in": 0.50, "out": 2.50, "speech": false},
     {"id": "small1", "src": "7757", "in": 3.00, "out": 4.90, "speech": true, "sub": ["房間，一人房", "The single room"]},
-    {"id": "small2", "src": "7766", "in": 0.00, "out": 1.75, "speech": true, "sub": ["我還睡這裡，不用擔心摔下來", "Sleep here, no worries about falling off"]},
+    {"id": "small2", "src": "7766", "in": 0.00, "out": 1.75, "speech": true, "sub": ["小孩睡這裡，不用擔心摔下來", "Kids sleep here, no worries about falling off"]},
     {"id": "amen",   "src": "7767", "in": 1.20, "out": 4.20, "speech": false},
     {"id": "outro",  "src": "7747", "in": 0.20, "out": 2.70, "speed": 0.5, "speech": false, "hold": 2.0}
   ]
