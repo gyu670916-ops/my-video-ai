@@ -1,5 +1,5 @@
 {
- "duration": 33.62,
+ "duration": 35.153,
  "segments": [
   {
    "id": "price",
@@ -65,21 +65,33 @@
    "id": "stairs",
    "start": 14.007,
    "end": 16.387,
-   "sub": null
+   "sub": [
+    "上樓看看吧！",
+    "Let's go upstairs!"
+   ]
   },
   {
    "id": "big",
    "start": 16.387,
-   "end": 17.987,
+   "end": 17.753,
    "sub": [
-    "雙人房",
-    "Double room"
+    "雙人房有電視",
+    "Double room with a TV"
+   ]
+  },
+  {
+   "id": "big2",
+   "start": 17.753,
+   "end": 19.52,
+   "sub": [
+    "每房皆有冷暖氣",
+    "A/C & heating in every room"
    ]
   },
   {
    "id": "small1",
-   "start": 17.987,
-   "end": 19.687,
+   "start": 19.52,
+   "end": 21.22,
    "sub": [
     "這間是單人房",
     "This is the single room"
@@ -87,8 +99,8 @@
   },
   {
    "id": "small2",
-   "start": 19.687,
-   "end": 21.72,
+   "start": 21.22,
+   "end": 23.253,
    "sub": [
     "小孩睡這裡，不怕掉下來",
     "Kids sleep here, no falling off"
@@ -96,8 +108,8 @@
   },
   {
    "id": "wc2",
-   "start": 21.72,
-   "end": 24.42,
+   "start": 23.253,
+   "end": 25.953,
    "sub": [
     "二樓也有廁所，上廁所不用搶",
     "Another toilet upstairs, no queueing"
@@ -105,14 +117,14 @@
   },
   {
    "id": "amen",
-   "start": 24.42,
-   "end": 27.02,
+   "start": 25.953,
+   "end": 28.553,
    "sub": null
   },
   {
    "id": "outro",
-   "start": 27.02,
-   "end": 33.62,
+   "start": 28.553,
+   "end": 35.153,
    "sub": null
   }
  ]
