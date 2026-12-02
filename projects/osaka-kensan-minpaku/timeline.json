@@ -1,49 +1,61 @@
 {
- "duration": 35.167,
+ "duration": 31.853,
  "segments": [
   {
    "id": "price",
    "start": 0.0,
-   "end": 2.2,
-   "sub": null
+   "end": 2.267,
+   "sub": [
+    "大阪民宿，一晚不用 2000 元",
+    "Under NT$2,000 a night"
+   ]
   },
   {
    "id": "ext",
-   "start": 2.2,
-   "end": 4.7,
+   "start": 2.267,
+   "end": 4.767,
    "sub": null
   },
   {
    "id": "living",
-   "start": 4.7,
-   "end": 8.8,
+   "start": 4.767,
+   "end": 6.4,
    "sub": [
-    "小客廳有一台電視",
-    "A cosy living room with a TV"
+    "一樓客廳有電視",
+    "1F living room with a TV"
+   ]
+  },
+  {
+   "id": "sofa",
+   "start": 6.4,
+   "end": 7.467,
+   "sub": [
+    "沙發床",
+    "and a sofa bed"
    ]
   },
   {
    "id": "ih",
-   "start": 8.8,
-   "end": 10.6,
+   "start": 7.467,
+   "end": 9.567,
    "sub": [
-    "流理台",
-    "The kitchenette"
+    "廚房有 IH 雙口爐",
+    "Two-burner IH stove"
    ]
   },
   {
    "id": "dish",
-   "start": 10.6,
-   "end": 13.2,
+   "start": 9.567,
+   "end": 11.607,
    "sub": [
-    "碗筷，這邊都有",
-    "Bowls and chopsticks, all here"
+    "鍋具碗筷應有盡有",
+    "Pots, bowls, chopsticks, all provided"
    ]
   },
   {
    "id": "bath",
-   "start": 13.2,
-   "end": 16.6,
+   "start": 11.607,
+   "end": 15.007,
    "sub": [
     "一樓的衛浴，乾濕分離",
     "1F bathroom, wet & dry separated"
@@ -51,8 +63,8 @@
   },
   {
    "id": "stairs",
-   "start": 16.6,
-   "end": 20.9,
+   "start": 15.007,
+   "end": 17.387,
    "sub": [
     "樓梯有點陡，小朋友要小心",
     "Steep stairs, watch the little ones"
@@ -60,14 +72,14 @@
   },
   {
    "id": "big",
-   "start": 20.9,
-   "end": 22.5,
+   "start": 17.387,
+   "end": 18.987,
    "sub": null
   },
   {
    "id": "small1",
-   "start": 22.5,
-   "end": 24.4,
+   "start": 18.987,
+   "end": 20.887,
    "sub": [
     "房間，一人房",
     "The single room"
@@ -75,8 +87,8 @@
   },
   {
    "id": "small2",
-   "start": 24.4,
-   "end": 26.167,
+   "start": 20.887,
+   "end": 22.653,
    "sub": [
     "小孩睡這裡，不用擔心摔下來",
     "Kids sleep here, no worries about falling off"
@@ -84,14 +96,14 @@
   },
   {
    "id": "amen",
-   "start": 26.167,
-   "end": 28.767,
+   "start": 22.653,
+   "end": 25.253,
    "sub": null
   },
   {
    "id": "outro",
-   "start": 28.767,
-   "end": 35.167,
+   "start": 25.253,
+   "end": 31.853,
    "sub": null
   }
  ]

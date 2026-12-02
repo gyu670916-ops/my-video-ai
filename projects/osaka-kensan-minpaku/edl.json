@@ -1,17 +1,18 @@
 {
-  "note": "35 秒版：價格放開頭。每段 = 原始影片 IMG_xxxx 的 [in, out] 秒；speed < 1 = 慢動作；hold = 最後一格停留秒數。口播都用語音辨識確認過。",
+  "note": "重錄旁白版（約 32 秒）。vo = 香蕉重錄的旁白（inputs/voN-n.wav），vo_in/vo_out = 旁白取用的秒數，vo_at = 旁白在這段第幾秒開始；畫面長度跟著旁白。其他口播是原始影片的聲音，都用語音辨識確認過。",
   "segments": [
-    {"id": "price",  "src": "7758", "in": 7.20, "out": 9.40, "speech": false},
+    {"id": "price",  "src": "7758", "in": 6.90, "out": 9.15, "speech": false, "vo": "vo1-n.wav", "vo_in": 0.05, "vo_out": 2.30, "sub": ["大阪民宿，一晚不用 2000 元", "Under NT$2,000 a night"]},
     {"id": "ext",    "src": "7747", "in": 0.20, "out": 2.70, "speech": false},
-    {"id": "living", "src": "7748", "in": 0.50, "out": 4.60, "speech": true, "sub": ["小客廳有一台電視", "A cosy living room with a TV"]},
-    {"id": "ih",     "src": "7748", "in": 5.10, "out": 6.90, "speech": true, "sub": ["流理台", "The kitchenette"]},
-    {"id": "dish",   "src": "7752", "in": 6.00, "out": 8.60, "speech": true, "sub": ["碗筷，這邊都有", "Bowls and chopsticks, all here"]},
+    {"id": "living", "src": "7748", "in": 0.50, "out": 2.12, "speech": false, "vo": "vo2-n.wav", "vo_in": 0.10, "vo_out": 1.72, "sub": ["一樓客廳有電視", "1F living room with a TV"]},
+    {"id": "sofa",   "src": "7751", "in": 0.00, "out": 1.05, "speech": false, "vo": "vo2-n.wav", "vo_in": 1.72, "vo_out": 2.77, "sub": ["沙發床", "and a sofa bed"]},
+    {"id": "ih",     "src": "7748", "in": 5.10, "out": 7.20, "speech": false, "vo": "vo3-n.wav", "vo_in": 0.06, "vo_out": 2.16, "sub": ["廚房有 IH 雙口爐", "Two-burner IH stove"]},
+    {"id": "dish",   "src": "7752", "in": 6.00, "out": 8.04, "speech": false, "vo": "vo4-n.wav", "vo_in": 0.16, "vo_out": 2.20, "sub": ["鍋具碗筷應有盡有", "Pots, bowls, chopsticks, all provided"]},
     {"id": "bath",   "src": "7754", "in": 1.60, "out": 5.00, "speech": true, "sub": ["一樓的衛浴，乾濕分離", "1F bathroom, wet & dry separated"]},
-    {"id": "stairs", "src": "7755", "in": 3.00, "out": 7.30, "speech": true, "sub": ["樓梯有點陡，小朋友要小心", "Steep stairs, watch the little ones"]},
+    {"id": "stairs", "src": "7755", "in": 3.00, "out": 5.38, "speech": false, "vo": "vo5-n.wav", "vo_in": 0.04, "vo_out": 2.42, "sub": ["樓梯有點陡，小朋友要小心", "Steep stairs, watch the little ones"]},
     {"id": "big",    "src": "7762", "in": 0.50, "out": 2.10, "speech": false},
     {"id": "small1", "src": "7757", "in": 3.00, "out": 4.90, "speech": true, "sub": ["房間，一人房", "The single room"]},
     {"id": "small2", "src": "7766", "in": 0.00, "out": 1.75, "speech": true, "sub": ["小孩睡這裡，不用擔心摔下來", "Kids sleep here, no worries about falling off"]},
     {"id": "amen",   "src": "7767", "in": 1.20, "out": 3.80, "speech": false},
-    {"id": "outro",  "src": "7747", "in": 0.20, "out": 2.40, "speed": 0.5, "speech": false, "hold": 2.0}
+    {"id": "outro",  "src": "7747", "in": 0.20, "out": 2.40, "speed": 0.5, "speech": false, "hold": 2.2, "vo": "vo6-n.wav", "vo_in": 0.02, "vo_out": 3.15, "vo_at": 3.3}
   ]
 }

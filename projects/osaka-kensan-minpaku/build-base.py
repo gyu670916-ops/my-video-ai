@@ -48,8 +48,23 @@ for i, s in enumerate(edl):
     else:
         a = f"atrim={s['in']}:{s['out']},asetpts=PTS-STARTPTS,volume=0.06,atempo={max(sp,0.5)}"
     a += f",aresample=48000,apad=whole_dur={total:.3f},atrim=0:{total:.3f}"
-    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-i", f, "-filter_complex",
-                    f"[0:v]{v}[v];[0:a]{a}[a]", "-map", "[v]", "-map", "[a]",
+    ins = ["-i", f]
+    graph = f"[0:v]{v}[v];[0:a]{a}[a]"
+    if s.get("vo"):
+        # 重錄的旁白（inputs/voN-n.wav，已降噪＋音量統一）：原音壓到很小當環境音，旁白疊上去
+        vo = proj / "inputs" / s["vo"]
+        at = int(s.get("vo_at", 0) * 1000)
+        ins += ["-i", str(vo)]
+        vlen = s["vo_out"] - s["vo_in"]
+        graph = (f"[0:v]{v}[v];"
+                 f"[0:a]atrim={s['in']}:{s['out']},asetpts=PTS-STARTPTS,volume=0.04,atempo={max(sp,0.5)},aresample=48000,"
+                 f"apad=whole_dur={total:.3f},atrim=0:{total:.3f}[amb];"
+                 f"[1:a]atrim={s['vo_in']}:{s['vo_out']},asetpts=PTS-STARTPTS,aresample=48000,"
+                 f"afade=t=in:d=0.015,afade=t=out:st={vlen-0.02:.3f}:d=0.02,adelay={at}|{at},"
+                 f"apad=whole_dur={total:.3f},atrim=0:{total:.3f}[vo];"
+                 f"[amb][vo]amix=inputs=2:normalize=0,atrim=0:{total:.3f}[a]")
+    subprocess.run(["ffmpeg", "-y", "-loglevel", "error", *ins, "-filter_complex",
+                    graph, "-map", "[v]", "-map", "[a]",
                     "-t", f"{total:.3f}", "-c:v", "libx264", "-preset", "slow", "-crf", "15", "-pix_fmt", "yuv420p",
                     "-c:a", "aac", "-b:a", "192k", "-ac", "2", str(out)], check=True)
     real = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(out)],
