@@ -11,7 +11,7 @@
     {"id": "stairs", "src": "7755", "in": 3.00, "out": 5.38, "speech": false, "vo": "vo5-n.wav", "vo_in": 0.04, "vo_out": 2.42, "sub": ["樓梯有點陡，小朋友要小心", "Steep stairs, watch the little ones"]},
     {"id": "big",    "src": "7762", "in": 0.50, "out": 2.10, "speech": false},
     {"id": "small1", "src": "7757", "in": 3.00, "out": 4.90, "speech": true, "sub": ["房間，一人房", "The single room"]},
-    {"id": "small2", "src": "7766", "in": 0.00, "out": 1.75, "speech": true, "sub": ["小孩睡這裡，不用擔心摔下來", "Kids sleep here, no worries about falling off"]},
+    {"id": "small2", "src": "7766", "in": 0.00, "out": 2.02, "speech": false, "vo": "vo7-n.wav", "vo_in": 0.30, "vo_out": 2.32, "sub": ["小孩睡這裡，不怕掉下來", "Kids sleep here, no falling off"]},
     {"id": "amen",   "src": "7767", "in": 1.20, "out": 3.80, "speech": false},
     {"id": "outro",  "src": "7747", "in": 0.20, "out": 2.40, "speed": 0.5, "speech": false, "hold": 2.2, "vo": "vo6-n.wav", "vo_in": 0.02, "vo_out": 3.15, "vo_at": 3.3}
   ]

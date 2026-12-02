@@ -1,5 +1,5 @@
 {
- "duration": 31.853,
+ "duration": 32.12,
  "segments": [
   {
    "id": "price",
@@ -88,22 +88,22 @@
   {
    "id": "small2",
    "start": 20.887,
-   "end": 22.653,
+   "end": 22.92,
    "sub": [
-    "小孩睡這裡，不用擔心摔下來",
-    "Kids sleep here, no worries about falling off"
+    "小孩睡這裡，不怕掉下來",
+    "Kids sleep here, no falling off"
    ]
   },
   {
    "id": "amen",
-   "start": 22.653,
-   "end": 25.253,
+   "start": 22.92,
+   "end": 25.52,
    "sub": null
   },
   {
    "id": "outro",
-   "start": 25.253,
-   "end": 31.853,
+   "start": 25.52,
+   "end": 32.12,
    "sub": null
   }
  ]
