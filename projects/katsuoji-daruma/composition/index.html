@@ -1,0 +1,286 @@
+<!doctype html>
+<html lang="zh-Hant" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="vendor/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Noto Sans TC"; font-weight: 400; src: url("fonts/NotoSansTC-Regular.otf"); }
+      @font-face { font-family: "Noto Sans TC"; font-weight: 700; src: url("fonts/NotoSansTC-Bold.otf"); }
+      @font-face { font-family: "Noto Sans TC"; font-weight: 900; src: url("fonts/NotoSansTC-Black.otf"); }
+      @font-face { font-family: "Noto Color Emoji"; src: url("fonts/NotoColorEmoji.ttf"); }
+
+      /* brands/banana-dailylife/brand.md */
+      :root {
+        --bg: #1e1b18; --ink: #f7f1e8; --hi: #ffffff; --muted: #bdb3a6;
+        --r1: #e8453c; --r2: #e9b949; --r3: #f4a259; --r4: #8fb8a8;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+      body { font-family: "Noto Sans TC", "Noto Color Emoji", sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+      #root { position: relative; width: 1080px; height: 1920px; background: var(--bg); overflow: hidden; }
+      .scene { position: absolute; inset: 0; overflow: hidden; }
+      .abs { position: absolute; }
+      .emo { font-family: "Noto Color Emoji", sans-serif; line-height: 1; }
+
+      /* 照片背景 */
+      .photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+      .dim { position: absolute; inset: 0; background: #000; opacity: 0; }
+      .shade-top { position: absolute; left: 0; right: 0; top: 0; height: 620px; background: linear-gradient(rgba(0,0,0,.62), rgba(0,0,0,0)); }
+      .shade-bot { position: absolute; left: 0; right: 0; bottom: 0; height: 760px; background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,.72)); }
+
+      /* 文字元件 */
+      .tag {
+        left: 65px; top: 190px; display: inline-flex; align-items: center; gap: 22px; white-space: nowrap;
+        background: var(--hi); color: var(--bg); border-radius: 999px; padding: 14px 44px 14px 16px;
+        font-size: 60px; font-weight: 900; line-height: 1.2; box-shadow: 0 10px 30px rgba(0,0,0,.35);
+      }
+      .num {
+        width: 88px; height: 88px; border-radius: 50%; background: var(--r1); color: var(--hi);
+        display: grid; place-items: center; font-size: 60px; font-weight: 900; line-height: 1;
+      }
+      .big { text-shadow: 0 6px 28px rgba(0,0,0,.7); font-weight: 900; }
+      .card {
+        background: rgba(255,255,255,.94); color: var(--bg); border-radius: 36px;
+        box-shadow: 0 14px 40px rgba(0,0,0,.4);
+      }
+
+      /* 字幕（無聲版：字幕是主角） */
+      #captions { position: absolute; left: 76px; right: 76px; top: 1375px; height: 205px; }
+      #captions p {
+        position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center;
+        text-align: center; font-size: 69px; font-weight: 700; line-height: 1.35; text-wrap: balance; opacity: 0;
+        text-shadow: 0 4px 18px rgba(0,0,0,.85), 0 0 4px rgba(0,0,0,.9);
+      }
+      #captions .kw { color: var(--r2); font-weight: 900; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="44.8" data-width="1080" data-height="1920">
+
+      <audio id="voice" src="silent.m4a" data-start="0" data-duration="44.8" data-track-index="9" data-volume="1"></audio>
+
+      <!-- S1 開場（0–5.22）：照片 02，裁掉右下路人 -->
+      <section id="g1" class="clip scene" data-start="0" data-duration="5.22" data-track-index="1">
+        <img id="p1" class="photo" src="img/p02.jpg" style="object-position:30% 30%;transform-origin:30% 25%" />
+        <div class="shade-top" style="height:900px"></div>
+        <div class="shade-bot"></div>
+        <div id="s1-a" class="abs big" style="left:65px;right:65px;top:210px;font-size:96px;line-height:1.2">一定要來<br />勝尾寺的</div>
+        <div id="s1-b" class="abs big" style="left:65px;top:450px;font-size:150px;line-height:1.1;color:var(--r3)">5 個原因</div>
+        <div id="s1-q" class="abs card" style="right:70px;top:930px;width:240px;height:320px;display:grid;place-items:center;transform:rotate(6deg)">
+          <span style="font-size:170px;font-weight:900;color:var(--r1)">?</span>
+        </div>
+      </section>
+
+      <!-- S2 第一（5.22–8.29） -->
+      <section id="g2" class="clip scene" data-start="5.22" data-duration="8.54" data-track-index="1">
+        <img id="p2" class="photo" src="img/p05.jpg" />
+        <div class="shade-top"></div>
+        <div class="shade-bot"></div>
+        <div id="d2" class="dim"></div>
+        <div id="s2-tag" class="abs tag"><span class="num">1</span>滿山「勝」字達摩</div>
+        <!-- S3 勝王寺 → 勝尾寺（8.29–13.36） -->
+        <div id="s3-card" class="abs card" style="left:140px;top:640px;width:800px;height:420px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px">
+          <span style="font-size:44px;font-weight:700;color:#6b625a">傳說・天皇賜名</span>
+          <div style="position:relative;font-size:170px;font-weight:900;line-height:1.15;display:flex">
+            <span>勝</span>
+            <span style="position:relative;width:170px;display:inline-block">
+              <span id="s3-wang" class="abs" style="left:0;top:0">王</span>
+              <span id="s3-wei" class="abs" style="left:0;top:0;color:var(--r1)">尾</span>
+            </span>
+            <span>寺</span>
+          </div>
+        </div>
+        <div id="s3-note" class="abs big" style="left:65px;right:65px;top:1110px;text-align:center;font-size:52px">「勝過王」太不敬，改一個字</div>
+      </section>
+
+      <!-- S4 第二（13.76–21.89） -->
+      <section id="g4" class="clip scene" data-start="13.76" data-duration="8.53" data-track-index="1">
+        <img id="p4" class="photo" src="img/p01.jpg" />
+        <div class="shade-top"></div>
+        <div class="shade-bot"></div>
+        <div id="d4" class="dim"></div>
+        <div id="s4-tag" class="abs tag"><span class="num">2</span>跟自己的約定</div>
+        <div id="s4-c1" class="abs card" style="left:90px;top:560px;width:900px;height:250px;display:flex;align-items:center;gap:36px;padding-left:50px">
+          <span class="emo" style="font-size:120px">✍️</span>
+          <span style="font-size:68px;font-weight:900;line-height:1.2">寫願望<br /><span style="color:var(--r1)">＋畫一隻眼</span></span>
+        </div>
+        <div id="s4-c2" class="abs card" style="left:90px;top:860px;width:900px;height:250px;display:flex;align-items:center;gap:36px;padding-left:50px">
+          <span class="emo" style="font-size:120px">🙏</span>
+          <span style="font-size:68px;font-weight:900;line-height:1.2">實現了<br /><span style="color:var(--r1)">回來還願</span></span>
+        </div>
+      </section>
+
+      <!-- S5 第三（22.29–26.24）：屋頂／欄杆／石頭 快切 -->
+      <section id="g5" class="clip scene" data-start="22.29" data-duration="3.95" data-track-index="1">
+        <img id="p5a" class="photo" src="img/p08.jpg" />
+        <img id="p5b" class="photo" src="img/p11.jpg" />
+        <img id="p5c" class="photo" src="img/p03.jpg" />
+        <div class="shade-top"></div>
+        <div class="shade-bot"></div>
+        <div id="s5-tag" class="abs tag"><span class="num">3</span>到處都是小達摩</div>
+        <div id="s5-w" class="abs big" style="left:65px;top:340px;font-size:72px;color:var(--r2)">
+          <span id="w1">屋頂</span><span id="w2">・欄杆</span><span id="w3">・石頭</span>
+        </div>
+      </section>
+
+      <!-- S6 帶孩子（26.24–29.09） -->
+      <section id="g6" class="clip scene" data-start="26.24" data-duration="2.85" data-track-index="1">
+        <img id="p6" class="photo" src="img/p07.jpg" />
+        <div class="shade-top"></div>
+        <div class="shade-bot"></div>
+        <div id="s6-tag" class="abs tag"><span class="num">3</span>到處都是小達摩</div>
+        <div id="s6-c" class="abs card" style="right:65px;top:420px;padding:28px 44px;display:flex;align-items:center;gap:20px;transform:rotate(-4deg)">
+          <span class="emo" style="font-size:90px">🔍</span>
+          <span style="font-size:64px;font-weight:900">找達摩遊戲</span>
+        </div>
+      </section>
+
+      <!-- S7 第四（29.09–32.16）：瀑布影片 -->
+      <section id="g7" class="clip scene" data-start="29.09" data-duration="3.07" data-track-index="1">
+        <img id="p7a" class="photo" src="img/p14.jpg" />
+        <img id="p7b" class="photo" src="img/p13.jpg" />
+        <div class="shade-top"></div>
+        <div class="shade-bot"></div>
+        <div id="s7-tag" class="abs tag"><span class="num">4</span>紅葉＋水車瀑布</div>
+      </section>
+
+      <!-- S8 第五（32.16–36.51）：明信片 -->
+      <section id="g8" class="clip scene" data-start="32.16" data-duration="4.35" data-track-index="1">
+        <img id="p8" class="photo" src="img/p15.jpg" style="object-position:50% 60%" />
+        <div class="shade-top"></div>
+        <div class="shade-bot"></div>
+        <div id="s8-tag" class="abs tag"><span class="num">5</span>這張明信片</div>
+        <div id="s8-big" class="abs big" style="left:65px;right:65px;top:340px;font-size:84px;line-height:1.2">把勝尾寺<br /><span style="color:var(--r3)">帶回家</span></div>
+      </section>
+
+      <!-- S9 CTA（36.51–44.8） -->
+      <section id="g9" class="clip scene" data-start="36.51" data-duration="8.29" data-track-index="1">
+        <img id="p9" class="photo" src="img/p12.jpg" />
+        <div class="dim" style="opacity:.55"></div>
+        <div id="s9-q" class="abs big" data-cta="question" style="left:65px;right:65px;top:420px;text-align:center;font-size:96px;line-height:1.3">想帶孩子去嗎？</div>
+        <div id="s9-card" class="abs card" style="left:110px;top:720px;width:860px;height:380px;border-radius:48px;display:flex;align-items:center;justify-content:center;gap:24px">
+          <span class="emo" style="font-size:110px">💬</span>
+          <span style="font-size:84px;font-weight:900">留言</span>
+          <span id="s9-kw" data-cta="keyword" style="display:inline-block;background:var(--r3);border-radius:40px;padding:10px 36px;font-size:110px;font-weight:900;line-height:1.15">勝尾寺</span>
+        </div>
+        <div id="s9-act" class="abs big" data-cta="action-tail" style="left:65px;right:65px;top:1160px;text-align:center;font-size:56px;line-height:1.4;text-wrap:balance">我私訊你交通方式和帶小孩去的小提醒！</div>
+      </section>
+
+      <div id="captions" class="clip" data-start="0" data-duration="44.8" data-track-index="5" data-hide-from="36.51">
+        <!-- CAPTIONS:BEGIN -->
+        <p data-s="0.60" data-e="3.27">一定要來勝尾寺的 5 個原因</p>
+        <p data-s="3.27" data-e="5.22">第 5 個我最喜歡</p>
+        <p data-s="5.22" data-e="8.29" style="font-size:61px">第一，滿山都是寫著「勝」的達摩</p>
+        <p data-s="8.29" data-e="10.69">傳說天皇賜名「勝王寺」</p>
+        <p data-s="10.69" data-e="12.24">寺方覺得太不敬</p>
+        <p data-s="12.24" data-e="13.76">把「王」改成「尾」</p>
+        <p data-s="13.76" data-e="17.27" style="font-size:61px">第二，這裡的達摩是跟自己的約定</p>
+        <p data-s="17.27" data-e="20.11">寫下願望，先畫上一隻眼睛</p>
+        <p data-s="20.11" data-e="22.29">實現了，再回來還願</p>
+        <p data-s="22.29" data-e="24.29">第三，屋頂、欄杆、石頭上</p>
+        <p data-s="24.29" data-e="26.24">到處都是小達摩</p>
+        <p data-s="26.24" data-e="29.09">帶孩子來，就像在玩找達摩</p>
+        <p data-s="29.09" data-e="32.16">第四，秋天的紅葉和水車瀑布</p>
+        <p data-s="32.16" data-e="34.56">第五，就是這張明信片</p>
+        <p data-s="34.56" data-e="36.51">把勝尾寺帶回家</p>
+        <p data-s="36.51" data-e="38.41">想帶孩子去嗎？</p>
+        <p data-s="38.41" data-e="39.52">留言「勝尾寺」</p>
+        <p data-s="39.52" data-e="41.30">我私訊你交通方式</p>
+        <p data-s="41.30" data-e="43.70">和帶小孩去的小提醒！</p>
+        <!-- CAPTIONS:END -->
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const fadeUp = (s, t) => tl.fromTo(s, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, t);
+      const slideIn = (s, t) => tl.fromTo(s, { opacity: 0, x: -54 }, { opacity: 1, x: 0, duration: 0.45, ease: "power2.out" }, t);
+      const pop = (s, t) => tl.fromTo(s, { opacity: 0, y: -86, scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(2.2)" }, t);
+      const fadeIn = (s, t, d = 0.35) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: d, ease: "none" }, t);
+      const fadeOut = (s, t, to = 0) => tl.to(s, { opacity: to, duration: 0.35, ease: "none" }, t);
+      const breathe = (s, t0, t1, scale = 1.06) => {
+        const n = Math.max(1, Math.floor((t1 - t0) / 1.1));
+        tl.to(s, { scale, duration: 0.55, ease: "sine.inOut", yoyo: true, repeat: n * 2 - 1 }, t0);
+      };
+      const kenburns = (s, t0, t1, from = 1.0, to = 1.08) =>
+        tl.fromTo(s, { scale: from }, { scale: to, duration: t1 - t0, ease: "none" }, t0);
+
+      // S1（第 0 格就有標題）
+      kenburns("#p1", 0, 5.22, 1.18, 1.26);
+      gsap.set("#s1-q", { opacity: 0 });
+      pop("#s1-q", 3.3);
+
+      // S2
+      kenburns("#p2", 5.22, 13.76, 1.0, 1.12);
+      slideIn("#s2-tag", 5.25);
+      // S3（疊在 S2 上）
+      gsap.set(["#s3-card", "#s3-note", "#s3-wei"], { opacity: 0 });
+      fadeOut("#s2-tag", 8.15, 0);
+      tl.to("#d2", { opacity: 0.5, duration: 0.35 }, 8.15);
+      pop("#s3-card", 8.29);
+      fadeUp("#s3-note", 10.69);
+      tl.to("#s3-wang", { y: -120, opacity: 0, duration: 0.4, ease: "power2.in" }, 12.3);
+      tl.fromTo("#s3-wei", { y: 120, opacity: 0 }, { y: 0, opacity: 1, duration: 0.45, ease: "back.out(2)" }, 12.5);
+
+      // S4
+      kenburns("#p4", 13.76, 22.29, 1.0, 1.1);
+      gsap.set(["#s4-c1", "#s4-c2"], { opacity: 0 });
+      slideIn("#s4-tag", 13.76);
+      tl.to("#d4", { opacity: 0.45, duration: 0.35 }, 17.0);
+      pop("#s4-c1", 17.27);
+      pop("#s4-c2", 20.11);
+
+      // S5 快切
+      gsap.set(["#p5b", "#p5c", "#w2", "#w3"], { opacity: 0 });
+      kenburns("#p5a", 22.29, 23.6, 1.0, 1.05);
+      kenburns("#p5b", 23.18, 24.6, 1.0, 1.05);
+      kenburns("#p5c", 23.62, 26.24, 1.0, 1.08);
+      slideIn("#s5-tag", 22.29);
+      fadeIn("#w1", 22.73, 0.2);
+      tl.set("#p5b", { opacity: 1 }, 23.18);
+      fadeIn("#w2", 23.18, 0.2);
+      tl.set("#p5c", { opacity: 1 }, 23.62);
+      fadeIn("#w3", 23.62, 0.2);
+
+      // S6
+      kenburns("#p6", 26.24, 29.09, 1.0, 1.08);
+      gsap.set("#s6-c", { opacity: 0 });
+      pop("#s6-c", 26.6);
+
+      // S7
+      gsap.set("#p7b", { opacity: 0 });
+      kenburns("#p7a", 29.09, 30.9, 1.0, 1.06);
+      tl.to("#p7b", { opacity: 1, duration: 0.4 }, 30.7);
+      kenburns("#p7b", 30.7, 32.16, 1.0, 1.05);
+      slideIn("#s7-tag", 29.2);
+
+      // S8
+      kenburns("#p8", 32.16, 36.51, 1.0, 1.1);
+      gsap.set("#s8-big", { opacity: 0 });
+      slideIn("#s8-tag", 32.2);
+      fadeUp("#s8-big", 34.56);
+
+      // S9 CTA
+      kenburns("#p9", 36.51, 44.8, 1.0, 1.08);
+      gsap.set(["#s9-card", "#s9-act"], { opacity: 0 });
+      fadeUp("#s9-q", 36.6);
+      pop("#s9-card", 38.41);
+      breathe("#s9-kw", 38.9, 44.6, 1.06);
+      fadeUp("#s9-act", 39.52);
+
+      // 字幕
+      const hideFrom = +document.getElementById("captions").dataset.hideFrom || Infinity;
+      document.querySelectorAll("#captions p").forEach((p) => {
+        const s = +p.dataset.s, e = Math.min(+p.dataset.e, hideFrom);
+        if (s >= hideFrom) return;
+        tl.set(p, { opacity: 1 }, s);
+        tl.set(p, { opacity: 0 }, e);
+      });
+
+      tl.set({}, {}, 44.8);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

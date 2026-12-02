@@ -48,3 +48,5 @@ projects/*/inputs/*.jpg
 projects/*/inputs/*.jpeg
 projects/*/inputs/*.png
 projects/*/inputs/*.heic
+projects/*/composition/img/
+projects/*/inputs/raw/
