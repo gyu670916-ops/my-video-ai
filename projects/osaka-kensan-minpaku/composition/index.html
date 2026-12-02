@@ -52,46 +52,43 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="48.74" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="35.2" data-width="1080" data-height="1920">
 
-      <video id="a-roll" class="clip" src="base.mp4" playsinline data-start="0" data-duration="48.74" data-track-index="0"
+      <video id="a-roll" class="clip" src="base.mp4" playsinline data-start="0" data-duration="35.2" data-track-index="0"
         style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover" data-has-audio="true"></video>
 
-      <!-- 開場（0–4.17） -->
-      <section id="g-open" class="clip scene" data-start="0" data-duration="4.17" data-track-index="1">
+      <!-- 開頭：價格（0–2.2） -->
+      <section id="g-price" class="clip scene" data-start="0" data-duration="2.2" data-track-index="1">
+        <div class="shade-top" style="height:980px;background:linear-gradient(rgba(0,0,0,.72),rgba(0,0,0,.4) 65%,rgba(0,0,0,0))"></div>
+        <div id="p-loc" class="abs caps" style="left:76px;top:230px"><span class="rule"></span>OSAKA · 大阪整棟民宿</div>
+        <div id="p-lab" class="abs" style="left:76px;top:300px;font-size:52px;font-weight:900">我實付一晚</div>
+        <div id="p-num" class="abs serif" style="left:70px;top:370px;font-size:190px;line-height:1.05;letter-spacing:.01em;text-shadow:0 4px 30px rgba(0,0,0,.45)">NT$1,769</div>
+        <div id="p-sub" class="abs" style="left:78px;top:590px;font-size:36px;font-weight:700">5 晚共 NT$8,843・價格依日期而定</div>
+        <div id="p-jp" class="abs jp" style="left:78px;top:648px;font-size:30px;color:var(--gold)">1泊 約NT$1,769（日程により変動）</div>
+        <div id="p-en" class="abs en" style="left:78px;top:694px;font-size:28px;opacity:.9">What I paid per night · prices vary by date</div>
+      </section>
+
+      <!-- 外觀＋名字（2.2–4.7） -->
+      <section id="g-open" class="clip scene" data-start="2.2" data-duration="2.5" data-track-index="1">
         <div class="shade-top" style="height:900px;background:linear-gradient(rgba(0,0,0,.6),rgba(0,0,0,.25) 70%,rgba(0,0,0,0))"></div>
         <div id="o-loc" class="abs caps" style="left:76px;top:230px"><span class="rule"></span>OSAKA · DAIKOKUCHO</div>
         <div id="o-name" class="abs serif" style="left:72px;top:290px;font-size:168px;line-height:1.1;letter-spacing:.04em;text-shadow:0 4px 30px rgba(0,0,0,.45)">健杉民泊</div>
         <div id="o-jp" class="abs" style="left:78px;top:490px;font-family:'Serif JP',serif;font-weight:700;font-size:40px;color:var(--gold)">大阪・一棟貸しの宿</div>
-        <div id="o-line" class="abs" style="left:78px;top:570px;font-size:46px;font-weight:700;text-shadow:0 2px 12px rgba(0,0,0,.5)">獨棟兩層・整棟包下・最多 4 人</div>
+        <div id="o-line" class="abs" style="left:78px;top:570px;font-size:46px;font-weight:700;text-shadow:0 2px 12px rgba(0,0,0,.5)">獨棟兩層・獨立出入口・最多 4 人</div>
         <div id="o-en" class="abs en" style="left:78px;top:640px;font-size:28px;opacity:.9">Private two-storey house · up to 4 guests</div>
         <div id="o-new" class="abs" style="left:78px;top:720px;display:inline-flex;align-items:center;gap:16px;background:var(--cream);color:var(--ink);border-radius:999px;padding:12px 30px">
           <b style="font-size:36px;font-weight:900">2026 夏 全新裝修</b><span class="jp" style="font-size:28px">2026年夏 リニューアル</span>
         </div>
       </section>
 
-      <!-- 玄關＋沙發床（4.17–6.11） -->
-      <section id="g-entry" class="clip scene" data-start="4.17" data-duration="1.94" data-track-index="1">
-        <div class="shade-top"></div>
-        <div id="e-chap" class="abs chap"><span class="no caps"><span class="rule"></span>1F</span><span class="t">一樓</span></div>
-      </section>
-
-      <div id="e-cardwrap" class="clip scene" data-start="4.17" data-duration="3.5" data-track-index="2">
-          <div id="e-card" class="abs card">
-            <div class="zh">獨立出入口・一樓沙發床</div>
-            <div class="jp">専用玄関・1階ソファベッド</div>
-            <div class="en">Private entrance · sofa bed on 1F</div>
-          </div>
-      </div>
-
-      <!-- 客廳（6.11–10.21） -->
-      <section id="g-living" class="clip scene" data-start="6.11" data-duration="4.1" data-track-index="1">
+      <!-- 客廳（4.7–8.8） -->
+      <section id="g-living" class="clip scene" data-start="4.7" data-duration="4.1" data-track-index="1">
         <div class="shade-top"></div>
         <div id="l-chap" class="abs chap"><span class="no caps"><span class="rule"></span>01 · LIVING</span><span class="t">客廳</span></div>
       </section>
 
-      <!-- 廚房（10.21–18.21） -->
-      <section id="g-kit" class="clip scene" data-start="10.21" data-duration="8.0" data-track-index="1">
+      <!-- 廚房（8.8–11.8） -->
+      <section id="g-kit" class="clip scene" data-start="8.8" data-duration="3.0" data-track-index="1">
         <div class="shade-top"></div>
         <div id="k-chap" class="abs chap"><span class="no caps"><span class="rule"></span>02 · KITCHEN</span><span class="t">廚房</span></div>
         <div id="k-card" class="abs card" style="top:960px">
@@ -101,41 +98,35 @@
         </div>
       </section>
 
-      <!-- 衛浴（18.21–23.51） -->
-      <section id="g-bath" class="clip scene" data-start="18.21" data-duration="5.3" data-track-index="1">
+      <!-- 衛浴（11.8–15.2） -->
+      <section id="g-bath" class="clip scene" data-start="11.8" data-duration="3.4" data-track-index="1">
         <div class="shade-top"></div>
         <div id="b-chap" class="abs chap"><span class="no caps"><span class="rule"></span>03 · BATH</span><span class="t">衛浴</span></div>
         <div id="b-card1" class="abs card">
-          <div class="zh">一衛兩廁・每層一廁</div>
-          <div class="jp">バス1・トイレ2（各階）</div>
-          <div class="en">One bathroom · a toilet on each floor</div>
-        </div>
-        <div id="b-card2" class="abs card">
-          <div class="zh">TOTO 智慧馬桶・全套盥洗用品</div>
-          <div class="jp">TOTO温水洗浄便座・アメニティ完備</div>
-          <div class="en">TOTO smart toilet · full toiletries</div>
+          <div class="zh">一衛兩廁・TOTO 智慧馬桶</div>
+          <div class="jp">バス1・トイレ2（各階）・TOTO温水洗浄便座</div>
+          <div class="en">1 bath · 2 toilets · TOTO smart toilets</div>
         </div>
       </section>
 
-      <!-- 二樓（23.51–27.81） -->
-      <section id="g-up" class="clip scene" data-start="23.51" data-duration="4.3" data-track-index="1">
+      <!-- 二樓（15.2–19.5） -->
+      <section id="g-up" class="clip scene" data-start="15.2" data-duration="4.3" data-track-index="1">
         <div class="shade-top"></div>
         <div id="u-chap" class="abs chap"><span class="no caps"><span class="rule"></span>2F</span><span class="t">往二樓</span></div>
       </section>
 
-      <!-- 大房（27.81–32.31） -->
-      <section id="g-big" class="clip scene" data-start="27.81" data-duration="4.5" data-track-index="1">
+      <!-- 大房（19.5–21.5） -->
+      <section id="g-big" class="clip scene" data-start="19.5" data-duration="2.0" data-track-index="1">
         <div class="shade-top"></div>
         <div id="m-chap" class="abs chap"><span class="no caps"><span class="rule"></span>04 · BEDROOM</span><span class="t">二樓大房</span></div>
-        <div id="m-card" class="abs card">
-          <div class="zh">雙人床・乾淨床單・舒適床墊</div>
-          <div class="jp">ダブルベッド・清潔なリネン</div>
-          <div class="en">Double bed · fresh linen · comfy mattress</div>
+        <div id="m-card" class="abs card" style="top:560px">
+          <div class="zh">雙人床・乾淨床單</div>
+          <div class="en">Double bed · fresh linen</div>
         </div>
       </section>
 
-      <!-- 小房（32.31–35.98） -->
-      <section id="g-small" class="clip scene" data-start="32.31" data-duration="3.67" data-track-index="1">
+      <!-- 小房（21.5–25.17） -->
+      <section id="g-small" class="clip scene" data-start="21.5" data-duration="3.67" data-track-index="1">
         <div class="shade-top"></div>
         <div id="s-chap" class="abs chap"><span class="no caps"><span class="rule"></span>05 · TATAMI</span><span class="t">榻榻米小房</span></div>
         <div id="s-card" class="abs card">
@@ -145,9 +136,9 @@
         </div>
       </section>
 
-      <!-- 設備一覽（37.24–40.74） -->
-      <section id="g-amen" class="clip scene" data-start="37.24" data-duration="3.5" data-track-index="1">
-        <div class="abs" style="inset:0;background:rgba(20,16,12,.72)"></div>
+      <!-- 設備一覽（25.17–28.17） -->
+      <section id="g-amen" class="clip scene" data-start="25.17" data-duration="3.0" data-track-index="1">
+        <div class="abs" style="inset:0;background:rgba(20,16,12,.74)"></div>
         <div id="a-head" class="abs" style="left:76px;top:230px">
           <div class="caps"><span class="rule"></span>AMENITIES · 設備</div>
           <div class="serif" style="font-size:92px;margin-top:14px">設備一覽</div>
@@ -156,12 +147,12 @@
           <div class="it"><b>免費高速 Wi-Fi</b><i>Free fast Wi-Fi</i></div>
           <div class="it"><b>冷暖氣機</b><i>A/C &amp; heating</i></div>
           <div class="it"><b>電視 ×2（各層一台）</b><i>2 TVs, one per floor</i></div>
-          <div class="it"><b>冰箱・微波爐</b><i>Fridge · microwave</i></div>
-          <div class="it"><b>洗衣機</b><i>Washing machine</i></div>
+          <div class="it"><b>一樓沙發床</b><i>Sofa bed on 1F</i></div>
+          <div class="it"><b>冰箱・微波爐・烤箱</b><i>Fridge · microwave · oven</i></div>
+          <div class="it"><b>洗衣機（無烘衣）</b><i>Washer (no dryer)</i></div>
           <div class="it"><b>咖啡沖泡器具</b><i>Coffee set</i></div>
-          <div class="it"><b>吹風機</b><i>Hair dryer</i></div>
-          <div class="it"><b>全套盥洗用品</b><i>Toiletries</i></div>
-          <div class="it"><b>乾淨床單・舒適床墊</b><i>Fresh linen · mattress</i></div>
+          <div class="it"><b>吹風機・盥洗用品</b><i>Hair dryer · toiletries</i></div>
+          <div class="it"><b>舒適床墊</b><i>Comfy mattresses</i></div>
           <div class="it"><b>滅火器・逃生設施</b><i>Fire safety equipment</i></div>
         </div>
         <style>
@@ -171,110 +162,100 @@
         </style>
       </section>
 
-      <!-- 交通（40.74–43.6） -->
-      <section id="g-access" class="clip scene" data-start="40.74" data-duration="4.46" data-track-index="1">
-        <div class="abs" style="inset:0;background:rgba(20,16,12,.55)"></div>
+      <!-- 交通（28.17–31.9） -->
+      <section id="g-access" class="clip scene" data-start="28.17" data-duration="3.73" data-track-index="1">
+        <div class="abs" style="inset:0;background:rgba(20,16,12,.58)"></div>
         <div id="x-head" class="abs" style="left:76px;top:230px">
           <div class="caps"><span class="rule"></span>ACCESS · アクセス</div>
           <div class="serif" style="font-size:92px;margin-top:14px">交通</div>
         </div>
         <div id="x-1" class="abs" style="left:76px;right:76px;top:500px">
           <div style="font-size:52px;font-weight:900">地鐵 大國町站 步行 5 分</div>
-          <div style="font-size:36px;font-weight:700;margin-top:10px">直達 難波・心齋橋・梅田・天王寺，不用轉車</div>
-          <div class="jp" style="font-size:28px;color:var(--gold);margin-top:10px">大国町駅 徒歩5分｜難波・心斎橋・梅田・天王寺へ乗換なし</div>
-          <div class="en" style="font-size:28px;margin-top:6px;opacity:.85">5 min to Daikokucho Stn · direct to Namba, Shinsaibashi, Umeda, Tennoji</div>
+          <div style="font-size:36px;font-weight:700;margin-top:10px">直達 難波・心齋橋・梅田・天王寺</div>
+          <div class="jp" style="font-size:28px;color:var(--gold);margin-top:10px">大国町駅 徒歩5分｜乗換なし</div>
+          <div class="en" style="font-size:28px;margin-top:6px;opacity:.85">5 min to Daikokucho Stn · no transfers</div>
         </div>
-        <div id="x-2" class="abs" style="left:76px;right:76px;top:860px;border-top:1.5px solid rgba(216,182,122,.6);padding-top:30px">
+        <div id="x-2" class="abs" style="left:76px;right:76px;top:840px;border-top:1.5px solid rgba(216,182,122,.6);padding-top:30px">
           <div style="font-size:52px;font-weight:900">JR 今宮站 步行 5 分</div>
-          <div style="font-size:36px;font-weight:700;margin-top:10px">站外就有港南家居中心和大創</div>
-          <div class="jp" style="font-size:28px;color:var(--gold);margin-top:10px">JR今宮駅 徒歩5分｜駅前にコーナン・ダイソー</div>
-          <div class="en" style="font-size:28px;margin-top:6px;opacity:.85">5 min to JR Imamiya · Konan &amp; Daiso right outside</div>
+          <div style="font-size:36px;font-weight:700;margin-top:10px">站外就有港南家居和大創</div>
+          <div class="jp" style="font-size:28px;color:var(--gold);margin-top:10px">JR今宮駅 徒歩5分｜コーナン・ダイソー</div>
+          <div class="en" style="font-size:28px;margin-top:6px;opacity:.85">5 min to JR Imamiya · Konan &amp; Daiso</div>
         </div>
       </section>
 
-      <!-- 結尾 CTA（43.6–46.74） -->
-      <section id="g-cta" class="clip scene" data-start="45.2" data-duration="3.54" data-track-index="1">
-        <div class="abs" style="inset:0;background:rgba(20,16,12,.6)"></div>
-        <div id="c-name" class="abs serif" style="left:0;right:0;top:300px;text-align:center;font-size:110px;letter-spacing:.06em">健杉民泊</div>
-        <div id="c-host" class="abs" style="left:76px;right:76px;top:470px;text-align:center">
+      <!-- 結尾 CTA（31.9–35.2） -->
+      <section id="g-cta" class="clip scene" data-start="31.9" data-duration="3.3" data-track-index="1">
+        <div class="abs" style="inset:0;background:rgba(20,16,12,.62)"></div>
+        <div id="c-name" class="abs serif" style="left:0;right:0;top:280px;text-align:center;font-size:110px;letter-spacing:.06em">健杉民泊</div>
+        <div id="c-host" class="abs" style="left:76px;right:76px;top:450px;text-align:center">
           <div style="font-size:42px;font-weight:700">台灣人經營・中英日法 快速回覆</div>
           <div class="jp" style="font-size:28px;color:var(--gold);margin-top:10px">台湾人オーナー｜中・英・日・仏語対応</div>
-          <div class="en" style="font-size:28px;margin-top:6px;opacity:.85">Taiwanese hosts · 中文 / English / 日本語 / Français</div>
         </div>
-        <div id="c-cta" class="abs" style="left:110px;right:110px;top:760px;background:var(--cream);color:var(--ink);border-radius:36px;padding:40px 30px;text-align:center">
+        <div id="c-cta" class="abs" style="left:110px;right:110px;top:640px;background:var(--cream);color:var(--ink);border-radius:36px;padding:40px 30px;text-align:center">
           <div style="font-size:70px;font-weight:900;line-height:1.2">留言「<span style="color:#a8742a">大阪</span>」</div>
           <div style="font-size:46px;font-weight:900;margin-top:8px">拿訂房連結</div>
-          <div class="jp" style="font-size:28px;margin-top:14px;color:#6b5a44">コメント「大阪」で予約リンクをお送りします</div>
+          <div class="jp" style="font-size:28px;margin-top:14px;color:#6b5a44">コメント「大阪」で予約リンク</div>
           <div class="en" style="font-size:28px;margin-top:4px;color:#6b5a44">Comment “大阪” for the booking link</div>
         </div>
-        <div id="c-handle" class="abs en" style="left:0;right:0;top:1180px;text-align:center;font-size:30px;letter-spacing:.14em">@banana.dailylife</div>
+        <div id="c-reg" class="abs" style="left:76px;right:76px;top:1080px;text-align:center;font-size:28px;font-weight:700;opacity:.9;text-shadow:0 1px 8px rgba(0,0,0,.8)">大阪市特區民泊｜大阪市指令 大保環第24-1293号</div>
+        <div id="c-handle" class="abs en" style="left:0;right:0;top:1140px;text-align:center;font-size:30px;letter-spacing:.14em">@banana.dailylife</div>
       </section>
 
-      <div id="subband" class="clip" data-start="6.11" data-duration="31.13" data-track-index="4"></div>
+      <div id="subband" class="clip" data-start="0" data-duration="25.17" data-track-index="4"></div>
       <!-- 字幕（口播） -->
-      <div id="subs" class="clip" data-start="0" data-duration="48.74" data-track-index="5">
-        <div class="s" data-s="6.11" data-e="10.21"><div class="zh">小客廳有一台電視</div><div class="en">A cosy living room with a TV</div></div>
-        <div class="s" data-s="10.21" data-e="13.21"><div class="zh">碗筷，這邊都有</div><div class="en">Bowls and chopsticks, all here</div></div>
-        <div class="s" data-s="13.21" data-e="14.61"><div class="zh">微波爐、烤箱</div><div class="en">Microwave, toaster oven</div></div>
-        <div class="s" data-s="14.61" data-e="18.21"><div class="zh">冰箱跟洗衣機，沒有烘衣功能</div><div class="en">Fridge and washer (no dryer)</div></div>
-        <div class="s" data-s="18.21" data-e="21.61"><div class="zh">一樓的衛浴，乾濕分離</div><div class="en">1F bathroom, wet &amp; dry separated</div></div>
-        <div class="s" data-s="21.61" data-e="23.51"><div class="zh">樓下有一間廁所</div><div class="en">One toilet downstairs</div></div>
-        <div class="s" data-s="23.51" data-e="27.81"><div class="zh">樓梯有點陡，小朋友要小心</div><div class="en">Steep stairs, watch the little ones</div></div>
-        <div class="s" data-s="32.31" data-e="34.21"><div class="zh">房間，一人房</div><div class="en">The single room</div></div>
-        <div class="s" data-s="34.21" data-e="35.98"><div class="zh">我還睡這裡，不用擔心摔下來</div><div class="en">Sleep here, no worries about falling off</div></div>
-        <div class="s" data-s="35.98" data-e="37.24"><div class="zh">二樓有個廁所</div><div class="en">Another toilet upstairs</div></div>
+      <div id="subs" class="clip" data-start="0" data-duration="35.2" data-track-index="5">
+        <div class="s" data-s="0" data-e="2.2"><div class="zh">一個晚上五千塊有找</div><div class="en">Under NT$5,000 a night</div></div>
+        <div class="s" data-s="4.7" data-e="8.8"><div class="zh">小客廳有一台電視</div><div class="en">A cosy living room with a TV</div></div>
+        <div class="s" data-s="8.8" data-e="11.8"><div class="zh">碗筷，這邊都有</div><div class="en">Bowls and chopsticks, all here</div></div>
+        <div class="s" data-s="11.8" data-e="15.2"><div class="zh">一樓的衛浴，乾濕分離</div><div class="en">1F bathroom, wet &amp; dry separated</div></div>
+        <div class="s" data-s="15.2" data-e="19.5"><div class="zh">樓梯有點陡，小朋友要小心</div><div class="en">Steep stairs, watch the little ones</div></div>
+        <div class="s" data-s="21.5" data-e="23.4"><div class="zh">房間，一人房</div><div class="en">The single room</div></div>
+        <div class="s" data-s="23.4" data-e="25.17"><div class="zh">我還睡這裡，不用擔心摔下來</div><div class="en">Sleep here, no worries about falling off</div></div>
       </div>
 
-      <div id="handle" data-layout-ignore class="abs handle clip en" data-start="4.17" data-duration="41.03" data-track-index="6">@banana.dailylife</div>
+      <div id="handle" data-layout-ignore class="abs handle clip en" data-start="4.7" data-duration="27.2" data-track-index="6">@banana.dailylife</div>
     </div>
 
     <script>
       const tl = gsap.timeline({ paused: true });
       const up = (s, t, d = 0.6) => tl.fromTo(s, { opacity: 0, y: 26 }, { opacity: 1, y: 0, duration: d, ease: "power3.out" }, t);
       const fade = (s, t, d = 0.4) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: d, ease: "none" }, t);
-      const out = (s, t, d = 0.3) => tl.to(s, { opacity: 0, duration: d, ease: "none" }, t);
-      const wipe = (s, t) => tl.fromTo(s, { opacity: 0, clipPath: "inset(0 100% 0 0)" }, { opacity: 1, clipPath: "inset(0 0% 0 0)", duration: 0.7, ease: "power3.inOut" }, t);
+      const wipe = (s, t) => tl.fromTo(s, { opacity: 0, clipPath: "inset(0 100% 0 0)" }, { opacity: 1, clipPath: "inset(0 0% 0 0)", duration: 0.6, ease: "power3.inOut" }, t);
 
-      // 開場：標題第 0 格就在畫面上
-      tl.fromTo("#o-name", { scale: 1.035, transformOrigin: "0% 50%" }, { scale: 1, duration: 2.4, ease: "power2.out" }, 0);
-      gsap.set(["#o-jp", "#o-line", "#o-en", "#o-new"], { opacity: 0 });
-      wipe("#o-jp", 0.5);
-      up("#o-line", 1.1);
-      fade("#o-en", 1.5);
-      up("#o-new", 2.2);
+      // 開頭價格：第 0 格就有大字
+      tl.fromTo("#p-num", { scale: 1.04, transformOrigin: "0% 50%" }, { scale: 1, duration: 2.0, ease: "power2.out" }, 0);
+      // 價格細節第 0 格就顯示，讓觀眾有最多時間讀
 
-      // 章節＋字卡
-      up("#e-chap", 4.2); up("#e-card", 4.45);
-      up("#l-chap", 6.15);
-      up("#k-chap", 10.25); up("#k-card", 10.7);
-      up("#b-chap", 18.25); up("#b-card1", 18.7);
-      gsap.set("#b-card2", { opacity: 0 }); out("#b-card1", 21.45, 0.2); up("#b-card2", 21.65);
-      tl.fromTo("#u-chap .t", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 23.6);
-      fade("#u-chap .no", 23.55);
-      up("#m-chap", 27.9); up("#m-card", 28.4);
-      up("#s-chap", 32.35); up("#s-card", 32.8);
+      // 名字
+      tl.fromTo("#o-name", { scale: 1.035, transformOrigin: "0% 50%" }, { scale: 1, duration: 2.0, ease: "power2.out" }, 2.2);
+      up("#o-loc", 2.2, 0.4);
+      wipe("#o-jp", 2.4); up("#o-line", 2.6); fade("#o-en", 2.8); up("#o-new", 3.0);
 
-      // 設備：一項一項出現
-      up("#a-head", 37.3);
-      gsap.utils.toArray("#a-list .it").forEach((el, i) => up(el, 37.55 + i * 0.12, 0.45));
+      up("#l-chap", 4.75);
+      up("#k-chap", 8.85); up("#k-card", 9.1);
+      up("#b-chap", 11.85); up("#b-card1", 12.1);
+      fade("#u-chap .no", 15.25);
+      tl.fromTo("#u-chap .t", { opacity: 0, x: -30 }, { opacity: 1, x: 0, duration: 0.6, ease: "power3.out" }, 15.3);
+      up("#m-chap", 19.55); up("#m-card", 19.75);
+      up("#s-chap", 21.55); up("#s-card", 21.8);
 
-      // 交通
-      up("#x-head", 40.8); up("#x-1", 41.05); up("#x-2", 41.6);
+      up("#a-head", 25.2);
+      gsap.utils.toArray("#a-list .it").forEach((el, i) => up(el, 25.35 + i * 0.08, 0.4));
 
-      // CTA
-      up("#c-name", 45.25); up("#c-host", 45.55);
-      tl.fromTo("#c-cta", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.55, ease: "back.out(1.8)" }, 45.9);
-      up("#c-handle", 46.2);
+      up("#x-head", 28.2); up("#x-1", 28.4); up("#x-2", 28.8);
 
-      // 字幕：每則淡入淡出
+      up("#c-name", 31.95); up("#c-host", 32.2);
+      tl.fromTo("#c-cta", { opacity: 0, scale: 0.92 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(1.8)" }, 32.5);
+      fade("#c-reg", 32.2); fade("#c-handle", 32.4);
+
       document.querySelectorAll("#subs .s").forEach((p) => {
         const s = +p.dataset.s, e = +p.dataset.e;
-        tl.fromTo(p, { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "none" }, s);
+        if (s === 0) tl.set(p, { opacity: 1 }, 0); else tl.fromTo(p, { opacity: 0 }, { opacity: 1, duration: 0.15, ease: "none" }, s);
         tl.to(p, { opacity: 0, duration: 0.12, ease: "none" }, e - 0.12);
       });
+      gsap.set("#subband", { opacity: 1 });
 
-      fade("#subband", 6.11, 0.3);
-      tl.set({}, {}, 48.74);
+      tl.set({}, {}, 35.2);
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;
     </script>

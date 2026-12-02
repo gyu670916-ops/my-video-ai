@@ -25,7 +25,7 @@ GRADE = ("eq=contrast=1.05:saturation=1.10:gamma=1.04:brightness=0.012,"
          "unsharp=5:5:0.55:5:5:0,vignette=angle=PI/7")
 FIT = "scale=1080:1920:force_original_aspect_ratio=increase:flags=lanczos,crop=1080:1920"
 
-timeline, t = [], 0.0
+timeline, t, outs = [], 0.0, []
 for i, s in enumerate(edl):
     f = find(s["src"])
     dur = s["out"] - s["in"]
@@ -55,11 +55,12 @@ for i, s in enumerate(edl):
     real = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0", str(out)],
                                 capture_output=True, text=True).stdout)
     timeline.append({"id": s["id"], "start": round(t, 3), "end": round(t + real, 3), "sub": s.get("sub")})
+    outs.append(out)
     print(f"{s['id']:8s} {t:6.2f} → {t+real:6.2f}")
     t += real
 
 lst = work / "list.txt"
-lst.write_text("".join(f"file '{p.name}'\n" for p in sorted(work.glob('[0-9][0-9]-*.mp4'))))
+lst.write_text("".join(f"file '{p.name}'\n" for p in outs))  # 只接這次產生的片段
 subprocess.run(["ffmpeg", "-y", "-loglevel", "error", "-f", "concat", "-safe", "0", "-i", str(lst),
                 "-c:v", "libx264", "-preset", "slow", "-crf", "15", "-pix_fmt", "yuv420p", "-r", "30",
                 "-c:a", "aac", "-b:a", "192k", str(proj / "inputs" / "base.mp4")], check=True)
