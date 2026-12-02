@@ -5,10 +5,7 @@
    "id": "price",
    "start": 0.0,
    "end": 2.2,
-   "sub": [
-    "一個晚上五千塊有找",
-    "Under NT$5,000 a night"
-   ]
+   "sub": null
   },
   {
    "id": "ext",

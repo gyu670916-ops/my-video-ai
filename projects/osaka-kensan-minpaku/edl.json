@@ -1,7 +1,7 @@
 {
   "note": "35 秒版：價格放開頭。每段 = 原始影片 IMG_xxxx 的 [in, out] 秒；speed < 1 = 慢動作；hold = 最後一格停留秒數。口播都用語音辨識確認過。",
   "segments": [
-    {"id": "price",  "src": "7758", "in": 7.20, "out": 9.40, "speech": true, "sub": ["一個晚上五千塊有找", "Under NT$5,000 a night"]},
+    {"id": "price",  "src": "7758", "in": 7.20, "out": 9.40, "speech": false},
     {"id": "ext",    "src": "7747", "in": 0.20, "out": 2.70, "speech": false},
     {"id": "living", "src": "7748", "in": 0.50, "out": 4.60, "speech": true, "sub": ["小客廳有一台電視", "A cosy living room with a TV"]},
     {"id": "dish",   "src": "7752", "in": 5.60, "out": 8.60, "speech": true, "sub": ["碗筷，這邊都有", "Bowls and chopsticks, all here"]},
