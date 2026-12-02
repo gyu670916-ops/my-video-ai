@@ -41,3 +41,9 @@ projects/*/storyboard/qa-sheet.jpg
 projects/*/storyboard/qa-final-facebox.jpg
 projects/*/composition-overlay/
 projects/*/composition-captions/
+
+# 實拍剪輯的中間檔、紀錄檔、含人臉的單張 QA 截圖
+projects/*/inputs/segs/
+projects/*/check.log
+projects/*/render.log
+projects/osaka-kensan-minpaku/storyboard/qa/frame-*.png
