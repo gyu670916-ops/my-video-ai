@@ -1,0 +1,273 @@
+<!doctype html>
+<html lang="zh-Hant" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <!-- GSAP 由 prepare-composition.py 從 node_modules 複製（不走 CDN） -->
+    <script src="vendor/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Noto Sans TC"; font-weight: 400; src: url("fonts/NotoSansTC-Regular.otf"); }
+      @font-face { font-family: "Noto Sans TC"; font-weight: 700; src: url("fonts/NotoSansTC-Bold.otf"); }
+      @font-face { font-family: "Noto Sans TC"; font-weight: 900; src: url("fonts/NotoSansTC-Black.otf"); }
+      @font-face { font-family: "Noto Color Emoji"; src: url("fonts/NotoColorEmoji.ttf"); }
+
+      /* 配色：brands/doudou-dad/brand.md */
+      :root {
+        --bg: #2a2420; --ink: #f6efe4; --hi: #ffffff; --muted: #bfb3a5;
+        --r1: #e07a5f; --r2: #8fbf9f; --r3: #f2c14e; --r4: #8a8f99;
+        --soft: rgba(246, 239, 228, 0.1);
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+      body { font-family: "Noto Sans TC", "Noto Color Emoji", sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+      #root { position: relative; width: 1080px; height: 1920px; background: var(--bg); overflow: hidden; }
+      .scene { position: absolute; inset: 0; }
+      .abs { position: absolute; }
+      .emo { font-family: "Noto Color Emoji", sans-serif; line-height: 1; }
+
+      .title { left: 65px; top: 200px; font-size: 108px; font-weight: 900; letter-spacing: 0.02em; line-height: 1.2; }
+      .pill {
+        display: inline-flex; align-items: center; gap: 12px; white-space: nowrap;
+        background: var(--hi); color: var(--bg); border-radius: 999px;
+        padding: 13px 37px; font-size: 41px; font-weight: 900; line-height: 1.2;
+      }
+      .card {
+        background: var(--soft); border-radius: 36px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center;
+      }
+      .ring { position: absolute; inset: -17px; border: 10px solid var(--hi); border-radius: 46px; }
+
+      /* S1 天平長條 */
+      .bar { width: 240px; height: 600px; border-radius: 28px 28px 8px 8px; transform-origin: 50% 100%; }
+      .barlab { width: 300px; text-align: center; font-size: 54px; font-weight: 900; }
+
+      /* S3 階梯 */
+      .step {
+        width: 200px; border-radius: 24px 24px 0 0; background: var(--r2); color: var(--bg);
+        display: flex; justify-content: center; padding-top: 18px; font-size: 76px; font-weight: 900;
+      }
+
+      /* S4 工作／生活卡 */
+      .big { left: 0; top: 0; width: 500px; height: 500px; border-radius: 48px; color: var(--bg);
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px; }
+      .big .emo { font-size: 190px; }
+      .big b { font-size: 84px; font-weight: 900; line-height: 1.1; }
+      .tagbox { position: relative; width: 100%; height: 70px; }
+      .tagbox span { position: absolute; inset: 0; text-align: center; font-size: 56px; font-weight: 700; }
+
+      /* S5 色條 */
+      .row { left: 65px; width: 950px; height: 150px; border-radius: 30px; color: var(--bg);
+        display: flex; align-items: center; gap: 30px; padding-left: 48px; }
+      .row .emo { font-size: 80px; }
+      .row b { font-size: 64px; font-weight: 900; }
+
+      /* 字幕（無聲版：比平常大一級） */
+      #captions { position: absolute; left: 76px; right: 76px; top: 1375px; height: 205px; }
+      #captions p {
+        position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center;
+        text-align: center; font-size: 76px; font-weight: 700; line-height: 1.35; text-wrap: balance; opacity: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="35.7" data-width="1080" data-height="1920">
+
+      <audio id="voice" src="silent.m4a" data-start="0" data-duration="35.7" data-track-index="9" data-volume="1"></audio>
+
+      <!-- S1＋S2：升主管 薪水反而變少（天平）＋孩子睡了（0–8） -->
+      <section id="g1" class="clip scene" data-start="0" data-duration="8" data-track-index="1">
+        <div id="s1body" class="abs" data-layout-allow-occlusion style="inset:0">
+          <h1 id="s1-title" class="abs title">升主管<br />薪水反而變少</h1>
+          <div id="s1-base" class="abs" style="left:160px;top:1140px;width:760px;height:10px;border-radius:5px;background:var(--ink);opacity:.5"></div>
+          <div id="s1-work" class="abs bar" style="left:230px;top:540px;background:var(--r1)"></div>
+          <div id="s1-pay" class="abs bar" style="left:610px;top:540px;background:var(--r4)"></div>
+          <div id="s1-worklab" class="abs barlab" style="left:200px;top:1165px"><span class="emo">📋</span> 事情</div>
+          <div id="s1-paylab" class="abs barlab" style="left:580px;top:1165px"><span class="emo">💰</span> 薪水</div>
+          <div id="s1-pill" class="abs" style="left:0;right:0;top:1255px;text-align:center"><span class="pill" style="font-size:48px">責任制・沒有加班費</span></div>
+        </div>
+        <div id="s2-kid" class="abs card" data-layout-allow-overlap style="left:190px;top:470px;width:700px;height:460px;background:#3a322c">
+          <span class="emo" style="font-size:150px">🌙👧💤</span>
+          <span style="font-size:80px;font-weight:900">孩子睡了</span>
+        </div>
+        <div id="s2-home" class="abs card" data-layout-allow-overlap style="left:500px;top:990px;width:420px;height:250px;background:var(--r1);color:var(--bg);gap:8px">
+          <span class="emo" style="font-size:100px">🏢</span>
+          <span style="font-size:60px;font-weight:900">我才到家</span>
+        </div>
+      </section>
+
+      <!-- S3：用錢有順序（8–13.6） -->
+      <section id="g3" class="clip scene" data-start="8" data-duration="5.6" data-track-index="1">
+        <h1 id="s3-title" class="abs title">用錢有順序</h1>
+        <div id="s3-guide" class="abs card" style="left:65px;top:400px;width:280px;height:230px">
+          <span class="emo" style="font-size:100px">🤝</span><span style="font-size:52px;font-weight:900">貴人</span>
+        </div>
+        <div id="s3-stairs" class="abs" style="left:0;top:0;width:1080px;height:1300px">
+          <div id="st1" class="abs step" style="left:120px;top:1090px;height:160px">1</div>
+          <div id="st2" class="abs step" style="left:330px;top:930px;height:320px">2</div>
+          <div id="st3" class="abs step" style="left:540px;top:770px;height:480px">3</div>
+          <div id="st4" class="abs step" style="left:750px;top:610px;height:640px">4</div>
+        </div>
+        <div id="s3-pill" class="abs pill" style="right:65px;top:440px;font-size:46px">原來我一直搞反了</div>
+      </section>
+
+      <!-- S4＋S4b：工作是副業 生活才是主業（13.6–19.2） -->
+      <section id="g4" class="clip scene" data-start="13.6" data-duration="5.6" data-track-index="1">
+        <h1 id="s4-title" class="abs title" style="font-size:100px">工作是副業<br />生活才是主業</h1>
+        <div id="c-work" class="abs big" data-layout-allow-overlap style="background:var(--r1)">
+          <span class="emo">💼</span><b>工作</b>
+          <div class="tagbox"><span id="work-main">主業</span><span id="work-side">副業</span></div>
+        </div>
+        <div id="c-life" class="abs big" data-layout-allow-overlap style="background:var(--r4)">
+          <span class="emo">🏡</span><b>生活</b>
+          <div class="tagbox"><span id="life-side">副業</span><span id="life-main">主業</span></div>
+          <div id="s4-ring" class="ring" style="border-radius:62px"></div>
+        </div>
+        <div id="s4b-ot" class="abs pill" style="left:620px;top:1070px;width:300px;justify-content:center;background:var(--bg);color:var(--ink);border:4px solid var(--ink);font-size:44px">不用加班</div>
+        <div id="s4b-fam" class="abs" style="left:90px;top:1120px;width:480px;white-space:nowrap;height:170px;border-radius:36px;background:var(--r3);color:var(--bg);display:flex;align-items:center;justify-content:center;gap:20px">
+          <span class="emo" style="font-size:80px">👨👧</span><b style="font-size:60px;font-weight:900">陪家人</b>
+        </div>
+      </section>
+
+      <!-- S5：投資自己 才是底氣（19.2–25.4） -->
+      <section id="g5" class="clip scene" data-start="19.2" data-duration="6.2" data-track-index="1">
+        <h1 id="s5-title" class="abs title">投資自己<br />才是底氣</h1>
+        <div id="s5-seed" class="abs emo" style="left:780px;top:250px;font-size:170px">🌱</div>
+        <div id="r1" class="abs row" style="top:620px;background:var(--r2)"><span class="emo">💰</span><b>學用錢</b></div>
+        <div id="r2" class="abs row" style="top:800px;background:var(--r3)"><span class="emo">🤝</span><b>交對朋友</b></div>
+        <div id="r3" class="abs row" style="top:980px;background:var(--r2)"><span class="emo">🚪</span><b>打開認知的邊界</b></div>
+      </section>
+
+      <!-- S6：我是荳荳爸（25.4–29.2） -->
+      <section id="g6" class="clip scene" data-start="25.4" data-duration="3.8" data-track-index="1">
+        <div id="s6-emo" class="abs emo" style="left:0;right:0;top:520px;text-align:center;font-size:220px">👨👧</div>
+        <div id="s6-name" class="abs" style="left:0;right:0;top:820px;text-align:center"><span class="pill" style="font-size:72px;padding:16px 56px">荳荳爸</span></div>
+      </section>
+
+      <!-- S7：結尾 CTA（29.2–35.7）；文字由 project.json 填入 -->
+      <section id="g7" class="clip scene" data-start="29.2" data-duration="6.5" data-track-index="1">
+        <div id="s7-q" class="abs" data-cta="question" style="left:130px;right:130px;top:400px;text-align:center;font-size:80px;font-weight:900;line-height:1.3">想知道你的用錢順序，還差哪一步？</div>
+        <div id="s7-card" class="abs" style="left:110px;top:760px;width:860px;height:360px;border-radius:48px;background:var(--hi);color:var(--bg);display:flex;align-items:center;justify-content:center;gap:28px">
+          <span class="emo" style="font-size:110px">💬</span>
+          <span style="font-size:84px;font-weight:900">留言</span>
+          <span id="s7-kw" data-cta="keyword" style="display:inline-block;background:var(--r3);border-radius:40px;padding:10px 40px;font-size:130px;font-weight:900;line-height:1.15">順序</span>
+        </div>
+        <div id="s7-act" class="abs" data-cta="action-tail" style="left:65px;right:65px;top:1170px;text-align:center;font-size:52px;font-weight:700">領取「拿回時間的財務順序檢查表」！</div>
+      </section>
+
+      <!-- 字幕（prepare-composition.py 依 transcript.srt 產生） -->
+      <div id="captions" class="clip" data-start="0" data-duration="35.7" data-track-index="5" data-hide-from="29.2">
+        <!-- CAPTIONS:BEGIN -->
+        <p data-s="0.60" data-e="2.40">升上主管後，事情變多</p>
+        <p data-s="2.40" data-e="4.00">薪水反而變少</p>
+        <p data-s="4.00" data-e="6.00">責任制，沒有加班費</p>
+        <p data-s="6.00" data-e="8.00">孩子睡了，我才到家</p>
+        <p data-s="8.00" data-e="9.40">後來貴人告訴我</p>
+        <p data-s="9.40" data-e="11.20">用錢是有順序的</p>
+        <p data-s="11.20" data-e="13.60">我才發現，我一直搞反了</p>
+        <p data-s="13.60" data-e="16.20">工作是副業，生活才是主業</p>
+        <p data-s="16.20" data-e="17.60">現在我不用加班</p>
+        <p data-s="17.60" data-e="19.20">有時間陪家人</p>
+        <p data-s="19.20" data-e="20.80">拿回選擇權的底氣</p>
+        <p data-s="20.80" data-e="22.20">是投資自己</p>
+        <p data-s="22.20" data-e="23.60">學用錢、交對朋友</p>
+        <p data-s="23.60" data-e="25.40">打開認知的邊界</p>
+        <p data-s="25.40" data-e="26.40">我是荳荳爸</p>
+        <p data-s="26.40" data-e="29.20">用財務順序拿回選擇權的人</p>
+        <p data-s="29.20" data-e="31.00">想知道你的用錢順序</p>
+        <p data-s="31.00" data-e="32.40">還差哪一步？</p>
+        <p data-s="32.40" data-e="34.60" style="font-size:70px">留言「順序」，領取檢查表！</p>
+        <!-- CAPTIONS:END -->
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+
+      const fadeUp = (s, t) => tl.fromTo(s, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, t);
+      const slideIn = (s, t) => tl.fromTo(s, { opacity: 0, x: -54 }, { opacity: 1, x: 0, duration: 0.45, ease: "power2.out" }, t);
+      const pop = (s, t) => tl.fromTo(s, { opacity: 0, y: -86, scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(2.2)" }, t);
+      const fadeIn = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "none" }, t);
+      const fadeOut = (s, t, to = 0) => tl.to(s, { opacity: to, duration: 0.35, ease: "none" }, t);
+      const breathe = (s, t, end, scale = 1.025) => {
+        const n = Math.max(1, Math.floor((end - t) / 1.1));
+        tl.to(s, { scale, duration: 0.55, ease: "sine.inOut", yoyo: true, repeat: n * 2 - 1 }, t);
+      };
+
+      // S1（0–6）：標題第 0 格就在
+      gsap.set(["#s1-base", "#s1-worklab", "#s1-paylab", "#s1-pill"], { opacity: 0 });
+      gsap.set("#s1-work", { scaleY: 0.5, opacity: 0 });
+      gsap.set("#s1-pay", { scaleY: 0.75, opacity: 0 });
+      fadeIn("#s1-base", 0.6);
+      fadeIn(["#s1-work", "#s1-pay", "#s1-worklab", "#s1-paylab"], 0.6);
+      tl.to("#s1-work", { scaleY: 1, duration: 0.8, ease: "power2.out" }, 1.6);   // 事情
+      tl.to("#s1-pay", { scaleY: 0.33, duration: 0.8, ease: "power2.out" }, 2.4); // 薪水
+      pop("#s1-pill", 4.0);                                                       // 責任制
+      // S2（6–8）
+      gsap.set(["#s2-kid", "#s2-home"], { opacity: 0 });
+      fadeOut("#s1body", 6.0, 0.3);
+      pop("#s2-kid", 6.0);   // 孩子
+      pop("#s2-home", 6.8);  // 我才到家
+
+      // S3（8–13.6）
+      gsap.set(["#s3-guide", "#st1", "#st2", "#st3", "#st4", "#s3-pill"], { opacity: 0 });
+      fadeUp("#s3-title", 8.05);
+      pop("#s3-guide", 8.4);                       // 貴人
+      ["#st1", "#st2", "#st3", "#st4"].forEach((s, i) => fadeUp(s, 10.2 + i * 0.3)); // 順序
+      pop("#s3-pill", 11.2);                       // 我才發現…搞反
+      tl.to("#s3-stairs", { x: 14, duration: 0.1, ease: "sine.inOut", yoyo: true, repeat: 3 }, 12.6); // 搞反
+
+      // S4（13.6–16.2）：工作／生活對調
+      gsap.set("#c-work", { x: 80, y: 580, scale: 1 });
+      gsap.set("#c-life", { x: 520, y: 650, scale: 0.6 });
+      gsap.set(["#work-side", "#life-main", "#s4-ring", "#s4b-ot", "#s4b-fam"], { opacity: 0 });
+      gsap.set("#c-life", { opacity: 0 });
+      gsap.set("#c-work", { opacity: 0 });
+      fadeUp("#s4-title", 13.65);
+      fadeIn("#c-work", 13.65);
+      fadeIn("#c-life", 13.95);
+      // 14.6「生活」：交換位置與大小
+      tl.to("#c-work", { x: 520, y: 650, scale: 0.6, backgroundColor: "#8a8f99", duration: 0.7, ease: "power2.inOut" }, 14.6);
+      tl.to("#c-life", { x: 80, y: 580, scale: 1, backgroundColor: "#f2c14e", duration: 0.7, ease: "power2.inOut" }, 14.6);
+      fadeOut("#work-main", 14.8); fadeIn("#work-side", 14.8);
+      fadeOut("#life-side", 14.8); fadeIn("#life-main", 14.8);
+      fadeIn("#s4-ring", 15.4);                     // 主業
+      breathe("#s4-ring", 15.5, 19.1, 1.015);
+      // S4b（16.2–19.2）
+      fadeUp("#s4b-ot", 16.8);                      // 不用加班
+      pop("#s4b-fam", 18.2);                        // 陪家人
+
+      // S5（19.2–25.4）
+      gsap.set(["#s5-seed", "#r1", "#r2", "#r3"], { opacity: 0 });
+      fadeUp("#s5-title", 19.25);
+      pop("#s5-seed", 21.0);                        // 投資自己
+      slideIn("#r1", 22.2);                         // 學用錢
+      slideIn("#r2", 22.8);                         // 交對朋友
+      slideIn("#r3", 23.6);                         // 打開
+
+      // S6（25.4–29.2）
+      gsap.set(["#s6-emo", "#s6-name"], { opacity: 0 });
+      fadeIn("#s6-emo", 25.45);
+      pop("#s6-name", 25.8);                        // 荳荳爸
+
+      // S7 CTA（29.2–35.7）
+      gsap.set(["#s7-q", "#s7-card", "#s7-act"], { opacity: 0 });
+      fadeUp("#s7-q", 29.25);
+      pop("#s7-card", 32.4);                        // 留言
+      breathe("#s7-kw", 32.9, 35.6, 1.06);
+      fadeUp("#s7-act", 33.2);                      // 領取
+
+      // 字幕
+      const hideFrom = +document.getElementById("captions").dataset.hideFrom || Infinity;
+      document.querySelectorAll("#captions p").forEach((p) => {
+        const s = +p.dataset.s, e = Math.min(+p.dataset.e, hideFrom);
+        if (s >= hideFrom) return;
+        tl.set(p, { opacity: 1 }, s);
+        tl.set(p, { opacity: 0 }, e);
+      });
+
+      tl.set({}, {}, 35.7);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>

@@ -3,8 +3,12 @@
   "brand": "doudou-dad",
   "mode": "A",
   "cta": {
-    "question": "想知道你現在的用錢順序，離拿回時間還差哪一步嗎？",
+    "question": "想知道你的用錢順序，還差哪一步？",
     "action": "留言「順序」，領取「拿回時間的財務順序檢查表」！",
     "keyword": "順序"
+  },
+  "caption": {
+    "px": 76,
+    "line_units": 12
   }
 }
