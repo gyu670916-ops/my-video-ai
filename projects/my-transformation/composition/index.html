@@ -58,7 +58,7 @@
       /* S5 色條 */
       .row { left: 65px; width: 950px; height: 150px; border-radius: 30px; color: var(--bg);
         display: flex; align-items: center; gap: 30px; padding-left: 48px; }
-      .row .emo { font-size: 80px; }
+      .row .emo { font-size: 72px; }
       .row b { font-size: 64px; font-weight: 900; }
 
       /* 字幕（無聲版：比平常大一級） */
@@ -74,23 +74,35 @@
 
       <audio id="voice" src="silent.m4a" data-start="0" data-duration="35.7" data-track-index="9" data-volume="1"></audio>
 
-      <!-- S1＋S2：升主管 薪水反而變少（天平）＋孩子睡了（0–8） -->
+      <!-- S1＋S2：升主管 薪水反而變少（爸爸在辦公桌）＋孩子睡了（0–8） -->
       <section id="g1" class="clip scene" data-start="0" data-duration="8" data-track-index="1">
         <div id="s1body" class="abs" data-layout-allow-occlusion style="inset:0">
           <h1 id="s1-title" class="abs title">升主管<br />薪水反而變少</h1>
-          <div id="s1-base" class="abs" style="left:160px;top:1140px;width:760px;height:10px;border-radius:5px;background:var(--ink);opacity:.5"></div>
-          <div id="s1-work" class="abs bar" style="left:230px;top:540px;background:var(--r1)"></div>
-          <div id="s1-pay" class="abs bar" style="left:610px;top:540px;background:var(--r4)"></div>
-          <div id="s1-worklab" class="abs barlab" style="left:200px;top:1165px"><span class="emo">📋</span> 事情</div>
-          <div id="s1-paylab" class="abs barlab" style="left:580px;top:1165px"><span class="emo">💰</span> 薪水</div>
-          <div id="s1-pill" class="abs" style="left:0;right:0;top:1255px;text-align:center"><span class="pill" style="font-size:48px">責任制・沒有加班費</span></div>
+          <div id="s1-dad" class="abs emo" data-layout-allow-overlap style="left:110px;top:640px;font-size:270px">👨‍💼</div>
+          <div id="s1-pc" class="abs emo" data-layout-allow-overlap style="left:330px;top:820px;font-size:150px">💻</div>
+          <div id="s1-desk" class="abs" style="left:90px;top:975px;width:860px;height:14px;border-radius:7px;background:var(--ink);opacity:.45"></div>
+          <div id="s1-papers" class="abs" style="left:0;top:0">
+            <div data-layout-allow-overlap class="abs emo paper" style="left:610px;top:885px;font-size:90px">📄</div>
+            <div data-layout-allow-overlap class="abs emo paper" style="left:620px;top:815px;font-size:90px">📄</div>
+            <div data-layout-allow-overlap class="abs emo paper more" style="left:605px;top:745px;font-size:90px">📄</div>
+            <div data-layout-allow-overlap class="abs emo paper more" style="left:622px;top:675px;font-size:90px">📄</div>
+            <div data-layout-allow-overlap class="abs emo paper more" style="left:608px;top:605px;font-size:90px">📄</div>
+            <div data-layout-allow-overlap class="abs emo paper more" style="left:618px;top:535px;font-size:90px">📄</div>
+          </div>
+          <div id="s1-money" class="abs emo" style="left:790px;top:840px;font-size:130px;transform-origin:50% 100%">💰</div>
+          <div id="s1-worklab" class="abs" style="left:560px;top:1005px;font-size:50px;font-weight:900;color:var(--r1)">事情 ▲</div>
+          <div id="s1-paylab" class="abs" style="left:770px;top:1005px;font-size:50px;font-weight:900;color:var(--r4)">薪水 ▼</div>
+          <div id="s1-pill" class="abs" style="left:0;right:0;top:1120px;text-align:center"><span class="pill" style="font-size:48px">責任制・沒有加班費</span></div>
         </div>
-        <div id="s2-kid" class="abs card" data-layout-allow-overlap style="left:190px;top:470px;width:700px;height:460px;background:#3a322c">
-          <span class="emo" style="font-size:150px">🌙👧💤</span>
-          <span style="font-size:80px;font-weight:900">孩子睡了</span>
+        <div id="s2-moon" class="abs emo" style="left:800px;top:440px;font-size:120px">🌙</div>
+        <div id="s2-kid" class="abs card" data-layout-allow-overlap style="left:90px;top:580px;width:440px;height:520px;background:#3a322c">
+          <span class="emo" style="font-size:120px">👧💤</span>
+          <span class="emo" style="font-size:120px">🛏️</span>
+          <span style="font-size:64px;font-weight:900">孩子睡了</span>
         </div>
-        <div id="s2-home" class="abs card" data-layout-allow-overlap style="left:500px;top:990px;width:420px;height:250px;background:var(--r1);color:var(--bg);gap:8px">
-          <span class="emo" style="font-size:100px">🏢</span>
+        <div id="s2-home" class="abs card" data-layout-allow-overlap style="left:560px;top:580px;width:370px;height:520px;background:var(--r1);color:var(--bg)">
+          <span class="emo" style="font-size:120px">🚪</span>
+          <span class="emo" style="font-size:120px">👨‍💼😮‍💨</span>
           <span style="font-size:60px;font-weight:900">我才到家</span>
         </div>
       </section>
@@ -98,16 +110,21 @@
       <!-- S3：用錢有順序（8–13.6） -->
       <section id="g3" class="clip scene" data-start="8" data-duration="5.6" data-track-index="1">
         <h1 id="s3-title" class="abs title">用錢有順序</h1>
-        <div id="s3-guide" class="abs card" style="left:65px;top:400px;width:280px;height:230px">
-          <span class="emo" style="font-size:100px">🤝</span><span style="font-size:52px;font-weight:900">貴人</span>
+        <div id="s3-dad" class="abs emo" style="left:80px;top:400px;font-size:150px">👨</div>
+        <div id="s3-guide" class="abs" style="left:270px;top:400px;width:170px;text-align:center">
+          <div class="emo" style="font-size:150px">🧑</div>
+          <div style="font-size:44px;font-weight:900;margin-top:6px">貴人</div>
         </div>
+        <div id="s3-bubble" class="abs pill" style="left:480px;top:430px;font-size:56px"><span class="emo">💬</span>1 → 2 → 3</div>
         <div id="s3-stairs" class="abs" style="left:0;top:0;width:1080px;height:1300px">
           <div id="st1" class="abs step" style="left:120px;top:1090px;height:160px">1</div>
           <div id="st2" class="abs step" style="left:330px;top:930px;height:320px">2</div>
           <div id="st3" class="abs step" style="left:540px;top:770px;height:480px">3</div>
           <div id="st4" class="abs step" style="left:750px;top:610px;height:640px">4</div>
+          <div id="s3-climb" class="abs emo" style="left:160px;top:960px;font-size:120px">👨</div>
+          <div id="s3-think" class="abs emo" style="left:260px;top:880px;font-size:80px">🤔</div>
         </div>
-        <div id="s3-pill" class="abs pill" style="right:65px;top:440px;font-size:46px">原來我一直搞反了</div>
+        <div id="s3-pill" class="abs" style="left:0;right:0;top:1270px;text-align:center"><span class="pill" style="font-size:46px">原來我一直搞反了</span></div>
       </section>
 
       <!-- S4＋S4b：工作是副業 生活才是主業（13.6–19.2） -->
@@ -123,8 +140,8 @@
           <div id="s4-ring" class="ring" style="border-radius:62px"></div>
         </div>
         <div id="s4b-ot" class="abs pill" style="left:620px;top:1070px;width:300px;justify-content:center;background:var(--bg);color:var(--ink);border:4px solid var(--ink);font-size:44px">不用加班</div>
-        <div id="s4b-fam" class="abs" style="left:90px;top:1120px;width:480px;white-space:nowrap;height:170px;border-radius:36px;background:var(--r3);color:var(--bg);display:flex;align-items:center;justify-content:center;gap:20px">
-          <span class="emo" style="font-size:80px">👨👧</span><b style="font-size:60px;font-weight:900">陪家人</b>
+        <div id="s4b-fam" class="abs" style="left:65px;top:1120px;width:560px;white-space:nowrap;height:170px;border-radius:36px;background:var(--r3);color:var(--bg);display:flex;align-items:center;justify-content:center;gap:20px">
+          <span class="emo" style="font-size:80px">👨👧🎈</span><b style="font-size:60px;font-weight:900">陪家人</b>
         </div>
       </section>
 
@@ -132,19 +149,20 @@
       <section id="g5" class="clip scene" data-start="19.2" data-duration="6.2" data-track-index="1">
         <h1 id="s5-title" class="abs title">投資自己<br />才是底氣</h1>
         <div id="s5-seed" class="abs emo" style="left:780px;top:250px;font-size:170px">🌱</div>
-        <div id="r1" class="abs row" style="top:620px;background:var(--r2)"><span class="emo">💰</span><b>學用錢</b></div>
-        <div id="r2" class="abs row" style="top:800px;background:var(--r3)"><span class="emo">🤝</span><b>交對朋友</b></div>
-        <div id="r3" class="abs row" style="top:980px;background:var(--r2)"><span class="emo">🚪</span><b>打開認知的邊界</b></div>
+        <div id="r1" class="abs row" style="top:620px;background:var(--r2)"><span class="emo">👨📖</span><b>學用錢</b></div>
+        <div id="r2" class="abs row" style="top:800px;background:var(--r3)"><span class="emo">👨🤝🧑</span><b>交對朋友</b></div>
+        <div id="r3" class="abs row" style="top:980px;background:var(--r2)"><span class="emo">👨🚪✨</span><b>打開認知的邊界</b></div>
       </section>
 
       <!-- S6：我是荳荳爸（25.4–29.2） -->
       <section id="g6" class="clip scene" data-start="25.4" data-duration="3.8" data-track-index="1">
-        <div id="s6-emo" class="abs emo" style="left:0;right:0;top:520px;text-align:center;font-size:220px">👨👧</div>
+        <div id="s6-emo" class="abs emo" style="left:0;right:0;top:520px;text-align:center;font-size:200px">👋👨👧</div>
         <div id="s6-name" class="abs" style="left:0;right:0;top:820px;text-align:center"><span class="pill" style="font-size:72px;padding:16px 56px">荳荳爸</span></div>
       </section>
 
       <!-- S7：結尾 CTA（29.2–35.7）；文字由 project.json 填入 -->
       <section id="g7" class="clip scene" data-start="29.2" data-duration="6.5" data-track-index="1">
+        <div id="s7-wave" class="abs emo" style="left:0;right:0;top:220px;text-align:center;font-size:140px">👨👋</div>
         <div id="s7-q" class="abs" data-cta="question" style="left:130px;right:130px;top:400px;text-align:center;font-size:80px;font-weight:900;line-height:1.3">想知道你的用錢順序，還差哪一步？</div>
         <div id="s7-card" class="abs" style="left:110px;top:760px;width:860px;height:360px;border-radius:48px;background:var(--hi);color:var(--bg);display:flex;align-items:center;justify-content:center;gap:28px">
           <span class="emo" style="font-size:110px">💬</span>
@@ -194,27 +212,32 @@
       };
 
       // S1（0–6）：標題第 0 格就在
-      gsap.set(["#s1-base", "#s1-worklab", "#s1-paylab", "#s1-pill"], { opacity: 0 });
-      gsap.set("#s1-work", { scaleY: 0.5, opacity: 0 });
-      gsap.set("#s1-pay", { scaleY: 0.75, opacity: 0 });
-      fadeIn("#s1-base", 0.6);
-      fadeIn(["#s1-work", "#s1-pay", "#s1-worklab", "#s1-paylab"], 0.6);
-      tl.to("#s1-work", { scaleY: 1, duration: 0.8, ease: "power2.out" }, 1.6);   // 事情
-      tl.to("#s1-pay", { scaleY: 0.33, duration: 0.8, ease: "power2.out" }, 2.4); // 薪水
+      gsap.set(["#s1-dad", "#s1-pc", "#s1-desk", ".paper", "#s1-money", "#s1-worklab", "#s1-paylab", "#s1-pill"], { opacity: 0 });
+      fadeIn(["#s1-desk", "#s1-dad", "#s1-pc"], 0.6);
+      fadeIn(["#s1-papers .paper:not(.more)", "#s1-money"], 0.9);
+      gsap.utils.toArray("#s1-papers .more").forEach((el, i) => pop(el, 1.6 + i * 0.18)); // 事情變多
+      fadeIn("#s1-worklab", 1.8);
+      tl.to("#s1-money", { scale: 0.5, opacity: 0.55, duration: 0.8, ease: "power2.out" }, 2.4); // 薪水
+      fadeIn("#s1-paylab", 2.6);
       pop("#s1-pill", 4.0);                                                       // 責任制
       // S2（6–8）
-      gsap.set(["#s2-kid", "#s2-home"], { opacity: 0 });
-      fadeOut("#s1body", 6.0, 0.3);
+      gsap.set(["#s2-moon", "#s2-kid", "#s2-home"], { opacity: 0 });
+      fadeOut("#s1body", 6.0, 0.08);
+      fadeIn("#s2-moon", 6.0);
       pop("#s2-kid", 6.0);   // 孩子
       pop("#s2-home", 6.8);  // 我才到家
 
       // S3（8–13.6）
-      gsap.set(["#s3-guide", "#st1", "#st2", "#st3", "#st4", "#s3-pill"], { opacity: 0 });
+      gsap.set(["#s3-dad", "#s3-guide", "#s3-bubble", "#st1", "#st2", "#st3", "#st4", "#s3-climb", "#s3-think", "#s3-pill"], { opacity: 0 });
       fadeUp("#s3-title", 8.05);
+      fadeUp("#s3-dad", 8.1);
       pop("#s3-guide", 8.4);                       // 貴人
+      pop("#s3-bubble", 9.4);                      // 用錢是有順序的
       ["#st1", "#st2", "#st3", "#st4"].forEach((s, i) => fadeUp(s, 10.2 + i * 0.3)); // 順序
+      pop("#s3-climb", 11.0);
       pop("#s3-pill", 11.2);                       // 我才發現…搞反
-      tl.to("#s3-stairs", { x: 14, duration: 0.1, ease: "sine.inOut", yoyo: true, repeat: 3 }, 12.6); // 搞反
+      pop("#s3-think", 12.6);                      // 搞反
+      tl.to("#s3-stairs", { x: 14, duration: 0.1, ease: "sine.inOut", yoyo: true, repeat: 3 }, 12.6);
 
       // S4（13.6–16.2）：工作／生活對調
       gsap.set("#c-work", { x: 80, y: 580, scale: 1 });
@@ -250,7 +273,8 @@
       pop("#s6-name", 25.8);                        // 荳荳爸
 
       // S7 CTA（29.2–35.7）
-      gsap.set(["#s7-q", "#s7-card", "#s7-act"], { opacity: 0 });
+      gsap.set(["#s7-wave", "#s7-q", "#s7-card", "#s7-act"], { opacity: 0 });
+      pop("#s7-wave", 29.2);
       fadeUp("#s7-q", 29.25);
       pop("#s7-card", 32.4);                        // 留言
       breathe("#s7-kw", 32.9, 35.6, 1.06);
