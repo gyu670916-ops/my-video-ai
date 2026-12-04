@@ -54,3 +54,9 @@ projects/osaka-kensan-minpaku/storyboard/qa-vo/frame-*.png
 projects/osaka-kensan-minpaku/storyboard/qa-wc/frame-*.png
 projects/osaka-kensan-minpaku/storyboard/qa-fix/frame-*.png
 projects/osaka-kensan-minpaku/storyboard/qa-fix2/frame-*.png
+projects/*/story-composition/vendor/
+projects/*/story-composition/fonts/
+projects/*/story-composition/*.mp4
+projects/*/story-composition/.hyperframes/
+projects/*/inputs/story/
+projects/osaka-kensan-minpaku/storyboard/qa-story/frame-*.png

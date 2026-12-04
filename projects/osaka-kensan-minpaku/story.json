@@ -1,0 +1,77 @@
+{
+ "duration": 15.67,
+ "timeline": [
+  {
+   "src": "00-price.mp4",
+   "start": 0.0,
+   "end": 2.27,
+   "voice": true,
+   "zh": "",
+   "en": ""
+  },
+  {
+   "src": "01-ext.mp4",
+   "start": 2.27,
+   "end": 3.77,
+   "voice": false,
+   "zh": "獨棟兩層・整棟包下",
+   "en": "Private 2-storey house"
+  },
+  {
+   "src": "02-living.mp4",
+   "start": 3.77,
+   "end": 5.17,
+   "voice": false,
+   "zh": "客廳・沙發床",
+   "en": "Living room · sofa bed"
+  },
+  {
+   "src": "04-ih.mp4",
+   "start": 5.17,
+   "end": 6.57,
+   "voice": false,
+   "zh": "IH 雙口爐・全套廚具",
+   "en": "IH stove · full cookware"
+  },
+  {
+   "src": "06-bath.mp4",
+   "start": 6.57,
+   "end": 7.97,
+   "voice": false,
+   "zh": "乾濕分離衛浴",
+   "en": "Wet & dry bathroom"
+  },
+  {
+   "src": "09-big2.mp4",
+   "start": 7.97,
+   "end": 9.47,
+   "voice": false,
+   "zh": "雙人房・電視・冷暖氣",
+   "en": "Double room · TV · A/C"
+  },
+  {
+   "src": "10-small1.mp4",
+   "start": 9.47,
+   "end": 10.87,
+   "voice": false,
+   "zh": "單人房",
+   "en": "Single room"
+  },
+  {
+   "src": "12-wc2.mp4",
+   "start": 10.87,
+   "end": 12.27,
+   "voice": false,
+   "zh": "每層一廁・TOTO",
+   "en": "2 TOTO smart toilets"
+  },
+  {
+   "src": "14-outro.mp4",
+   "start": 12.27,
+   "end": 15.67,
+   "voice": true,
+   "zh": "",
+   "en": ""
+  }
+ ]
+}
