@@ -115,7 +115,7 @@
             <div class="num">1</div>
             <div class="txt">
               <b>托運前</b><i>免稅手續機台</i>
-              <span class="sub"><span id="r1-a">刷護照 ✓</span></span>
+              <span class="sub"><span id="r1-loc"><span class="emo">📍</span>國際線出發大廳</span>　<span id="r1-a">刷護照 ✓</span></span>
             </div>
             <div id="c-pass" class="chip"><span class="emo">🛂</span>手續</div>
           </div>
@@ -254,9 +254,10 @@
       fadeUp("#s3-emo", 8.6);
 
       // S4（11.58–15.31）
-      gsap.set(["#c-pass", "#r1-a", "#row2", "#row3", "#c-cash", "#s4-ring", "#s4-fn", "#s4b"], { opacity: 0 });
+      gsap.set(["#c-pass", "#r1-loc", "#r1-a", "#row2", "#row3", "#c-cash", "#s4-ring", "#s4-fn", "#s4b"], { opacity: 0 });
       fadeUp("#s4-title", 11.62);
       slideIn("#row1", 11.9);
+      fadeIn("#r1-loc", 12.6);
       pop("#c-pass", 13.36);
       fadeIn("#r1-a", 14.24);
       // S4b（15.31–17.93）：提醒卡疊在流程上
