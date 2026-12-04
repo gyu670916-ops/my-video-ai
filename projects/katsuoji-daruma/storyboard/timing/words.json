@@ -1,866 +1,860 @@
 [
 {
 "text": "一",
-"start": 0.6,
-"end": 0.792,
+"start": 0.3,
+"end": 0.513,
 "line": 1
 },
 {
 "text": "定",
-"start": 0.792,
-"end": 0.985,
+"start": 0.513,
+"end": 0.727,
 "line": 1
 },
 {
 "text": "要",
-"start": 0.985,
-"end": 1.177,
+"start": 0.727,
+"end": 0.94,
 "line": 1
 },
 {
 "text": "來",
-"start": 1.177,
-"end": 1.369,
+"start": 0.94,
+"end": 1.2,
 "line": 1
 },
 {
 "text": "勝",
-"start": 1.369,
-"end": 1.562,
+"start": 1.2,
+"end": 1.4,
 "line": 1
 },
 {
 "text": "尾",
-"start": 1.562,
-"end": 1.754,
+"start": 1.4,
+"end": 1.56,
 "line": 1
 },
 {
 "text": "寺",
-"start": 1.754,
-"end": 1.946,
+"start": 1.56,
+"end": 1.76,
 "line": 1
 },
 {
 "text": "的",
-"start": 1.946,
-"end": 2.138,
+"start": 1.76,
+"end": 1.92,
 "line": 1
 },
 {
-"text": "5",
-"start": 2.138,
-"end": 2.331,
+"text": "五",
+"start": 1.92,
+"end": 2.02,
 "line": 1
 },
 {
 "text": "個",
-"start": 2.331,
-"end": 2.523,
+"start": 2.02,
+"end": 2.18,
 "line": 1
 },
 {
 "text": "原",
-"start": 2.523,
-"end": 2.715,
+"start": 2.18,
+"end": 2.34,
 "line": 1
 },
 {
 "text": "因",
-"start": 2.715,
-"end": 2.908,
+"start": 2.34,
+"end": 2.5,
 "line": 1
 },
 {
 "text": "第",
-"start": 2.908,
-"end": 3.1,
+"start": 2.66,
+"end": 2.82,
 "line": 1
 },
 {
-"text": "5",
-"start": 3.1,
-"end": 3.292,
+"text": "五",
+"start": 2.82,
+"end": 2.98,
 "line": 1
 },
 {
 "text": "個",
-"start": 3.292,
-"end": 3.485,
+"start": 2.98,
+"end": 3.18,
 "line": 1
 },
 {
 "text": "我",
-"start": 3.485,
-"end": 3.677,
+"start": 3.22,
+"end": 3.44,
 "line": 1
 },
 {
 "text": "最",
-"start": 3.677,
-"end": 3.869,
+"start": 3.44,
+"end": 3.62,
 "line": 1
 },
 {
 "text": "喜",
-"start": 3.869,
-"end": 4.062,
+"start": 3.62,
+"end": 3.83,
 "line": 1
 },
 {
 "text": "歡",
-"start": 4.062,
-"end": 4.254,
+"start": 3.83,
+"end": 4.04,
 "line": 1
 },
 {
 "text": "第",
-"start": 4.654,
-"end": 4.846,
+"start": 4.9,
+"end": 5.12,
 "line": 2
 },
 {
 "text": "一",
-"start": 4.846,
-"end": 5.038,
+"start": 5.12,
+"end": 5.34,
 "line": 2
 },
 {
 "text": "滿",
-"start": 5.038,
-"end": 5.231,
+"start": 5.62,
+"end": 5.78,
 "line": 2
 },
 {
 "text": "山",
-"start": 5.231,
-"end": 5.423,
-"line": 2
-},
-{
-"text": "都",
-"start": 5.423,
-"end": 5.615,
-"line": 2
-},
-{
-"text": "是",
-"start": 5.615,
-"end": 5.808,
-"line": 2
-},
-{
-"text": "勝",
-"start": 5.808,
+"start": 5.78,
 "end": 6.0,
 "line": 2
 },
 {
-"text": "字",
+"text": "都",
 "start": 6.0,
-"end": 6.192,
+"end": 6.13,
+"line": 2
+},
+{
+"text": "是",
+"start": 6.13,
+"end": 6.26,
+"line": 2
+},
+{
+"text": "勝",
+"start": 6.26,
+"end": 6.64,
+"line": 2
+},
+{
+"text": "字",
+"start": 6.64,
+"end": 6.86,
 "line": 2
 },
 {
 "text": "達",
-"start": 6.192,
-"end": 6.385,
+"start": 6.86,
+"end": 7.08,
 "line": 2
 },
 {
 "text": "摩",
-"start": 6.385,
-"end": 6.577,
+"start": 7.08,
+"end": 7.32,
 "line": 2
 },
 {
 "text": "傳",
-"start": 6.977,
-"end": 7.169,
+"start": 7.44,
+"end": 7.8,
 "line": 3
 },
 {
 "text": "說",
-"start": 7.169,
-"end": 7.362,
+"start": 7.8,
+"end": 7.98,
 "line": 3
 },
 {
 "text": "天",
-"start": 7.362,
-"end": 7.554,
+"start": 7.98,
+"end": 8.18,
 "line": 3
 },
 {
 "text": "皇",
-"start": 7.554,
-"end": 7.746,
+"start": 8.18,
+"end": 8.4,
 "line": 3
 },
 {
 "text": "賜",
-"start": 7.746,
-"end": 7.938,
+"start": 8.4,
+"end": 8.64,
 "line": 3
 },
 {
 "text": "名",
-"start": 7.938,
-"end": 8.131,
+"start": 8.64,
+"end": 8.86,
 "line": 3
 },
 {
 "text": "勝",
-"start": 8.131,
-"end": 8.323,
+"start": 8.86,
+"end": 9.16,
 "line": 3
 },
 {
 "text": "王",
-"start": 8.323,
-"end": 8.515,
+"start": 9.16,
+"end": 9.42,
 "line": 3
 },
 {
 "text": "寺",
-"start": 8.515,
-"end": 8.708,
+"start": 9.42,
+"end": 9.74,
 "line": 3
 },
 {
 "text": "寺",
-"start": 9.108,
-"end": 9.3,
+"start": 9.86,
+"end": 10.28,
 "line": 4
 },
 {
 "text": "方",
-"start": 9.3,
-"end": 9.492,
+"start": 10.28,
+"end": 10.52,
 "line": 4
 },
 {
 "text": "覺",
-"start": 9.492,
-"end": 9.685,
+"start": 10.52,
+"end": 10.62,
 "line": 4
 },
 {
 "text": "得",
-"start": 9.685,
-"end": 9.877,
+"start": 10.62,
+"end": 10.72,
 "line": 4
 },
 {
 "text": "不",
-"start": 9.877,
-"end": 10.069,
+"start": 10.72,
+"end": 10.98,
 "line": 4
 },
 {
 "text": "敬",
-"start": 10.069,
-"end": 10.262,
-"line": 4
-},
-{
-"text": "把",
-"start": 10.262,
-"end": 10.454,
-"line": 4
-},
-{
-"text": "王",
-"start": 10.454,
-"end": 10.646,
+"start": 10.98,
+"end": 11.22,
 "line": 4
 },
 {
 "text": "改",
-"start": 10.646,
-"end": 10.838,
+"start": 11.28,
+"end": 11.48,
 "line": 4
 },
 {
 "text": "成",
-"start": 10.838,
-"end": 11.031,
+"start": 11.48,
+"end": 11.62,
+"line": 4
+},
+{
+"text": "勝",
+"start": 11.62,
+"end": 11.9,
 "line": 4
 },
 {
 "text": "尾",
-"start": 11.031,
-"end": 11.223,
+"start": 11.9,
+"end": 12.14,
 "line": 4
 },
 {
-"text": "第",
-"start": 11.623,
-"end": 11.815,
-"line": 5
-},
-{
-"text": "二",
-"start": 11.815,
-"end": 12.008,
-"line": 5
+"text": "寺",
+"start": 12.14,
+"end": 12.46,
+"line": 4
 },
 {
 "text": "達",
-"start": 12.008,
-"end": 12.2,
+"start": 12.76,
+"end": 13.2,
 "line": 5
 },
 {
 "text": "摩",
-"start": 12.2,
-"end": 12.392,
+"start": 13.2,
+"end": 13.5,
 "line": 5
 },
 {
 "text": "是",
-"start": 12.392,
-"end": 12.585,
+"start": 13.5,
+"end": 13.68,
 "line": 5
 },
 {
 "text": "跟",
-"start": 12.585,
-"end": 12.777,
+"start": 13.68,
+"end": 13.88,
 "line": 5
 },
 {
 "text": "自",
-"start": 12.777,
-"end": 12.969,
+"start": 13.88,
+"end": 14.04,
 "line": 5
 },
 {
 "text": "己",
-"start": 12.969,
-"end": 13.162,
+"start": 14.04,
+"end": 14.2,
 "line": 5
 },
 {
 "text": "的",
-"start": 13.162,
-"end": 13.354,
+"start": 14.2,
+"end": 14.4,
 "line": 5
 },
 {
 "text": "約",
-"start": 13.354,
-"end": 13.546,
+"start": 14.4,
+"end": 14.54,
 "line": 5
 },
 {
 "text": "定",
-"start": 13.546,
-"end": 13.738,
+"start": 14.54,
+"end": 14.76,
 "line": 5
 },
 {
 "text": "寫",
-"start": 14.138,
-"end": 14.331,
-"line": 6
-},
-{
-"text": "下",
-"start": 14.331,
-"end": 14.523,
+"start": 15.1,
+"end": 15.38,
 "line": 6
 },
 {
 "text": "願",
-"start": 14.523,
-"end": 14.715,
+"start": 15.38,
+"end": 15.55,
 "line": 6
 },
 {
 "text": "望",
-"start": 14.715,
-"end": 14.908,
+"start": 15.55,
+"end": 15.72,
 "line": 6
 },
 {
 "text": "先",
-"start": 14.908,
-"end": 15.1,
+"start": 15.72,
+"end": 15.94,
 "line": 6
 },
 {
 "text": "畫",
-"start": 15.1,
-"end": 15.292,
+"start": 15.94,
+"end": 16.18,
 "line": 6
 },
 {
 "text": "一",
-"start": 15.292,
-"end": 15.485,
+"start": 16.18,
+"end": 16.34,
 "line": 6
 },
 {
 "text": "隻",
-"start": 15.485,
-"end": 15.677,
+"start": 16.34,
+"end": 16.56,
 "line": 6
 },
 {
 "text": "眼",
-"start": 15.677,
-"end": 15.869,
+"start": 16.56,
+"end": 16.8,
 "line": 6
 },
 {
 "text": "實",
-"start": 16.269,
-"end": 16.462,
+"start": 16.96,
+"end": 17.28,
 "line": 7
 },
 {
 "text": "現",
-"start": 16.462,
-"end": 16.654,
+"start": 17.28,
+"end": 17.54,
 "line": 7
 },
 {
 "text": "了",
-"start": 16.654,
-"end": 16.846,
+"start": 17.54,
+"end": 17.72,
 "line": 7
 },
 {
 "text": "再",
-"start": 16.846,
-"end": 17.038,
+"start": 17.72,
+"end": 17.88,
 "line": 7
 },
 {
 "text": "回",
-"start": 17.038,
-"end": 17.231,
+"start": 17.88,
+"end": 18.03,
 "line": 7
 },
 {
 "text": "來",
-"start": 17.231,
-"end": 17.423,
+"start": 18.03,
+"end": 18.18,
 "line": 7
 },
 {
 "text": "還",
-"start": 17.423,
-"end": 17.615,
+"start": 18.18,
+"end": 18.44,
 "line": 7
 },
 {
 "text": "願",
-"start": 17.615,
-"end": 17.808,
+"start": 18.44,
+"end": 18.64,
 "line": 7
 },
 {
-"text": "第",
-"start": 18.208,
-"end": 18.4,
-"line": 8
-},
-{
-"text": "三",
-"start": 18.4,
-"end": 18.592,
-"line": 8
-},
-{
-"text": "買",
-"start": 18.592,
-"end": 18.785,
-"line": 8
-},
-{
-"text": "個",
-"start": 18.785,
-"end": 18.977,
-"line": 8
-},
-{
 "text": "小",
-"start": 18.977,
-"end": 19.169,
+"start": 19.14,
+"end": 19.58,
 "line": 8
 },
 {
 "text": "達",
-"start": 19.169,
-"end": 19.362,
+"start": 19.58,
+"end": 19.82,
 "line": 8
 },
 {
 "text": "摩",
-"start": 19.362,
-"end": 19.554,
+"start": 19.82,
+"end": 20.02,
 "line": 8
 },
 {
-"text": "擺",
-"start": 19.554,
-"end": 19.746,
+"text": "買",
+"start": 20.02,
+"end": 20.2,
 "line": 8
 },
 {
-"text": "在",
-"start": 19.746,
-"end": 19.938,
+"text": "了",
+"start": 20.2,
+"end": 20.44,
 "line": 8
 },
 {
 "text": "寺",
-"start": 19.938,
-"end": 20.131,
+"start": 20.5,
+"end": 20.84,
 "line": 8
 },
 {
 "text": "裡",
-"start": 20.131,
-"end": 20.323,
+"start": 20.84,
+"end": 21.02,
 "line": 8
 },
 {
-"text": "任",
-"start": 20.323,
-"end": 20.515,
+"text": "哪",
+"start": 21.02,
+"end": 21.09,
 "line": 8
 },
 {
-"text": "何",
-"start": 20.515,
-"end": 20.708,
+"text": "裡",
+"start": 21.09,
+"end": 21.16,
 "line": 8
 },
 {
-"text": "地",
-"start": 20.708,
-"end": 20.9,
+"text": "都",
+"start": 21.16,
+"end": 21.36,
 "line": 8
 },
 {
-"text": "方",
-"start": 20.9,
-"end": 21.092,
+"text": "能",
+"start": 21.36,
+"end": 21.54,
+"line": 8
+},
+{
+"text": "擺",
+"start": 21.54,
+"end": 21.76,
 "line": 8
 },
 {
 "text": "屋",
-"start": 21.492,
-"end": 21.685,
+"start": 21.92,
+"end": 22.34,
 "line": 9
 },
 {
 "text": "頂",
-"start": 21.685,
-"end": 21.877,
+"start": 22.34,
+"end": 22.6,
 "line": 9
 },
 {
 "text": "欄",
-"start": 21.877,
-"end": 22.069,
+"start": 22.66,
+"end": 22.84,
 "line": 9
 },
 {
 "text": "杆",
-"start": 22.069,
-"end": 22.262,
+"start": 22.84,
+"end": 23.02,
 "line": 9
 },
 {
 "text": "石",
-"start": 22.262,
-"end": 22.454,
+"start": 23.08,
+"end": 23.24,
 "line": 9
 },
 {
 "text": "頭",
-"start": 22.454,
-"end": 22.646,
+"start": 23.24,
+"end": 23.36,
 "line": 9
 },
 {
 "text": "上",
-"start": 22.646,
-"end": 22.838,
+"start": 23.36,
+"end": 23.52,
 "line": 9
 },
 {
 "text": "都",
-"start": 22.838,
-"end": 23.031,
+"start": 23.52,
+"end": 23.7,
 "line": 9
 },
 {
 "text": "有",
-"start": 23.031,
-"end": 23.223,
+"start": 23.7,
+"end": 23.88,
 "line": 9
 },
 {
 "text": "第",
-"start": 23.623,
-"end": 23.815,
+"start": 26.01,
+"end": 26.45,
 "line": 10
 },
 {
 "text": "四",
-"start": 23.815,
-"end": 24.008,
+"start": 26.45,
+"end": 26.79,
 "line": 10
 },
 {
 "text": "紅",
-"start": 24.008,
-"end": 24.2,
+"start": 27.39,
+"end": 27.57,
 "line": 10
 },
 {
 "text": "葉",
-"start": 24.2,
-"end": 24.392,
+"start": 27.57,
+"end": 27.89,
 "line": 10
 },
 {
-"text": "和",
-"start": 24.392,
-"end": 24.585,
+"text": "配",
+"start": 27.89,
+"end": 28.13,
 "line": 10
 },
 {
 "text": "水",
-"start": 24.585,
-"end": 24.777,
+"start": 28.13,
+"end": 28.39,
 "line": 10
 },
 {
 "text": "車",
-"start": 24.777,
-"end": 24.969,
+"start": 28.39,
+"end": 28.63,
 "line": 10
 },
 {
 "text": "瀑",
-"start": 24.969,
-"end": 25.162,
+"start": 28.63,
+"end": 28.85,
 "line": 10
 },
 {
 "text": "布",
-"start": 25.162,
-"end": 25.354,
+"start": 28.85,
+"end": 29.07,
 "line": 10
 },
 {
 "text": "第",
-"start": 25.754,
-"end": 25.968,
+"start": 29.97,
+"end": 30.35,
 "line": 11
 },
 {
 "text": "五",
-"start": 25.968,
-"end": 26.182,
+"start": 30.35,
+"end": 30.55,
+"line": 11
+},
+{
+"text": "就",
+"start": 30.69,
+"end": 30.86,
+"line": 11
+},
+{
+"text": "是",
+"start": 30.86,
+"end": 31.03,
 "line": 11
 },
 {
 "text": "這",
-"start": 26.182,
-"end": 26.397,
+"start": 31.03,
+"end": 31.29,
 "line": 11
 },
 {
 "text": "張",
-"start": 26.397,
-"end": 26.611,
+"start": 31.29,
+"end": 31.45,
 "line": 11
 },
 {
 "text": "明",
-"start": 26.611,
-"end": 26.825,
+"start": 31.45,
+"end": 31.55,
 "line": 11
 },
 {
 "text": "信",
-"start": 26.825,
-"end": 27.04,
+"start": 31.55,
+"end": 31.69,
 "line": 11
 },
 {
 "text": "片",
-"start": 27.04,
-"end": 27.254,
+"start": 31.69,
+"end": 31.89,
 "line": 11
 },
 {
 "text": "把",
-"start": 27.654,
-"end": 27.868,
+"start": 32.01,
+"end": 32.21,
 "line": 12
 },
 {
 "text": "勝",
-"start": 27.868,
-"end": 28.082,
+"start": 32.21,
+"end": 32.49,
 "line": 12
 },
 {
 "text": "尾",
-"start": 28.082,
-"end": 28.297,
+"start": 32.49,
+"end": 32.61,
 "line": 12
 },
 {
 "text": "寺",
-"start": 28.297,
-"end": 28.511,
+"start": 32.61,
+"end": 32.75,
 "line": 12
 },
 {
 "text": "帶",
-"start": 28.511,
-"end": 28.725,
+"start": 32.75,
+"end": 32.91,
 "line": 12
 },
 {
 "text": "回",
-"start": 28.725,
-"end": 28.94,
+"start": 32.91,
+"end": 33.05,
 "line": 12
 },
 {
 "text": "家",
-"start": 28.94,
-"end": 29.154,
+"start": 33.05,
+"end": 33.27,
 "line": 12
 },
 {
 "text": "想",
-"start": 29.554,
-"end": 29.804,
+"start": 33.39,
+"end": 33.63,
 "line": 13
 },
 {
 "text": "帶",
-"start": 29.804,
-"end": 30.054,
+"start": 33.63,
+"end": 33.85,
 "line": 13
 },
 {
 "text": "孩",
-"start": 30.054,
-"end": 30.304,
+"start": 33.85,
+"end": 33.95,
 "line": 13
 },
 {
 "text": "子",
-"start": 30.304,
-"end": 30.554,
+"start": 33.95,
+"end": 34.05,
 "line": 13
 },
 {
 "text": "去",
-"start": 30.554,
-"end": 30.804,
+"start": 34.05,
+"end": 34.27,
 "line": 13
 },
 {
 "text": "嗎",
-"start": 30.804,
-"end": 31.054,
+"start": 34.27,
+"end": 34.45,
 "line": 13
 },
 {
 "text": "留",
-"start": 31.454,
-"end": 31.646,
+"start": 34.71,
+"end": 34.9,
 "line": 14
 },
 {
 "text": "言",
-"start": 31.646,
-"end": 31.838,
+"start": 34.9,
+"end": 35.09,
 "line": 14
 },
 {
 "text": "勝",
-"start": 31.838,
-"end": 32.031,
+"start": 35.09,
+"end": 35.35,
 "line": 14
 },
 {
 "text": "尾",
-"start": 32.031,
-"end": 32.223,
+"start": 35.35,
+"end": 35.51,
 "line": 14
 },
 {
 "text": "寺",
-"start": 32.223,
-"end": 32.415,
+"start": 35.51,
+"end": 35.73,
 "line": 14
 },
 {
-"text": "私",
-"start": 32.415,
-"end": 32.608,
+"text": "我",
+"start": 35.79,
+"end": 36.01,
 "line": 14
 },
 {
-"text": "訊",
-"start": 32.608,
-"end": 32.8,
+"text": "傳",
+"start": 36.01,
+"end": 36.25,
+"line": 14
+},
+{
+"text": "給",
+"start": 36.25,
+"end": 36.47,
 "line": 14
 },
 {
 "text": "你",
-"start": 32.8,
-"end": 32.992,
+"start": 36.47,
+"end": 36.69,
 "line": 14
 },
 {
 "text": "交",
-"start": 32.992,
-"end": 33.185,
+"start": 36.69,
+"end": 36.83,
 "line": 14
 },
 {
 "text": "通",
-"start": 33.185,
-"end": 33.377,
+"start": 36.83,
+"end": 36.95,
+"line": 14
+},
+{
+"text": "資",
+"start": 36.95,
+"end": 37.11,
+"line": 14
+},
+{
+"text": "訊",
+"start": 37.11,
+"end": 37.35,
 "line": 14
 },
 {
 "text": "和",
-"start": 33.377,
-"end": 33.569,
+"start": 37.35,
+"end": 37.51,
 "line": 14
 },
 {
 "text": "小",
-"start": 33.569,
-"end": 33.762,
+"start": 37.51,
+"end": 37.67,
 "line": 14
 },
 {
 "text": "提",
-"start": 33.762,
-"end": 33.954,
+"start": 37.67,
+"end": 37.85,
 "line": 14
 },
 {
 "text": "醒",
-"start": 33.954,
-"end": 34.146,
+"start": 37.85,
+"end": 38.05,
 "line": 14
 }
 ]

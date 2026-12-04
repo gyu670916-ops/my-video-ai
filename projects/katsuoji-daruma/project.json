@@ -2,10 +2,11 @@
   "title": "大阪勝尾寺：滿山達摩的祕密",
   "brand": "banana-dailylife",
   "mode": "A",
-  "silent": true,
+  "silent": false,
   "cta": {
     "question": "想帶孩子去嗎？",
-    "action": "留言「勝尾寺」，私訊你交通和小提醒！",
+    "action": "留言「勝尾寺」，我傳給你交通資訊和小提醒！",
     "keyword": "勝尾寺"
-  }
+  },
+  "voice": "inputs/voice-self.m4a"
 }
