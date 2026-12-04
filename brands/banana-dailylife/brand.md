@@ -25,6 +25,11 @@
 - 強調光圈用草莓粉紅，不用白色（淺底上看不到）。
 - 範本：`projects/kix-cash-tax-refund/composition/index.html`。
 
+## 浮水印（防盜）
+
+- 每支影片全程放「🍌 @banana.dailylife」：畫面正上方（y≈118px）、置中、40px、可可棕 60% 不透明。
+- 做法照 `projects/kix-cash-tax-refund/composition/index.html` 的 `#watermark`。
+
 ## 畫面偏好
 
 - 主題多是機場、退稅、出國流程：多用**流程圖（1→2→3）**、**時間軸**、**以前 vs 現在對照**。
