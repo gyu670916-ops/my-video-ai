@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:N;src:url(../../../fonts/NotoSansTC-Regular.otf);font-weight:400}
+@font-face{font-family:N;src:url(../../../fonts/NotoSansTC-Bold.otf);font-weight:700}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:N,sans-serif;background:#ddd;display:flex;gap:40px;padding:40px;flex-wrap:wrap}
+.s{width:540px;height:960px;background:#f6f5f2;position:relative;overflow:hidden;color:#2a2a2a;border-radius:0}
+.bar{height:44px;display:flex;justify-content:space-between;align-items:center;padding:0 24px;font-size:15px;font-weight:700}
+.top{height:64px;display:flex;align-items:center;padding:0 20px;font-size:22px;font-weight:700;background:#fff;border-bottom:1px solid #e6e3dc;gap:12px}
+.back{font-size:26px;color:#8a7b62}
+.tag{position:absolute;top:52px;right:16px;background:rgba(0,0,0,.55);color:#fff;font-size:14px;padding:4px 10px;border-radius:12px;z-index:5}
+.banner{margin:20px;height:200px;border-radius:16px;background:linear-gradient(135deg,#cbbfa6,#9c8c70);display:flex;align-items:flex-end;padding:20px;color:#fff;font-size:26px;font-weight:700}
+.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:14px;padding:0 20px}
+.ic{display:flex;flex-direction:column;align-items:center;gap:8px;font-size:15px}
+.ic i{width:64px;height:64px;border-radius:18px;background:#fff;border:1px solid #e6e3dc;display:flex;align-items:center;justify-content:center;font-style:normal;font-size:28px;color:#8a7b62}
+.tabs{position:absolute;bottom:0;left:0;right:0;height:84px;background:#fff;border-top:1px solid #e6e3dc;display:flex;justify-content:space-around;align-items:center;font-size:14px;color:#999}
+.tabs div{display:flex;flex-direction:column;align-items:center;gap:4px}
+.tabs b{font-size:24px}
+.on{color:#8a7b62;font-weight:700}
+.hl{outline:4px solid #e0533d;outline-offset:6px;border-radius:14px}
+.card{margin:20px;background:#fff;border-radius:16px;padding:22px;border:1px solid #e6e3dc}
+.row{display:flex;justify-content:space-between;align-items:center;padding:20px 22px;background:#fff;border-bottom:1px solid #eee;font-size:19px}
+.row span{color:#bbb}
+label{display:block;font-size:16px;color:#777;margin:18px 0 8px}
+.in{height:56px;border:1px solid #d8d4cb;border-radius:12px;background:#fff;display:flex;align-items:center;padding:0 16px;font-size:19px;color:#aaa}
+.btn{margin:28px 20px;height:60px;border-radius:30px;background:#8a7b62;color:#fff;font-size:21px;font-weight:700;display:flex;align-items:center;justify-content:center}
+.ok{width:120px;height:120px;border-radius:60px;background:#5a9e6f;color:#fff;font-size:64px;display:flex;align-items:center;justify-content:center;margin:120px auto 30px}
+.kid{margin:30px 20px;border-radius:18px;height:200px;background:linear-gradient(135deg,#f2c46d,#e8946b);color:#fff;padding:24px;display:flex;flex-direction:column;justify-content:space-between;font-size:22px;font-weight:700}
+</style></head><body>
+
+<!-- 1 首頁 -->
+<div class="s" id="s1"><div class="bar"><span>9:41</span><span>●●● ▮</span></div>
+<div class="top">百貨會員 App</div><div class="tag">示意畫面</div>
+<div class="banner">本週活動</div>
+<div class="grid">
+<div class="ic"><i>◎</i>會員條碼</div><div class="ic"><i>☆</i>點數</div><div class="ic"><i>▤</i>優惠券</div><div class="ic"><i>⌂</i>樓層導覽</div>
+</div>
+<div class="tabs"><div><b>⌂</b>首頁</div><div><b>▤</b>優惠</div><div><b>◎</b>條碼</div><div class="on hl" style="padding:6px 10px"><b>☺</b>會員</div></div>
+</div>
+
+<!-- 2 會員中心 -->
+<div class="s" id="s2"><div class="bar"><span>9:41</span><span>●●● ▮</span></div>
+<div class="top">會員中心</div><div class="tag">示意畫面</div>
+<div class="card" style="display:flex;gap:16px;align-items:center"><div style="width:64px;height:64px;border-radius:32px;background:#e6e3dc"></div><div><div style="font-size:21px;font-weight:700">王○○</div><div style="color:#999;font-size:15px">一般會員</div></div></div>
+<div class="row">個人資料<span>›</span></div>
+<div class="row">我的點數<span>›</span></div>
+<div class="row hl" style="margin:8px 12px;font-weight:700">兒童卡綁定<span>›</span></div>
+<div class="row">消費紀錄<span>›</span></div>
+<div class="row">設定<span>›</span></div>
+<div class="tabs"><div><b>⌂</b>首頁</div><div><b>▤</b>優惠</div><div><b>◎</b>條碼</div><div class="on"><b>☺</b>會員</div></div>
+</div>
+
+<!-- 3 輸入資料 -->
+<div class="s" id="s3"><div class="bar"><span>9:41</span><span>●●● ▮</span></div>
+<div class="top"><span class="back">‹</span>綁定兒童卡</div><div class="tag">示意畫面</div>
+<div style="padding:4px 20px">
+<label>兒童卡卡號</label><div class="in">請輸入卡片背面號碼</div>
+<label>兒童姓名</label><div class="in">請輸入姓名</div>
+<label>兒童生日</label><div class="in">YYYY / MM / DD</div>
+<label style="display:flex;gap:10px;align-items:center;color:#555"><span style="width:22px;height:22px;border:2px solid #8a7b62;border-radius:5px;display:inline-block"></span>我已閱讀並同意注意事項</label>
+</div>
+<div class="btn hl">確認綁定</div>
+</div>
+
+<!-- 4 完成 -->
+<div class="s" id="s4"><div class="bar"><span>9:41</span><span>●●● ▮</span></div>
+<div class="top">綁定完成</div><div class="tag">示意畫面</div>
+<div class="ok" style="margin-top:60px">✓</div>
+<div style="text-align:center;font-size:26px;font-weight:700">綁定成功！</div>
+<div class="kid"><span>兒童卡</span><span style="font-size:18px;font-weight:400">卡號 ●●●● ●●●● 1234</span></div>
+<div class="btn">回到會員中心</div>
+</div>
+</body></html>
