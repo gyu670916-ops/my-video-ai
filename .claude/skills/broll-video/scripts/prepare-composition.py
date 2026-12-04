@@ -38,6 +38,8 @@ DEFAULT_CTA = {
     "keyword": "測驗",
 }
 FONTS = ["NotoSansTC-Regular.otf", "NotoSansTC-Bold.otf", "NotoSansTC-Black.otf", "NotoColorEmoji.ttf"]
+# 品牌可選用的額外字型（放在 fonts/ 就會一起複製；沒有也沒關係）
+OPTIONAL_FONTS = ["jf-openhuninn-2.1.ttf"]
 AUDIO_EXT = {".m4a", ".mp3", ".wav", ".aac"}
 VIDEO_EXT = {".mp4", ".mov", ".m4v"}
 KW_SCALE = 1.75
@@ -99,6 +101,10 @@ def main():
             sys.exit(f"缺字型 {src}，請執行 check-setup.sh")
         dst = comp / "fonts" / f
         if not dst.exists() or dst.stat().st_size != src.stat().st_size:
+            shutil.copy2(src, dst)
+    for f in OPTIONAL_FONTS:
+        src, dst = ROOT / "fonts" / f, comp / "fonts" / f
+        if src.exists() and (not dst.exists() or dst.stat().st_size != src.stat().st_size):
             shutil.copy2(src, dst)
 
     # 2. GSAP
