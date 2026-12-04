@@ -60,3 +60,4 @@ projects/*/story-composition/*.mp4
 projects/*/story-composition/.hyperframes/
 projects/*/inputs/story/
 projects/osaka-kensan-minpaku/storyboard/qa-story/frame-*.png
+projects/*/*.log
