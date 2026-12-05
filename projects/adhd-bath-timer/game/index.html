@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>泡泡任務島</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Huninn&family=Noto+Sans+TC:wght@500;700;900&display=swap" rel="stylesheet">
+<style>
+/* VOICE  occasion: a kid's game, bright and cheerful, but the parent controls stay calm and clear
+   IDEA   a bath-time quest board: each chore is a quest card, the countdown is a bubble that shrinks, points fill a jar
+   PICTURE the big countdown ring with a bubble buddy inside, shrinking water level as time runs; the point jar beside it
+   COLOUR turquoise water ground, deep sea ink, coral for "now", sunny yellow for stars and points
+   TYPE   Huninn rounded display + Noto Sans TC text
+   LAYOUT laptop: timer stage left (wide), point jar + rewards right; below, quest cards grid. Phone: title, timer, jar, cards */
+:root{color-scheme:light dark;--bg:light-dark(#2EC4B6,#0D2F36);--sea:light-dark(#0B2A3C,#E8FBF8);--card:light-dark(#FFFFFF,#163F48);--soft:light-dark(#D9F6F2,#1D4C55);--coral:#FF6B6B;--sun:#FFD23F;--ink:light-dark(#0B2A3C,#F2FFFD);--mute:light-dark(#3D6070,#A9CFCB);--line:light-dark(#BFE9E3,#2A5C64)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+h1,h2,h3,.big{font-family:Huninn,"Noto Sans TC",sans-serif;letter-spacing:-.01em;line-height:1.1;margin:0}
+h1{font-size:clamp(30px,5vw,44px);color:#0B2A3C}
+:root[data-theme=dark] h1{color:#F2FFFD}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) h1{color:#F2FFFD}}
+h2{font-size:24px}
+button,input,select{font:inherit;font-size:16px;color:inherit}
+button{cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:8px 16px;font-weight:700}
+button:focus-visible,input:focus-visible,select:focus-visible{outline:3px solid var(--sun);outline-offset:2px}
+.top{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;padding:20px max(4vw,16px) 8px;max-width:1240px;margin:0 auto}
+.tabs{display:flex;gap:6px;flex-wrap:wrap}
+.tab{background:color-mix(in srgb,var(--card) 55%,transparent);color:var(--ink)}
+.tab[aria-pressed=true]{background:var(--card);box-shadow:0 3px 0 var(--line)}
+main{max-width:1240px;margin:0 auto;padding:8px max(4vw,16px) 40px}
+.stage{display:grid;grid-template-columns:minmax(0,1.6fr) minmax(0,1fr);gap:16px}
+.panel{background:var(--card);border-radius:24px;padding:20px;box-shadow:0 6px 0 color-mix(in srgb,var(--sea) 18%,transparent)}
+.timer{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:16px;align-items:center}
+.ring{position:relative;aspect-ratio:1;max-width:340px;width:100%;margin:auto}
+.ring svg{width:100%;height:100%;display:block}
+.ring .read{position:absolute;inset:0;display:grid;place-items:center;align-content:center;text-align:center;pointer-events:none}
+.read .big{font-size:clamp(44px,8vw,68px);font-variant-numeric:tabular-nums;color:var(--ink)}
+.read small{color:var(--mute);font-size:14px}
+.now h2{font-size:clamp(26px,4vw,36px);margin:4px 0 6px}
+.now p{margin:0 0 14px;color:var(--mute)}
+.row{display:flex;flex-wrap:wrap;gap:10px}
+.go{background:var(--coral);color:#fff;font-size:20px;padding:12px 24px;min-height:56px;box-shadow:0 4px 0 #C94848}
+.go:active{transform:translateY(3px);box-shadow:0 1px 0 #C94848}
+.ghost{background:var(--soft);color:var(--ink)}
+.done{background:var(--sun);color:#0B2A3C;font-size:20px;padding:12px 24px;min-height:56px;box-shadow:0 4px 0 #C9A21A}
+.jar{text-align:center}
+.jar .big{font-size:clamp(48px,7vw,64px);color:var(--ink);font-variant-numeric:tabular-nums}
+.jar svg{width:150px;height:170px;display:block;margin:4px auto}
+.next{font-size:15px;color:var(--mute);margin:6px 0 0}
+.meter{height:14px;border-radius:9px;background:var(--soft);overflow:hidden;margin-top:8px}
+.meter i{display:block;height:100%;background:var(--sun);border-radius:9px}
+.sec{margin-top:22px}
+.sec>h2{color:#0B2A3C;margin-bottom:10px}
+:root[data-theme=dark] .sec>h2{color:#F2FFFD}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .sec>h2{color:#F2FFFD}}
+.cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(190px,1fr));gap:12px}
+.q{background:var(--card);border-radius:20px;padding:14px;display:grid;grid-template-columns:56px minmax(0,1fr);gap:4px 12px;align-items:center;border:3px solid transparent;text-align:start;color:var(--ink)}
+.q.on{border-color:var(--coral)}
+.q.ok{opacity:.72}
+.q svg{width:56px;height:56px;grid-row:span 2}
+.q b{font-family:Huninn,"Noto Sans TC",sans-serif;font-size:20px;font-weight:400}
+.q span{font-size:14px;color:var(--mute)}
+.q em{white-space:nowrap;font-style:normal;color:#0B2A3C;background:var(--sun);border-radius:8px;padding:0 6px;font-weight:700}
+.list{display:grid;gap:10px}
+.item{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:10px;align-items:center;background:var(--card);border-radius:18px;padding:12px 14px}
+.item b{font-size:18px}
+.item small{display:block;color:var(--mute);font-size:14px}
+.log{font-size:15px;color:var(--mute);margin:0;padding:0;list-style:none}
+.log li{display:flex;justify-content:space-between;gap:10px;padding:6px 0;border-bottom:1px dashed var(--line)}
+.log .p{white-space:nowrap;font-weight:700;color:var(--ink)}
+.ed{display:grid;grid-template-columns:auto minmax(0,1fr) 84px 84px auto;gap:8px;align-items:center;background:var(--card);border-radius:16px;padding:10px}
+.ed.r{grid-template-columns:minmax(0,1fr) 96px auto}
+.ed input,.ed select{border:2px solid var(--line);background:var(--soft);border-radius:10px;padding:8px;min-height:44px;width:100%}
+.ed label{font-size:13px;color:var(--mute);display:block}
+.del{background:transparent;color:var(--coral);padding:8px 10px}
+.add{background:var(--sea);color:var(--bg);margin-top:8px}
+.note{font-size:14px;color:#0B2A3C;margin:10px 0 0}
+:root[data-theme=dark] .note{color:#CFEDEA}
+@media(prefers-color-scheme:dark){:root:not([data-theme=light]) .note{color:#CFEDEA}}
+.lock{position:relative;overflow:hidden;background:var(--sea);color:var(--bg)}
+.lock i{position:absolute;inset:0;background:var(--sun);opacity:.55;transform-origin:left;transform:scaleX(0)}
+.lock.hold i{transition:transform 1.5s linear;transform:scaleX(1)}
+.lock span{position:relative}
+.pop{position:fixed;inset:0;display:none;place-items:center;background:color-mix(in srgb,#0B2A3C 55%,transparent);z-index:5;padding:16px}
+.pop.show{display:grid}
+.pop .panel{text-align:center;max-width:380px;width:100%}
+.pop .big{font-size:56px;color:var(--ink)}
+.bub{position:fixed;bottom:-40px;border-radius:50%;border:3px solid #fff;background:radial-gradient(circle at 30% 30%,#fff9,#7FE3D966);pointer-events:none;z-index:6;animation:up 2.4s ease-out forwards}
+@keyframes up{to{transform:translateY(-110vh) translateX(var(--dx));opacity:.2}}
+@keyframes bob{50%{transform:translateY(-6px)}}
+.buddy{animation:bob 2s ease-in-out infinite;transform-box:fill-box}
+@media(prefers-reduced-motion:reduce){.buddy,.bub{animation:none}.bub{display:none}}
+@media(max-width:860px){.stage{grid-template-columns:minmax(0,1fr)}}
+@media(max-width:600px){.timer{grid-template-columns:minmax(0,1fr)}.now{text-align:center}.now .row{justify-content:center}.ed{grid-template-columns:auto minmax(0,1fr) auto;}.ed .n{grid-column:span 1}.ed.r{grid-template-columns:minmax(0,1fr) 84px auto}}
+[hidden]{display:none!important}
+</style>
+</head>
+<body>
+<header class="top">
+  <h1>泡泡任務島</h1>
+  <nav class="tabs" aria-label="分頁">
+    <button class="tab" data-v="play" aria-pressed="true">今天的任務</button>
+    <button class="tab" data-v="shop" aria-pressed="false">獎勵商店</button>
+    <button class="tab lock" id="lockBtn" aria-label="按住 1.5 秒進入家長設定"><i></i><span>家長設定（按住）</span></button>
+  </nav>
+</header>
+
+<main>
+<section id="v-play">
+  <div class="stage">
+    <div class="panel timer">
+      <div class="ring" id="ring"></div>
+      <div class="now" id="now"></div>
+    </div>
+    <div class="panel jar">
+      <h2>我的星星罐</h2>
+      <svg viewBox="0 0 150 170" aria-hidden="true" id="jarSvg"></svg>
+      <div class="big" id="pts">0</div>
+      <div class="meter"><i id="meter"></i></div>
+      <p class="next" id="nextTxt"></p>
+    </div>
+  </div>
+  <div class="sec">
+    <h2>選一個任務開始冒險</h2>
+    <div class="cards" id="cards"></div>
+    <p class="note">準時完成拿全部星星；時間到了才完成也沒關係，還是有一半星星（至少 1 顆）。</p>
+  </div>
+  <div class="sec panel">
+    <h2>今天的紀錄</h2>
+    <ul class="log" id="log"></ul>
+  </div>
+</section>
+
+<section id="v-shop" hidden>
+  <div class="sec" style="margin-top:0">
+    <h2>用星星換獎勵</h2>
+    <div class="list" id="shop"></div>
+  </div>
+</section>
+
+<section id="v-set" hidden>
+  <div class="sec" style="margin-top:0">
+    <h2>任務設定</h2>
+    <div class="list" id="setTasks"></div>
+    <button class="add" id="addTask">＋ 新增任務</button>
+  </div>
+  <div class="sec">
+    <h2>獎勵設定</h2>
+    <div class="list" id="setRewards"></div>
+    <button class="add" id="addReward">＋ 新增獎勵</button>
+  </div>
+  <div class="sec panel">
+    <h2>星星與紀錄</h2>
+    <div class="row" style="margin-top:10px;align-items:end">
+      <div><label for="adj" style="font-size:14px;color:var(--mute)">手動加減星星</label><br>
+      <input id="adj" type="number" value="1" style="width:90px;border:2px solid var(--line);background:var(--soft);border-radius:10px;padding:8px;min-height:44px"></div>
+      <button class="ghost" id="adjBtn">加上去</button>
+      <button class="ghost" id="newDay">開始新的一天（清空打勾）</button>
+      <button class="del" id="resetAll">全部重設</button>
+    </div>
+    <p class="note">資料只存在這台裝置的瀏覽器裡。一打開看到的任務和獎勵是範例，可以直接改。</p>
+  </div>
+</section>
+</main>
+
+<div class="pop" id="pop" role="dialog" aria-modal="true">
+  <div class="panel"><div id="popBody"></div><div class="row" style="justify-content:center;margin-top:14px" id="popBtns"></div></div>
+</div>
+
+<script>
+{
+const ICONS={
+ bath:'<rect x="6" y="28" width="52" height="16" rx="8" fill="#7FE3D9"/><rect x="10" y="40" width="44" height="10" rx="5" fill="#2EC4B6"/><circle cx="20" cy="22" r="6" fill="#fff" stroke="#7FE3D9" stroke-width="2"/><circle cx="32" cy="16" r="4" fill="#fff" stroke="#7FE3D9" stroke-width="2"/><circle cx="42" cy="22" r="5" fill="#fff" stroke="#7FE3D9" stroke-width="2"/><rect x="14" y="50" width="4" height="7" rx="2" fill="#0B2A3C"/><rect x="46" y="50" width="4" height="7" rx="2" fill="#0B2A3C"/>',
+ tooth:'<path d="M16 14c6-6 12 0 16 0s10-6 16 0 2 18-2 26-4 16-8 16-3-12-6-12-2 12-6 12-4-8-8-16-8-20-2-26z" fill="#fff" stroke="#0B2A3C" stroke-width="3"/><path d="M22 20q4-3 8 0" stroke="#7FE3D9" stroke-width="3" fill="none"/>',
+ book:'<path d="M8 14h20q4 0 4 4v34q0-3-4-3H8z" fill="#FF6B6B"/><path d="M56 14H36q-4 0-4 4v34q0-3 4-3h20z" fill="#FFD23F"/><path d="M14 24h10M14 32h10M40 24h10M40 32h10" stroke="#fff" stroke-width="3" stroke-linecap="round"/>',
+ moon:'<circle cx="32" cy="32" r="22" fill="#0B2A3C"/><path d="M40 16a16 16 0 1 0 8 26 18 18 0 0 1-8-26z" fill="#FFD23F"/><circle cx="20" cy="20" r="2" fill="#fff"/><circle cx="16" cy="36" r="1.5" fill="#fff"/>',
+ shirt:'<path d="M22 10l-14 8 6 12 6-3v27h24V27l6 3 6-12-14-8q-4 6-10 6t-10-6z" fill="#B48CFF" stroke="#0B2A3C" stroke-width="3" stroke-linejoin="round"/>',
+ toys:'<rect x="8" y="30" width="22" height="22" rx="4" fill="#FF6B6B"/><rect x="34" y="30" width="22" height="22" rx="4" fill="#2EC4B6"/><rect x="21" y="8" width="22" height="22" rx="4" fill="#FFD23F"/><path d="M28 19h8M32 15v8" stroke="#0B2A3C" stroke-width="3" stroke-linecap="round"/>',
+ bag:'<rect x="12" y="18" width="40" height="38" rx="10" fill="#FF9F43"/><path d="M22 18v-4q0-6 10-6t10 6v4" stroke="#0B2A3C" stroke-width="3" fill="none"/><rect x="20" y="32" width="24" height="14" rx="4" fill="#fff"/>',
+ bowl:'<path d="M8 30h48q0 22-24 22T8 30z" fill="#FFD23F" stroke="#0B2A3C" stroke-width="3"/><path d="M24 24q-4-6 0-12M32 24q-4-6 0-12M40 24q-4-6 0-12" stroke="#7FE3D9" stroke-width="3" fill="none" stroke-linecap="round"/>',
+ star:'<path d="M32 6l7 16 17 2-13 11 4 17-15-9-15 9 4-17L8 24l17-2z" fill="#FFD23F" stroke="#0B2A3C" stroke-width="3" stroke-linejoin="round"/>'
+};
+const ICON_NAMES={bath:'洗澡',tooth:'刷牙',book:'看書',moon:'睡覺',shirt:'換衣服',toys:'收玩具',bag:'書包',bowl:'吃飯',star:'其他'};
+const icon=k=>'<svg viewBox="0 0 64 64" aria-hidden="true">'+(ICONS[k]||ICONS.star)+'</svg>';
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>Math.random().toString(36).slice(2,9);
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const hhmm=t=>{const d=new Date(t);return String(d.getHours()).padStart(2,'0')+':'+String(d.getMinutes()).padStart(2,'0')};
+
+const SAMPLE=()=>{const n=Date.now();return{
+ tasks:[{id:'t1',name:'洗澡泡泡任務',icon:'bath',min:15,pts:3},{id:'t2',name:'刷牙打怪',icon:'tooth',min:3,pts:1},{id:'t3',name:'換好睡衣',icon:'shirt',min:4,pts:1},{id:'t4',name:'收玩具回家',icon:'toys',min:5,pts:2},{id:'t5',name:'睡前讀一本書',icon:'book',min:10,pts:2},{id:'t6',name:'整理書包',icon:'bag',min:5,pts:1}],
+ rewards:[{id:'r1',name:'選一張貼紙',cost:3},{id:'r2',name:'多聽一個睡前故事',cost:5},{id:'r3',name:'週末挑一個點心',cost:10},{id:'r4',name:'和爸媽去公園玩',cost:20}],
+ points:7,day:today(),doneToday:{t2:1},
+ log:[{t:n-3600e3*2,text:'完成「刷牙打怪」準時！',d:1},{t:n-3600e3*26,text:'完成「洗澡泡泡任務」準時！',d:3},{t:n-3600e3*27,text:'換了「選一張貼紙」',d:-3}],
+ run:null}};
+
+let S;
+const save=()=>{try{localStorage.setItem('bubbleQuest',JSON.stringify(S))}catch(e){}};
+const load=d=>{let s=d&&d.tasks?d:null;if(!s){try{s=JSON.parse(localStorage.getItem('bubbleQuest'))}catch(e){}}S=s&&s.tasks?s:SAMPLE();if(S.day!==today()){S.day=today();S.doneToday={}}};
+
+const $=id=>document.getElementById(id);
+let view='play',tick=null;
+
+let actx=null;
+const beep=(f,ms,delay=0)=>{try{actx=actx||new (window.AudioContext||window.webkitAudioContext)();const o=actx.createOscillator(),g=actx.createGain();o.type='triangle';o.frequency.value=f;o.connect(g);g.connect(actx.destination);const t=actx.currentTime+delay/1000;g.gain.setValueAtTime(.18,t);g.gain.exponentialRampToValueAtTime(.001,t+ms/1000);o.start(t);o.stop(t+ms/1000)}catch(e){}};
+const fanfare=()=>{[523,659,784,1047].forEach((f,i)=>beep(f,220,i*120))};
+
+const left=()=>{const r=S.run;if(!r)return 0;return r.paused!=null?r.paused:Math.max(0,r.end-Date.now())};
+const fmt=ms=>{const s=Math.ceil(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+const task=id=>S.tasks.find(t=>t.id===id);
+
+function drawRing(){
+  const r=S.run,t=r&&task(r.id),tot=t?t.min*60e3:1,l=left(),frac=t?l/tot:1;
+  const C=2*Math.PI*120,lvl=t?40+180*(1-frac):130,late=t&&l<=0;
+  $('ring').innerHTML=`<svg viewBox="0 0 280 280" role="img" aria-label="倒數計時">
+  <defs><clipPath id="cl"><circle cx="140" cy="140" r="104"/></clipPath>
+  <linearGradient id="wt" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#7FE3D9"/><stop offset="1" stop-color="#2EC4B6"/></linearGradient></defs>
+  <circle cx="140" cy="140" r="120" fill="none" stroke="var(--soft)" stroke-width="22"/>
+  <circle cx="140" cy="140" r="120" fill="none" stroke="${late?'#FF6B6B':'#FFD23F'}" stroke-width="22" stroke-linecap="round" stroke-dasharray="${C}" stroke-dashoffset="${C*(1-Math.max(0,frac))}" transform="rotate(-90 140 140)"/>
+  <circle cx="140" cy="140" r="104" fill="var(--card)"/>
+  <g clip-path="url(#cl)"><rect x="30" y="${lvl}" width="220" height="260" fill="url(#wt)" opacity=".55"/>
+  <path d="M30 ${lvl} q20 -8 40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="#7FE3D9" opacity=".6"/></g>
+  <g class="buddy"><circle cx="208" cy="${Math.max(60,lvl-6)}" r="20" fill="#fff" stroke="#7FE3D9" stroke-width="3"/>
+  <circle cx="202" cy="${Math.max(60,lvl-6)-3}" r="2.5" fill="#0B2A3C"/><circle cx="214" cy="${Math.max(60,lvl-6)-3}" r="2.5" fill="#0B2A3C"/>
+  <path d="M202 ${Math.max(60,lvl-6)+5} q6 5 12 0" stroke="#0B2A3C" stroke-width="2.5" fill="none" stroke-linecap="round"/>
+  <circle cx="200" cy="${Math.max(60,lvl-6)-10}" r="4" fill="#fff" opacity=".9"/></g></svg>
+  <div class="read"><div class="big">${t?(late?'時間到':fmt(l)):'--:--'}</div><small>${t?(r.paused!=null?'暫停中':late?'完成還是有星星喔':'加油！'):'還沒開始'}</small></div>`;
+}
+
+function drawNow(){
+  const r=S.run,t=r&&task(r.id);
+  if(!t){const nx=S.tasks.find(x=>!S.doneToday[x.id]);
+    $('now').innerHTML=`<p style="margin:0">泡泡在等你</p><h2>${nx?esc(nx.name):'今天全部完成！'}</h2><p>${nx?nx.min+' 分鐘內完成，拿 '+nx.pts+' 顆星':'太厲害了，去商店看看吧'}</p>${nx?`<div class="row"><button class="go" data-start="${nx.id}">開始！</button></div>`:''}`;return}
+  $('now').innerHTML=`<p style="margin:0">進行中</p><h2>${esc(t.name)}</h2><p>${t.min} 分鐘・準時拿 ${t.pts} 顆星</p>
+  <div class="row"><button class="done" id="finish">我完成了！</button><button class="ghost" id="pause">${r.paused!=null?'繼續':'暫停'}</button><button class="ghost" id="quit">放棄</button></div>`;
+}
+
+function drawJar(){
+  const p=S.points,next=S.rewards.filter(x=>x.cost>p).sort((a,b)=>a.cost-b.cost)[0],cap=next?next.cost:Math.max(p,1);
+  $('pts').textContent=p;
+  $('meter').style.width=Math.min(100,p/cap*100)+'%';
+  $('nextTxt').textContent=next?`再 ${next.cost-p} 顆就能換「${next.name}」`:(S.rewards.length?'所有獎勵都換得起了！':'請家長新增獎勵');
+  const n=Math.min(p,24);let s='';let seed=7;const rnd=()=>(seed=seed*16807%2147483647)/2147483647;
+  for(let i=0;i<n;i++){const row=Math.floor(i/4),col=i%4;s+=`<g transform="translate(${30+col*24+rnd()*6} ${140-row*17}) rotate(${rnd()*60-30})"><path d="M0 -9l2.6 5.8 6.3.7-4.7 4.2 1.3 6.2L0 4.7-5.5 7.9l1.3-6.2-4.7-4.2 6.3-.7z" fill="#FFD23F" stroke="#C9A21A" stroke-width="1"/></g>`}
+  $('jarSvg').innerHTML=`<rect x="45" y="6" width="60" height="16" rx="6" fill="#FF6B6B"/><path d="M38 24h74q10 0 10 12v112q0 14-14 14H42q-14 0-14-14V36q0-12 10-12z" fill="var(--soft)" stroke="var(--line)" stroke-width="4"/>${s}<path d="M40 40v90" stroke="#fff" stroke-width="5" stroke-linecap="round" opacity=".7"/>`;
+}
+
+function drawCards(){
+  $('cards').innerHTML=S.tasks.map(t=>{const ok=S.doneToday[t.id],on=S.run&&S.run.id===t.id;
+    return `<button class="q ${on?'on':''} ${ok?'ok':''}" data-start="${t.id}">${icon(t.icon)}<b>${esc(t.name)}</b><span>${t.min} 分鐘・<em>★ ${t.pts}</em>${ok?' ・ 今天完成 '+ok+' 次':''}</span></button>`}).join('')||'<p>還沒有任務，請家長到「家長設定」新增。</p>';
+  const td=S.log.slice().sort((a,b)=>b.t-a.t).slice(0,12);
+  $('log').innerHTML=td.length?td.map(l=>`<li><span>${new Date(l.t).toDateString()===new Date().toDateString()?hhmm(l.t):(new Date(l.t).getMonth()+1)+'/'+new Date(l.t).getDate()} ${esc(l.text)}</span><span class="p">${l.d>0?'+':''}${l.d} ★</span></li>`).join(''):'<li>還沒有紀錄</li>';
+}
+
+function drawShop(){
+  $('shop').innerHTML=S.rewards.map(r=>`<div class="item"><div><b>${esc(r.name)}</b><small>需要 ${r.cost} 顆星</small></div><button class="${S.points>=r.cost?'done':'ghost'}" data-buy="${r.id}" ${S.points>=r.cost?'':'disabled'}>${S.points>=r.cost?'兌換':'還差 '+(r.cost-S.points)}</button></div>`).join('')||'<p>還沒有獎勵，請家長新增。</p>';
+}
+
+function drawSet(){
+  $('setTasks').innerHTML=S.tasks.map(t=>`<div class="ed" data-t="${t.id}">
+   <select data-f="icon" aria-label="圖示">${Object.keys(ICONS).map(k=>`<option value="${k}" ${k===t.icon?'selected':''}>${ICON_NAMES[k]}</option>`).join('')}</select>
+   <div class="n"><label>任務名稱</label><input data-f="name" value="${esc(t.name)}"></div>
+   <div><label>分鐘</label><input data-f="min" type="number" min="1" max="120" value="${t.min}"></div>
+   <div><label>星星</label><input data-f="pts" type="number" min="0" max="99" value="${t.pts}"></div>
+   <button class="del" data-delt="${t.id}" aria-label="刪除">刪除</button></div>`).join('');
+  $('setRewards').innerHTML=S.rewards.map(r=>`<div class="ed r" data-r="${r.id}">
+   <div><label>獎勵</label><input data-f="name" value="${esc(r.name)}"></div>
+   <div><label>需要星星</label><input data-f="cost" type="number" min="1" max="999" value="${r.cost}"></div>
+   <button class="del" data-delr="${r.id}">刪除</button></div>`).join('');
+}
+
+function render(){
+  ['play','shop','set'].forEach(v=>$('v-'+v).hidden=v!==view);
+  document.querySelectorAll('.tab[data-v]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===view));$('lockBtn').querySelector('span').textContent=view==='set'?'回到任務':'家長設定（按住）';
+  drawRing();drawNow();drawJar();drawCards();drawShop();if(view==='set')drawSet();
+}
+
+function popup(html,btns){$('popBody').innerHTML=html;$('popBtns').innerHTML=btns;$('pop').classList.add('show')}
+const closePop=()=>$('pop').classList.remove('show');
+
+function bubbles(){if(matchMedia('(prefers-reduced-motion: reduce)').matches)return;for(let i=0;i<18;i++){const b=document.createElement('div');b.className='bub';const z=16+Math.random()*40;b.style.cssText=`left:${Math.random()*100}vw;width:${z}px;height:${z}px;--dx:${Math.random()*80-40}px;animation-delay:${Math.random()*.6}s`;document.body.appendChild(b);setTimeout(()=>b.remove(),3200)}}
+
+function start(id){if(S.run&&S.run.id!==id){popup('<h2>先把現在的任務做完</h2><p>要換任務嗎？</p>',`<button class="ghost" data-close>繼續原本的</button><button class="go" data-switch="${id}">換這個</button>`);return}
+  if(S.run)return;const t=task(id);S.run={id,end:Date.now()+t.min*60e3,paused:null,warned:false};beep(660,150);save();render();loop()}
+function finish(){const r=S.run,t=task(r.id);if(!t)return;const late=left()<=0,g=late?Math.max(1,Math.ceil(t.pts/2)):t.pts;
+  S.points+=g;S.doneToday[t.id]=(S.doneToday[t.id]||0)+1;S.log.push({t:Date.now(),text:`完成「${t.name}」${late?'':'準時！'}`,d:g});S.run=null;save();fanfare();bubbles();render();
+  popup(`${icon(late?'star':t.icon)}<div class="big">+${g} ★</div><h2>${late?'完成了，很棒！':'準時完成，太厲害了！'}</h2><p>星星罐現在有 ${S.points} 顆</p>`,'<button class="done" data-close>好耶！</button>')}
+function loop(){clearInterval(tick);tick=setInterval(()=>{if(!S.run){clearInterval(tick);return}const l=left();
+  if(l<=0&&!S.run.warned){S.run.warned=true;save();beep(880,300);beep(660,300,350);drawNow()}
+  if(l<=60e3&&l>59e3&&S.run.paused==null)beep(990,120);drawRing()},250)}
+
+document.addEventListener('click',e=>{const b=e.target.closest('button');if(!b)return;
+  if(b.dataset.v){view=b.dataset.v;render();return}
+  if(b.dataset.start){start(b.dataset.start);return}
+  if(b.dataset.switch){closePop();S.run=null;start(b.dataset.switch);return}
+  if(b.hasAttribute('data-close')){closePop();return}
+  if(b.id==='finish'){finish();return}
+  if(b.id==='pause'){const r=S.run;if(r.paused!=null){r.end=Date.now()+r.paused;r.paused=null}else r.paused=left();save();render();return}
+  if(b.id==='quit'){popup('<h2>要放棄這個任務嗎？</h2><p>不會扣星星，等一下可以再挑戰。</p>','<button class="ghost" data-close>再試試看</button><button class="go" id="quitYes">放棄</button>');return}
+  if(b.id==='quitYes'){S.run=null;closePop();save();render();return}
+  if(b.dataset.buy){const r=S.rewards.find(x=>x.id===b.dataset.buy);popup(`<h2>要用 ${r.cost} 顆星換「${esc(r.name)}」嗎？</h2>`,`<button class="ghost" data-close>再想想</button><button class="done" data-buyok="${r.id}">換！</button>`);return}
+  if(b.dataset.buyok){const r=S.rewards.find(x=>x.id===b.dataset.buyok);if(S.points>=r.cost){S.points-=r.cost;S.log.push({t:Date.now(),text:`換了「${r.name}」`,d:-r.cost});save();fanfare();bubbles();render();popup(`${icon('star')}<h2>恭喜換到「${esc(r.name)}」！</h2><p>請拿給爸爸媽媽看</p>`,'<button class="done" data-close>好</button>')}return}
+  if(b.id==='addTask'){S.tasks.push({id:uid(),name:'新任務',icon:'star',min:5,pts:1});save();drawSet();render();return}
+  if(b.id==='addReward'){S.rewards.push({id:uid(),name:'新獎勵',cost:5});save();drawSet();render();return}
+  if(b.dataset.delt){S.tasks=S.tasks.filter(t=>t.id!==b.dataset.delt);if(S.run&&S.run.id===b.dataset.delt)S.run=null;save();render();return}
+  if(b.dataset.delr){S.rewards=S.rewards.filter(t=>t.id!==b.dataset.delr);save();render();return}
+  if(b.id==='adjBtn'){const v=parseInt($('adj').value,10)||0;if(!v)return;S.points=Math.max(0,S.points+v);S.log.push({t:Date.now(),text:'家長調整',d:v});save();render();return}
+  if(b.id==='newDay'){S.doneToday={};save();render();return}
+  if(b.id==='resetAll'){popup('<h2>全部重設？</h2><p>任務、獎勵、星星都會回到範例。</p>','<button class="ghost" data-close>取消</button><button class="go" id="resetYes">重設</button>');return}
+  if(b.id==='resetYes'){S=SAMPLE();S.points=0;S.log=[];S.doneToday={};closePop();save();render();return}
+});
+document.addEventListener('change',e=>{const el=e.target,f=el.dataset.f;if(!f)return;const row=el.closest('[data-t],[data-r]');if(!row)return;
+  const o=row.dataset.t?S.tasks.find(t=>t.id===row.dataset.t):S.rewards.find(t=>t.id===row.dataset.r);if(!o)return;
+  o[f]=(f==='name'||f==='icon')?(el.value.trim()||o[f]):Math.max(f==='pts'?0:1,parseInt(el.value,10)||1);save();drawSet();render()});
+
+const lock=$('lockBtn');let ht=null;
+const holdStart=e=>{e.preventDefault();if(view==='set'){view='play';render();return}lock.classList.add('hold');ht=setTimeout(()=>{lock.classList.remove('hold');view='set';render()},1500)};
+const holdEnd=()=>{clearTimeout(ht);lock.classList.remove('hold')};
+lock.addEventListener('pointerdown',holdStart);['pointerup','pointerleave','pointercancel'].forEach(ev=>lock.addEventListener(ev,holdEnd));
+lock.addEventListener('keydown',e=>{if(e.key==='Enter'||e.key===' '){e.preventDefault();view=view==='set'?'play':'set';render()}});
+lock.addEventListener('contextmenu',e=>e.preventDefault());
+
+const boot=d=>{load(d);render();if(S.run)loop()};
+window.claude?.hot?.snapshot?.(()=>S);
+window.claude?.hot?.ready?window.claude.hot.ready(boot):boot(window.claude?.hot?.data??{});
+}
+</script>
+</body>
+</html>
