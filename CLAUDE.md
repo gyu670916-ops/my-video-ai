@@ -3,7 +3,7 @@
 這個 repo 是做 IG／Reels 知識型短影音的工具包（免費版）。使用者大多不寫程式，請用繁體中文、白話回覆。
 
 - 技能在 `.claude/skills/`。
-- 使用者想做影片 → 用 reel-pipeline 技能。`brands/` 底下沒有正式品牌（只有 `_example-` 開頭的範例）→ 先用 brand-setup 技能。
+- 使用者想做影片 → 用 reel-pipeline 技能。品牌是 banana-dailylife 的旅遊／景點主題 → 用 banana-travel-reel 技能（照大阪聖誕那支的標準）。`brands/` 底下沒有正式品牌（只有 `_example-` 開頭的範例）→ 先用 brand-setup 技能。
 - **每一步做完都停下來**，等使用者確認才往下。
 - 畫面上的數字、研究都要有出處（`storyboard/sources.md`），守則在 `broll-video/references/compliance.md` 和 `brands/<品牌>/compliance.md`。
 - 不要把任何金鑰（API key）寫進檔案或 commit。

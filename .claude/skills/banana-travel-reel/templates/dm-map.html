@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<!-- 範例：大阪聖誕市集那支的成品。新專案複製到 projects/<專案>/ 底下，換掉文字、日期和圖片路徑。 -->
+<html lang="zh-Hant"><head><meta charset="utf-8">
+<style>
+@font-face{font-family:TC;src:url(../composition/fonts/NotoSansTC-Regular.otf);font-weight:400}
+@font-face{font-family:TC;src:url(../composition/fonts/NotoSansTC-Bold.otf);font-weight:700}
+@font-face{font-family:TC;src:url(../composition/fonts/NotoSansTC-Black.otf);font-weight:900}
+@font-face{font-family:EM;src:url(../composition/fonts/NotoColorEmoji.ttf)}
+:root{--bg:#141B34;--ink:#F4F1E8;--r1:#E76F51;--r3:#F2C14E;--r4:#6E7BA8;--muted:#A9B0CC}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;background:var(--bg);color:var(--ink);font-family:TC,EM,sans-serif;padding:120px 64px 0;position:relative;overflow:hidden}
+.top{font-size:30px;color:var(--muted);font-weight:700;letter-spacing:2px}
+h1{font-size:88px;font-weight:900;line-height:1.15;margin-top:10px}
+h1 span{color:var(--r3)}
+.sub{font-size:30px;color:var(--muted);margin-top:14px}
+.sub b{color:var(--ink)}
+.route{position:relative;margin-top:60px;padding-left:104px}
+.line{position:absolute;left:34px;top:40px;bottom:120px;width:12px;border-radius:6px;background:var(--r1)}
+.line-tag{position:absolute;left:-10px;top:50%;transform:translateY(-50%) rotate(-90deg);transform-origin:center;font-size:22px;font-weight:700;color:var(--ink);background:var(--r1);padding:4px 14px;border-radius:20px;white-space:nowrap;width:max-content;margin-left:-58px}
+.stop{position:relative;background:rgba(244,241,232,0.06);border:2px solid rgba(244,241,232,0.12);border-radius:28px;padding:24px 30px;margin-bottom:36px}
+.dot{position:absolute;left:-90px;top:26px;width:52px;height:52px;border-radius:50%;background:var(--bg);border:7px solid var(--r1);display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900}
+.stn{font-size:24px;color:var(--r3);font-weight:700}
+.name{font-size:44px;font-weight:900;margin-top:2px}
+.row{font-size:30px;margin-top:10px;line-height:1.4}
+.row .k{display:inline-block;min-width:76px;color:var(--muted);font-weight:700}
+.tip{font-size:26px;color:var(--muted);margin-top:8px}
+.plan{margin-top:6px;background:var(--r3);color:var(--bg);border-radius:24px;padding:20px 30px;font-size:30px;font-weight:700;line-height:1.45}
+.plan b{font-weight:900}
+.foot{position:absolute;left:64px;right:64px;bottom:70px;display:flex;justify-content:space-between;font-size:24px;color:var(--muted)}
+.foot b{color:var(--ink)}
+.wm{position:absolute;inset:0;pointer-events:none;z-index:10;overflow:hidden}
+.wm span{position:absolute;font-size:32px;font-weight:900;color:rgba(244,241,232,0.09);white-space:nowrap;transform:translate(-50%,-50%) rotate(-24deg)}
+</style></head><body>
+<div class="top">2026 聖誕季・3 站都免費入場</div>
+<h1>大阪聖誕 3 站<br><span>地圖＋時間表</span></h1>
+<div class="sub">全程搭 <b>Osaka Metro 御堂筋線</b>，由南往北一路串起來</div>
+
+<div class="route">
+  <div class="line"></div>
+
+  <div class="stop">
+    <div class="dot">1</div>
+    <div class="stn">天王寺站 下車</div>
+    <div class="name">🎄 天王寺てんしば 聖誕市集</div>
+    <div class="row"><span class="k">日期</span>11/20～12/25</div>
+    <div class="row"><span class="k">時間</span>11:00～21:00（12/19 起到 21:30）</div>
+    <div class="tip">24 家攤位、3 棵大聖誕樹・傍晚來最好拍</div>
+  </div>
+
+  <div class="stop">
+    <div class="dot">2</div>
+    <div class="stn">心齋橋站 下車</div>
+    <div class="name">✨ 御堂筋點燈</div>
+    <div class="row"><span class="k">日期</span>11/3～12/31</div>
+    <div class="row"><span class="k">時間</span>傍晚 5 點左右亮燈</div>
+    <div class="tip">約 4 公里銀杏大道・影片拍的是心齋橋鰻谷一帶</div>
+  </div>
+
+  <div class="stop">
+    <div class="dot">3</div>
+    <div class="stn">梅田站 下車，走到梅田藍天大廈</div>
+    <div class="name">🎅 梅田藍天大廈 德國聖誕市集</div>
+    <div class="row"><span class="k">日期</span>11/13～12/25</div>
+    <div class="row"><span class="k">時間</span>12:00～22:00</div>
+    <div class="tip">25 公尺 LED 聖誕樹・12 月 17:00～21:30 每 30 分鐘一場光影秀</div>
+  </div>
+</div>
+
+<div class="plan">🌙 一個晚上逛完的順序<br><b>傍晚</b> 天王寺 → <b>天黑</b> 心齋橋 → <b>晚上</b> 梅田<div style="font-size:24px;font-weight:700;opacity:.8;margin-top:4px">梅田開到 22:00 最晚，放最後</div></div>
+
+<div class="foot"><span><b>@banana.dailylife</b></span><span>時間以各官網公告為準，出發前請再確認</span></div>
+<div class="wm"><span style="left:-220px;top:60px">@banana.dailylife</span><span style="left:180px;top:60px">@banana.dailylife</span><span style="left:580px;top:60px">@banana.dailylife</span><span style="left:980px;top:60px">@banana.dailylife</span><span style="left:1380px;top:60px">@banana.dailylife</span><span style="left:-20px;top:250px">@banana.dailylife</span><span style="left:380px;top:250px">@banana.dailylife</span><span style="left:780px;top:250px">@banana.dailylife</span><span style="left:1180px;top:250px">@banana.dailylife</span><span style="left:1580px;top:250px">@banana.dailylife</span><span style="left:-220px;top:440px">@banana.dailylife</span><span style="left:180px;top:440px">@banana.dailylife</span><span style="left:580px;top:440px">@banana.dailylife</span><span style="left:980px;top:440px">@banana.dailylife</span><span style="left:1380px;top:440px">@banana.dailylife</span><span style="left:-20px;top:630px">@banana.dailylife</span><span style="left:380px;top:630px">@banana.dailylife</span><span style="left:780px;top:630px">@banana.dailylife</span><span style="left:1180px;top:630px">@banana.dailylife</span><span style="left:1580px;top:630px">@banana.dailylife</span><span style="left:-220px;top:820px">@banana.dailylife</span><span style="left:180px;top:820px">@banana.dailylife</span><span style="left:580px;top:820px">@banana.dailylife</span><span style="left:980px;top:820px">@banana.dailylife</span><span style="left:1380px;top:820px">@banana.dailylife</span><span style="left:-20px;top:1010px">@banana.dailylife</span><span style="left:380px;top:1010px">@banana.dailylife</span><span style="left:780px;top:1010px">@banana.dailylife</span><span style="left:1180px;top:1010px">@banana.dailylife</span><span style="left:1580px;top:1010px">@banana.dailylife</span><span style="left:-220px;top:1200px">@banana.dailylife</span><span style="left:180px;top:1200px">@banana.dailylife</span><span style="left:580px;top:1200px">@banana.dailylife</span><span style="left:980px;top:1200px">@banana.dailylife</span><span style="left:1380px;top:1200px">@banana.dailylife</span><span style="left:-20px;top:1390px">@banana.dailylife</span><span style="left:380px;top:1390px">@banana.dailylife</span><span style="left:780px;top:1390px">@banana.dailylife</span><span style="left:1180px;top:1390px">@banana.dailylife</span><span style="left:1580px;top:1390px">@banana.dailylife</span><span style="left:-220px;top:1580px">@banana.dailylife</span><span style="left:180px;top:1580px">@banana.dailylife</span><span style="left:580px;top:1580px">@banana.dailylife</span><span style="left:980px;top:1580px">@banana.dailylife</span><span style="left:1380px;top:1580px">@banana.dailylife</span><span style="left:-20px;top:1770px">@banana.dailylife</span><span style="left:380px;top:1770px">@banana.dailylife</span><span style="left:780px;top:1770px">@banana.dailylife</span><span style="left:1180px;top:1770px">@banana.dailylife</span><span style="left:1580px;top:1770px">@banana.dailylife</span><span style="left:-220px;top:1960px">@banana.dailylife</span><span style="left:180px;top:1960px">@banana.dailylife</span><span style="left:580px;top:1960px">@banana.dailylife</span><span style="left:980px;top:1960px">@banana.dailylife</span><span style="left:1380px;top:1960px">@banana.dailylife</span></div>
+</body></html>

@@ -1,0 +1,31 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><style>
+<!-- 範例：大阪聖誕市集那支的成品。新專案複製到 projects/<專案>/ 底下，換掉文字、日期和圖片路徑。 -->
+@font-face{font-family:TC;src:url(../composition/fonts/NotoSansTC-Black.otf);font-weight:900}
+@font-face{font-family:TC;src:url(../composition/fonts/NotoSansTC-Bold.otf);font-weight:700}
+@font-face{font-family:EM;src:url(../composition/fonts/NotoColorEmoji.ttf)}
+:root{--bg:#141B34;--ink:#F4F1E8;--r1:#E76F51;--r3:#F2C14E}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;position:relative;overflow:hidden;background:var(--bg);font-family:TC,EM,sans-serif;color:var(--ink)}
+.cols{position:absolute;inset:0;display:flex;gap:8px;background:var(--bg)}
+.cols div{flex:1;min-width:0;height:100%;overflow:hidden}.cols img{width:100%;height:100%;object-fit:cover}
+.shade{position:absolute;inset:0;background:linear-gradient(rgba(20,27,52,.15) 0,rgba(20,27,52,.55) 30%,rgba(20,27,52,.7) 50%,rgba(20,27,52,.55) 70%,rgba(20,27,52,.2) 100%)}
+.title{position:absolute;left:40px;right:40px;top:640px;text-align:center;-webkit-text-stroke:0.07em var(--bg);paint-order:stroke fill;text-shadow:0 8px 30px rgba(0,0,0,.7)}
+.t1{font-size:150px;font-weight:900;line-height:1.15}
+.t2{font-size:170px;font-weight:900;line-height:1.1;color:var(--r3)}
+.pill{display:inline-block;margin-top:34px;background:var(--r1);color:var(--ink);font-size:46px;font-weight:700;padding:12px 36px;border-radius:50px;-webkit-text-stroke:0;text-shadow:none}
+.labels{position:absolute;left:0;right:0;top:1500px;display:flex}
+.labels div{flex:1;text-align:center;font-size:44px;font-weight:900;-webkit-text-stroke:0.12em var(--bg);paint-order:stroke fill}
+</style></head><body>
+<div class="cols">
+ <div><img src="../composition/media/tenshiba-big-tree.jpg" style="object-position:50% 50%;transform:scale(1.7);transform-origin:50% 25%"></div>
+ <div><img src="../composition/media/midosuji-1.jpg" style="object-position:40% 50%;transform:scale(1.15);transform-origin:50% 40%"></div>
+ <div><img src="../composition/media/cover-umeda.jpg" style="object-position:52% 50%;transform:scale(1.2);transform-origin:50% 35%"></div>
+</div>
+<div class="shade"></div>
+<div class="title">
+ <div class="t1">大阪必去</div>
+ <div class="t2">3 個聖誕限定</div>
+ <div class="pill">🎄 3 站都免費入場</div>
+</div>
+<div class="labels"><div>① 天王寺</div><div>② 御堂筋</div><div>③ 梅田</div></div>
+</body></html>
