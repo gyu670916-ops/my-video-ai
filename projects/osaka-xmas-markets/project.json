@@ -3,5 +3,13 @@
   "brand": "banana-dailylife",
   "mode": "A",
   "audio": "silent",
-  "cta": { "question": "想要大阪聖誕市集地圖＋時間表嗎？", "action": "留言「聖誕」，私訊傳給你！", "keyword": "聖誕" }
+  "cta": {
+    "question": "想要大阪聖誕市集地圖＋時間表嗎？",
+    "action": "留言「聖誕」，私訊傳給你！",
+    "keyword": "聖誕"
+  },
+  "caption": {
+    "px": 66,
+    "line_units": 14
+  }
 }

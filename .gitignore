@@ -44,3 +44,5 @@ projects/*/composition-captions/
 
 # 使用者自己拍的照片也不進 Git
 projects/*/inputs/media/
+projects/*/composition/media/
+projects/*/storyboard/qa/
