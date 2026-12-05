@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>小任務大冒險</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@600;800&family=Noto+Sans+TC:wght@500;700;900&display=swap">
+<style>
+/* VOICE occasion: a child's game, bright and cheerful, but the parent tools stay calm
+   IDEA a bathroom kitchen-timer plus a sticker reward chart on the fridge
+   PICTURE a big ring timer with the current quest drawn in its centre, bubbles rising while it runs
+   COLOUR bath-water aqua field, white tiles, sunny sticker yellow, coral for "time's up"
+   TYPE Baloo 2 for numbers + Noto Sans TC for words
+   LAYOUT laptop: timer left, quest cards right, shop and sticker chart below; phone: title, timer, quests, shop */
+:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0c1f2b);--ink:light-dark(#12324a,#e6f6f9);--soft:light-dark(#5a7385,#9db8c4);--aq:#1fb1c3;--aqd:light-dark(#0f8ea0,#3cc8d8);--tile:light-dark(#eef9fb,#123142);--line:light-dark(#cfe9ee,#1f4558);--yel:#ffd23f;--cor:#ff6b5b;--grn:#2fbf71}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font:16px/1.55 "Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;overflow-x:clip}
+.num{font-family:"Baloo 2","Noto Sans TC",sans-serif;font-variant-numeric:tabular-nums}
+.band{padding:clamp(18px,3vw,36px) max(4vw,16px)}
+.wrap{max-width:1240px;margin:0 auto}
+header{background:var(--aq);color:#fff}
+header .wrap{display:flex;align-items:center;gap:16px;flex-wrap:wrap}
+h1{font-size:clamp(28px,4vw,44px);line-height:1.05;letter-spacing:-.02em;margin:0;font-weight:900;flex:1 1 auto}
+h2{font-size:22px;margin:0 0 12px;font-weight:900}
+.jar{display:flex;align-items:center;gap:10px;background:#fff;color:#12324a;border-radius:999px;padding:6px 18px 6px 8px;box-shadow:0 4px 0 #0e8796}
+.jar svg{width:44px;height:44px;color:var(--yel)}
+.jar b{font-size:34px;line-height:1}
+.jar span{font-size:14px;font-weight:700}
+button{font:inherit;font-weight:700;cursor:pointer;border:0;border-radius:14px;min-height:44px;padding:8px 16px;color:inherit;background:var(--tile)}
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible{outline:3px solid var(--yel);outline-offset:2px}
+button:active{transform:translateY(2px)}
+.pbtn{background:rgba(255,255,255,.2);color:#fff;border:2px solid rgba(255,255,255,.6)}
+body.parent .pbtn{background:#fff;color:var(--aqd)}
+.main{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.main{grid-template-columns:minmax(0,1.05fr) minmax(0,1fr)}}
+.stage{background:var(--tile);border-radius:28px;padding:20px;display:flex;flex-direction:column;align-items:center;gap:14px;position:relative;overflow:hidden}
+.ring{position:relative;width:min(100%,380px);aspect-ratio:1}
+.ring svg.r{width:100%;height:100%;transform:rotate(-90deg)}
+.ring .in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;padding:18%}
+.ring .ic{width:clamp(56px,16vw,92px);height:clamp(56px,16vw,92px);color:var(--aqd)}
+.ring .tm{font-size:clamp(48px,12vw,76px);line-height:1;font-weight:800}
+.ring .nm{font-size:18px;font-weight:900}
+.stage.over .tm,.stage.over .ic{color:var(--cor)}
+.msg{font-weight:700;min-height:1.6em;text-align:center}
+.ctl{display:flex;gap:10px;flex-wrap:wrap;justify-content:center}
+.big{font-size:20px;padding:10px 26px;border-radius:18px;box-shadow:0 4px 0 rgba(0,0,0,.18)}
+.go{background:var(--aq);color:#fff}
+.done{background:var(--yel);color:#12324a}
+.bub{position:absolute;bottom:-20px;border-radius:50%;border:2px solid color-mix(in srgb,var(--aq) 60%,transparent);background:color-mix(in srgb,#fff 40%,transparent);animation:rise linear infinite;pointer-events:none;display:none}
+.stage.run .bub{display:block}
+@keyframes rise{to{transform:translateY(-560px);opacity:0}}
+.list{display:grid;gap:12px;align-content:start}
+.card{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:12px;align-items:center;background:var(--bg);border:2px solid var(--line);border-radius:20px;padding:12px}
+.card.cur{border-color:var(--aq);box-shadow:0 0 0 3px color-mix(in srgb,var(--aq) 30%,transparent)}
+.card .ic{width:48px;height:48px;color:var(--aqd);background:var(--tile);border-radius:14px;padding:6px}
+.card .t{font-weight:900;font-size:18px}
+.card .m{color:var(--soft);font-size:14px}
+.card .m b{white-space:nowrap}
+.stamp{display:inline-block;background:var(--grn);color:#fff;border-radius:999px;padding:0 10px;font-size:13px;margin-left:6px;vertical-align:2px}
+.ed{display:none;grid-column:1/-1;gap:8px;grid-template-columns:repeat(auto-fit,minmax(110px,1fr));align-items:end}
+body.parent .ed{display:grid}
+label{font-size:13px;color:var(--soft);display:grid;gap:2px}
+input,select,textarea{font:inherit;font-size:16px;color:var(--ink);background:var(--bg);border:2px solid var(--line);border-radius:10px;padding:6px 8px;min-height:44px;width:100%}
+.del{background:transparent;color:var(--cor);border:2px solid var(--cor)}
+.add{border:2px dashed var(--aq);background:transparent;color:var(--aqd);display:none}
+body.parent .add{display:block}
+.lower{display:grid;gap:24px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:900px){.lower{grid-template-columns:minmax(0,1.4fr) minmax(0,1fr)}}
+.shop{display:grid;gap:12px;grid-template-columns:repeat(auto-fill,minmax(128px,1fr))}
+.rw{background:var(--tile);border-radius:20px;padding:14px;display:flex;flex-direction:column;gap:8px}
+.rw svg{width:40px;height:40px;color:var(--cor)}
+.rw .t{font-weight:900}
+.rw .c{font-size:22px;font-weight:800;color:var(--aqd)}
+.rw button{background:var(--yel);color:#12324a}
+.rw button:disabled{background:var(--line);color:var(--soft);cursor:default}
+.rw .ed{grid-template-columns:minmax(0,1fr)}
+.chart{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;background:var(--tile);border-radius:20px;padding:14px}
+.dot{aspect-ratio:1;border-radius:50%;border:2px dashed var(--line)}
+.dot.on{border:0;background:var(--yel);box-shadow:inset 0 -3px 0 #e6b400}
+.hint{color:var(--soft);font-size:14px;margin:8px 0 0}
+.log{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:4px;font-size:15px}
+.log li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:4px 0}
+.log .p{font-weight:800;white-space:nowrap}
+.pos{color:var(--grn)}.neg{color:var(--cor)}
+.panel{display:none;background:var(--tile);border-radius:20px;padding:16px;gap:12px}
+body.parent .panel{display:grid}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:end}
+.dlg{position:fixed;inset:0;background:rgba(8,30,42,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
+.dlg.show{display:flex}
+.box{background:var(--bg);border-radius:24px;padding:24px;max-width:380px;width:100%;text-align:center}
+.box .big2{font-size:56px;font-weight:800;color:var(--aqd);line-height:1.1}
+.cf{position:fixed;top:-20px;width:12px;height:16px;border-radius:3px;z-index:10;animation:fall 1.6s ease-in forwards;pointer-events:none}
+@keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
+@media(prefers-reduced-motion:reduce){.bub,.cf{display:none!important}}
+footer{color:var(--soft);font-size:13px}
+</style>
+</head>
+<body>
+<header class="band"><div class="wrap">
+  <h1>小任務大冒險</h1>
+  <div class="jar" aria-live="polite"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="currentColor"/><circle cx="24" cy="24" r="15" fill="#ffe27a"/><path d="M24 13l3.4 7 7.6.8-5.7 5.1 1.6 7.6L24 29.6l-6.9 3.9 1.6-7.6-5.7-5.1 7.6-.8z" fill="#e6a700"/></svg><b class="num" id="pts">0</b><span>點</span></div>
+  <button class="pbtn" id="pbtn" title="按住 1 秒進入家長模式">家長模式</button>
+</div></header>
+
+<section class="band"><div class="wrap main">
+  <div class="stage" id="stage">
+    <div class="ring">
+      <svg class="r" viewBox="0 0 100 100" aria-hidden="true"><circle cx="50" cy="50" r="45" fill="none" stroke="var(--line)" stroke-width="7"/><circle id="arc" cx="50" cy="50" r="45" fill="none" stroke="var(--aq)" stroke-width="7" stroke-linecap="round" stroke-dasharray="282.7" stroke-dashoffset="0"/></svg>
+      <div class="in"><svg class="ic" id="sic" viewBox="0 0 48 48" fill="currentColor"></svg><div class="tm num" id="tm">00:00</div><div class="nm" id="snm">選一個任務開始</div></div>
+    </div>
+    <div class="msg" id="msg">點右邊的任務卡，準備出發！</div>
+    <div class="ctl">
+      <button class="big go" id="bgo">開始</button>
+      <button class="big done" id="bdone">完成了！</button>
+      <button class="big" id="breset">重來</button>
+    </div>
+  </div>
+  <div>
+    <h2>今天的任務</h2>
+    <div class="list" id="tasks"></div>
+    <button class="add" id="addT" style="margin-top:12px;width:100%">＋ 新增任務</button>
+    <p class="hint">範例任務，按住「家長模式」1 秒就能修改名稱、時間、點數。</p>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap lower">
+  <div>
+    <h2>獎勵商店</h2>
+    <div class="shop" id="shop"></div>
+    <button class="add" id="addR" style="margin-top:12px;width:100%">＋ 新增獎勵</button>
+  </div>
+  <div>
+    <h2>集點卡</h2>
+    <div class="chart" id="chart"></div>
+    <p class="hint" id="chartHint"></p>
+    <ul class="log" id="log"></ul>
+  </div>
+</div></section>
+
+<section class="band" style="padding-top:0"><div class="wrap">
+  <div class="panel">
+    <h2 style="margin:0">家長設定</h2>
+    <div class="row">
+      <label>超過時間才完成，給多少點？<select id="late"><option value="half">一半（無條件進位）</option><option value="full">全部照給</option><option value="zero">不給，下次再挑戰</option></select></label>
+      <label>集點卡每張幾格<select id="card"><option>10</option><option>20</option><option>30</option></select></label>
+    </div>
+    <div class="row">
+      <label>手動加減點數<input id="adj" type="number" inputmode="numeric" value="5"></label>
+      <label>原因<input id="adjWhy" type="text" value="主動幫忙收碗"></label>
+      <button id="adjGo">加上去</button>
+      <button id="undo">取消上一筆紀錄</button>
+    </div>
+    <div class="row">
+      <label style="flex:1 1 260px">備份碼（換手機或換瀏覽器時，貼到新的地方再按「還原」）<textarea id="bk" rows="2"></textarea></label>
+      <button id="bkCopy">複製備份碼</button><button id="bkLoad">還原</button><button class="del" id="wipe">全部清空重來</button>
+    </div>
+    <p class="hint" id="bkMsg">資料存在這台裝置的瀏覽器裡，換裝置前記得先複製備份碼。</p>
+  </div>
+  <footer><p>小提醒：獎勵是用來「幫忙開始」，不是交換條件。孩子做到了，先給擁抱和一句具體的稱讚，點數是加碼。</p></footer>
+</div></section>
+
+<div class="dlg" id="dlg" role="dialog" aria-modal="true"><div class="box"><div class="big2 num" id="dBig"></div><p id="dTxt" style="font-size:18px;font-weight:700"></p><div class="ctl" id="dBtns"></div></div></div>
+
+<script>
+{
+const ICONS={
+bath:'<path d="M5 23h38v7a11 11 0 0 1-11 11H16A11 11 0 0 1 5 30z"/><path d="M11 23V12a5 5 0 0 1 10 0" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round"/><circle cx="28" cy="16" r="3" opacity=".6"/><circle cx="35" cy="10" r="4" opacity=".6"/><circle cx="37" cy="19" r="2" opacity=".6"/><path d="M13 41l-2 4M35 41l2 4" stroke="currentColor" stroke-width="3" stroke-linecap="round"/>',
+tooth:'<path d="M15 5c-6 0-10 5-9 11 1 6 3 8 4 14 1 7 2 13 5 13s3-8 5-11c1-2 3-2 4 0 2 3 2 11 5 11s4-6 5-13c1-6 3-8 4-14 1-6-3-11-9-11-4 0-5 2-7 2s-3-2-7-2z"/>',
+shirt:'<path d="M17 5L5 12l5 10 5-3v24h18V19l5 3 5-10-12-7c-1 3-4 5-7 5s-6-2-7-5z"/>',
+book:'<path d="M5 9c7-2 13-1 18 3v31c-5-4-11-5-18-3z"/><path d="M43 9c-7-2-13-1-18 3v31c5-4 11-5 18-3z" opacity=".65"/>',
+bag:'<rect x="8" y="14" width="32" height="29" rx="7"/><path d="M17 14v-3a7 7 0 0 1 14 0v3" fill="none" stroke="currentColor" stroke-width="3"/><rect x="15" y="27" width="18" height="9" rx="2" fill="#fff" opacity=".45"/>',
+moon:'<path d="M30 5a18 18 0 1 0 13 29A15 15 0 0 1 30 5z"/><circle cx="38" cy="10" r="2" opacity=".6"/>',
+bowl:'<path d="M4 23h40a20 20 0 0 1-40 0z"/><path d="M17 17c0-4 4-4 4-9M27 17c0-4 4-4 4-9" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" opacity=".6"/>',
+box:'<path d="M5 17l19-9 19 9v21l-19 9-19-9z"/><path d="M5 17l19 9 19-9M24 26v21" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="2"/>',
+star:'<path d="M24 3l6 13 14 1.5-10.5 9.5 3 14L24 34l-12.5 7 3-14L4 17.5 18 16z"/>'};
+const INAMES={bath:'洗澡',tooth:'刷牙',shirt:'換衣服',book:'看書',bag:'書包',moon:'睡覺',bowl:'吃飯',box:'收玩具',star:'其他'};
+const GIFT='<svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><rect x="5" y="17" width="38" height="10" rx="2"/><rect x="8" y="27" width="32" height="17" rx="2" opacity=".75"/><path d="M24 17v27" stroke="#fff" stroke-width="4"/><path d="M24 17c-4-8-15-11-13-3 1 3 9 3 13 3zM24 17c4-8 15-11 13-3-1 3-9 3-13 3z"/></svg>';
+const K='kid-quest-v1';
+const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
+const uid=()=>Math.random().toString(36).slice(2,9);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const now=Date.now();
+const SAMPLE={
+ tasks:[{id:'t1',name:'洗澡',icon:'bath',min:15,pts:10},{id:'t2',name:'刷牙',icon:'tooth',min:3,pts:3},{id:'t3',name:'換睡衣',icon:'shirt',min:5,pts:3},{id:'t4',name:'收書包',icon:'bag',min:10,pts:5},{id:'t5',name:'睡前看一本書',icon:'book',min:15,pts:5}],
+ rewards:[{id:'r1',name:'挑一張貼紙',cost:10},{id:'r2',name:'睡前多聽一個故事',cost:15},{id:'r3',name:'決定明天晚餐一道菜',cost:30},{id:'r4',name:'週末去公園玩',cost:40},{id:'r5',name:'小玩具一個',cost:80}],
+ points:23,late:'half',card:10,day:today(),done:['t2'],
+ log:[{t:now-6e5,n:'刷牙（準時）',p:3},{t:now-864e5,n:'洗澡（準時）',p:10},{t:now-864e5-6e5,n:'收書包（準時）',p:5},{t:now-1728e5,n:'換到：挑一張貼紙',p:-10},{t:now-1728e5-6e5,n:'洗澡（準時）',p:10}],
+ run:null};
+let S;
+const hot=window.claude&&window.claude.hot;
+function boot(data){
+ S=data&&data.tasks?data:null;
+ if(!S){try{S=JSON.parse(localStorage.getItem(K))}catch(e){S=null}}
+ if(!S||!Array.isArray(S.tasks))S=JSON.parse(JSON.stringify(SAMPLE));
+ if(S.day!==today()){S.day=today();S.done=[]}
+ if(hot&&hot.snapshot)hot.snapshot(()=>S);
+ renderAll();setInterval(tick,250);
+}
+function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
+const $=id=>document.getElementById(id);
+const task=id=>S.tasks.find(t=>t.id===id);
+const fmt=ms=>{const s=Math.ceil(Math.abs(ms)/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
+const icon=k=>ICONS[k]||ICONS.star;
+
+function renderTasks(){
+ $('tasks').innerHTML=S.tasks.map(t=>`<div class="card${S.run&&S.run.id===t.id?' cur':''}" data-id="${esc(t.id)}">
+  <svg class="ic" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">${icon(t.icon)}</svg>
+  <div><div class="t">${esc(t.name)}${S.done.includes(t.id)?'<span class="stamp">今天完成</span>':''}</div><div class="m"><b class="num">${t.min} 分鐘</b>・準時拿 <b class="num">${t.pts} 點</b></div></div>
+  <button class="go" data-pick="${esc(t.id)}" aria-label="選擇 ${esc(t.name)}">選這個</button>
+  <div class="ed">
+   <label>名稱<input data-f="name" value="${esc(t.name)}"></label>
+   <label>圖示<select data-f="icon">${Object.keys(ICONS).map(k=>`<option value="${k}"${k===t.icon?' selected':''}>${INAMES[k]}</option>`).join('')}</select></label>
+   <label>倒數（分鐘）<input data-f="min" type="number" min="1" max="120" inputmode="numeric" value="${t.min}"></label>
+   <label>點數<input data-f="pts" type="number" min="0" max="999" inputmode="numeric" value="${t.pts}"></label>
+   <button class="del" data-delt="${esc(t.id)}">刪除</button>
+  </div></div>`).join('')||'<p class="hint">還沒有任務，進家長模式新增一個吧。</p>';
+}
+function renderShop(){
+ $('shop').innerHTML=S.rewards.map(r=>`<div class="rw" data-rid="${esc(r.id)}">${GIFT}<div class="t">${esc(r.name)}</div><div class="c num">${r.cost} 點</div>
+  <button data-buy="${esc(r.id)}"${S.points<r.cost?' disabled':''}>${S.points<r.cost?'還差 '+(r.cost-S.points)+' 點':'換這個！'}</button>
+  <div class="ed"><label>獎勵<input data-g="name" value="${esc(r.name)}"></label><label>需要點數<input data-g="cost" type="number" min="1" inputmode="numeric" value="${r.cost}"></label><button class="del" data-delr="${esc(r.id)}">刪除</button></div></div>`).join('')||'<p class="hint">還沒有獎勵，進家長模式新增一個吧。</p>';
+}
+function renderChart(){
+ const n=+S.card||10,earned=S.log.filter(l=>l.p>0).reduce((a,l)=>a+1,0),filled=earned%n||(earned?n:0);
+ $('chart').innerHTML=Array.from({length:n},(_,i)=>`<div class="dot${i<filled?' on':''}"></div>`).join('');
+ $('chartHint').textContent=`每完成一個任務貼一格。這張已經貼了 ${filled} / ${n} 格，集滿可以跟爸媽換一個驚喜。`;
+ $('log').innerHTML=S.log.slice(0,8).map(l=>{const d=new Date(l.t);return `<li><span>${d.getMonth()+1}/${d.getDate()} ${esc(l.n)}</span><span class="p num ${l.p>=0?'pos':'neg'}">${l.p>=0?'+':''}${l.p}</span></li>`}).join('');
+}
+function renderStage(){
+ const st=$('stage'),r=S.run,t=r&&task(r.id);
+ $('sic').innerHTML=t?icon(t.icon):ICONS.star;
+ $('snm').textContent=t?t.name:'選一個任務開始';
+ let left=r?(r.paused?r.left:r.end-Date.now()):0;
+ $('tm').textContent=(r&&left<0?'+':'')+fmt(r?left:0);
+ const frac=r?Math.max(0,left)/r.total:1;
+ $('arc').style.strokeDashoffset=(282.7*(1-frac)).toFixed(1);
+ $('arc').style.stroke=r&&left<0?'var(--cor)':'var(--aq)';
+ st.classList.toggle('run',!!(r&&!r.paused&&left>0));
+ st.classList.toggle('over',!!(r&&left<0));
+ $('bgo').textContent=!r?'開始':r.paused?(r.started?'繼續':'開始'):'暫停';
+ $('bgo').disabled=!r;$('bdone').disabled=!r||!r.started;$('breset').disabled=!r;
+ if(!r)$('msg').textContent='點任務卡的「選這個」，準備出發！';
+ else if(!r.started)$('msg').textContent=`準備好了嗎？${t.min} 分鐘內完成，就能拿 ${t.pts} 點！`;
+ else if(left<0)$('msg').textContent='時間到了！還是可以完成喔，快衝！';
+ else if(r.paused)$('msg').textContent='暫停中，準備好就按繼續。';
+ else $('msg').textContent=left<60000?'最後一分鐘，加油加油！':'計時中，你可以的！';
+}
+function renderAll(){$('pts').textContent=S.points;renderTasks();renderShop();renderChart();renderStage();$('late').value=S.late;$('card').value=String(S.card);save()}
+
+let audio;
+function beep(){try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();[0,.25,.5].forEach((d,i)=>{const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=[660,880,1100][i];g.gain.setValueAtTime(.25,audio.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+d+.22);o.connect(g).connect(audio.destination);o.start(audio.currentTime+d);o.stop(audio.currentTime+d+.25)})}catch(e){}}
+function tick(){const r=S.run;if(!r||r.paused)return;if(!r.rang&&r.end<=Date.now()){r.rang=true;beep();save()}renderStage()}
+
+function confetti(){const c=['#ffd23f','#ff6b5b','#1fb1c3','#2fbf71','#ffffff'];for(let i=0;i<36;i++){const d=document.createElement('div');d.className='cf';d.style.left=Math.random()*100+'vw';d.style.background=c[i%c.length];d.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}}
+function dialog(big,txt,btns){$('dBig').textContent=big;$('dTxt').textContent=txt;$('dBtns').innerHTML='';btns.forEach(([label,cls,fn])=>{const b=document.createElement('button');b.className='big '+cls;b.textContent=label;b.onclick=()=>{$('dlg').classList.remove('show');fn&&fn()};$('dBtns').appendChild(b)});$('dlg').classList.add('show');$('dBtns').firstChild.focus()}
+
+document.addEventListener('click',e=>{
+ const b=e.target.closest('button');if(!b)return;
+ if(b.dataset.pick){const t=task(b.dataset.pick);if(S.run&&S.run.started&&S.run.id!==t.id&&!S.run.paused)return dialog('等一下','現在的任務還在計時，先完成或按「重來」再換喔。',[['好','go']]);S.run={id:t.id,total:t.min*60000,left:t.min*60000,paused:true,started:false};renderAll();$('stage').scrollIntoView({behavior:'smooth',block:'nearest'});return}
+ if(b.dataset.buy){const r=S.rewards.find(x=>x.id===b.dataset.buy);if(S.points<r.cost)return;dialog(r.cost+' 點','要用點數換「'+r.name+'」嗎？',[['換！','done',()=>{S.points-=r.cost;S.log.unshift({t:Date.now(),n:'換到：'+r.name,p:-r.cost});renderAll();confetti()}],['再存一下','',null]]);return}
+ if(b.dataset.delt){S.tasks=S.tasks.filter(t=>t.id!==b.dataset.delt);if(S.run&&S.run.id===b.dataset.delt)S.run=null;renderAll();return}
+ if(b.dataset.delr){S.rewards=S.rewards.filter(r=>r.id!==b.dataset.delr);renderAll();return}
+});
+document.addEventListener('change',e=>{
+ const el=e.target,c=el.closest('.card'),rw=el.closest('.rw');
+ if(c&&el.dataset.f){const t=task(c.dataset.id),f=el.dataset.f;t[f]=f==='min'?Math.min(120,Math.max(1,+el.value||1)):f==='pts'?Math.max(0,+el.value||0):el.value.trim()||t[f];if(S.run&&S.run.id===t.id&&!S.run.started){S.run.total=S.run.left=t.min*60000}renderAll()}
+ if(rw&&el.dataset.g){const r=S.rewards.find(x=>x.id===rw.dataset.rid),g=el.dataset.g;r[g]=g==='cost'?Math.max(1,+el.value||1):el.value.trim()||r[g];renderAll()}
+});
+$('bgo').onclick=()=>{const r=S.run;if(!r)return;if(r.paused){r.end=Date.now()+r.left;r.paused=false;r.started=true;try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume()}catch(e){}}else{r.left=r.end-Date.now();r.paused=true}renderAll()};
+$('breset').onclick=()=>{const r=S.run;if(!r)return;const t=task(r.id);S.run={id:t.id,total:t.min*60000,left:t.min*60000,paused:true,started:false};renderAll()};
+$('bdone').onclick=()=>{const r=S.run;if(!r||!r.started)return;const t=task(r.id),left=r.paused?r.left:r.end-Date.now(),on=left>0;
+ const p=on?t.pts:S.late==='full'?t.pts:S.late==='half'?Math.ceil(t.pts/2):0;
+ S.points+=p;if(!S.done.includes(t.id))S.done.push(t.id);S.log.unshift({t:Date.now(),n:t.name+(on?'（準時）':'（超時完成）'),p});S.run=null;renderAll();
+ if(on)confetti();
+ dialog('+'+p+' 點',on?`${t.name}完成！還剩 ${fmt(left)} 就做完了，超厲害！`:p?`${t.name}完成！雖然超過時間，還是做到了，給你 ${p} 點。`:`${t.name}完成！這次超過時間，下次一起挑戰準時吧！`,[['耶！','done',null]]);
+};
+$('addT').onclick=()=>{S.tasks.push({id:uid(),name:'新任務',icon:'star',min:5,pts:3});renderAll()};
+$('addR').onclick=()=>{S.rewards.push({id:uid(),name:'新獎勵',cost:20});renderAll()};
+$('late').onchange=e=>{S.late=e.target.value;save()};
+$('card').onchange=e=>{S.card=+e.target.value;renderAll()};
+$('adjGo').onclick=()=>{const v=Math.round(+$('adj').value||0);if(!v)return;S.points=Math.max(0,S.points+v);S.log.unshift({t:Date.now(),n:$('adjWhy').value.trim()||'家長調整',p:v});renderAll()};
+$('undo').onclick=()=>{const l=S.log.shift();if(!l)return;S.points=Math.max(0,S.points-l.p);$('bkMsg').textContent='已取消：'+l.n;renderAll()};
+$('bkCopy').onclick=async()=>{const code=btoa(unescape(encodeURIComponent(JSON.stringify(S))));$('bk').value=code;try{await navigator.clipboard.writeText(code);$('bkMsg').textContent='已複製備份碼，存到記事本就好。'}catch(e){$('bkMsg').textContent='已放進上面的框框，請自己全選複製。'}};
+$('bkLoad').onclick=()=>{try{const d=JSON.parse(decodeURIComponent(escape(atob($('bk').value.trim()))));if(!Array.isArray(d.tasks))throw 0;S=d;S.run=null;if(S.day!==today()){S.day=today();S.done=[]}renderAll();$('bkMsg').textContent='還原好了！'}catch(e){$('bkMsg').textContent='這段備份碼讀不出來，請確認有完整貼上。'}};
+$('wipe').onclick=()=>dialog('清空？','所有任務、獎勵、點數都會回到空白。',[['確定清空','del',()=>{S={tasks:[],rewards:[],points:0,late:'half',card:10,day:today(),done:[],log:[],run:null};renderAll()}],['算了','',null]]);
+
+let hold,entered=false;const pb=$('pbtn');
+const setP=on=>{document.body.classList.toggle('parent',on);pb.textContent=on?'完成設定':'家長模式'};
+pb.addEventListener('pointerdown',()=>{if(document.body.classList.contains('parent'))return;hold=setTimeout(()=>{setP(true);entered=true;hold=null},1000)});
+['pointerup','pointerleave','pointercancel'].forEach(ev=>pb.addEventListener(ev,()=>{if(hold){clearTimeout(hold);hold=null}}));
+pb.addEventListener('click',()=>{if(entered){entered=false;return}if(document.body.classList.contains('parent'))setP(false);else $('msg').textContent='家長模式要「按住」1 秒喔。'});
+pb.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.shiftKey){e.preventDefault();setP(!document.body.classList.contains('parent'))}});
+
+const st=$('stage');for(let i=0;i<9;i++){const d=document.createElement('span');d.className='bub';const sz=8+Math.random()*22;d.style.cssText=`width:${sz}px;height:${sz}px;left:${5+Math.random()*90}%;animation-duration:${4+Math.random()*5}s;animation-delay:${-Math.random()*6}s`;st.appendChild(d)}
+
+if(hot&&hot.ready)hot.ready(boot);else boot(hot&&hot.data||{});
+}
+</script>
+</body>
+</html>
