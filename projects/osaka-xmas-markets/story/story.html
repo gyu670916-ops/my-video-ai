@@ -1,0 +1,67 @@
+<!DOCTYPE html><html lang="zh-Hant"><head><meta charset="utf-8"><style>
+@font-face{font-family:TC;src:url(../composition/fonts/NotoSansTC-Black.otf);font-weight:900}
+@font-face{font-family:TC;src:url(../composition/fonts/NotoSansTC-Bold.otf);font-weight:700}
+@font-face{font-family:EM;src:url(../composition/fonts/NotoColorEmoji.ttf)}
+:root{--bg:#141B34;--ink:#F4F1E8;--r1:#E76F51;--r3:#F2C14E;--muted:#A9B0CC}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;position:relative;overflow:hidden;background:var(--bg);font-family:TC,EM,sans-serif;color:var(--ink)}
+.f{display:none;position:absolute;inset:0}
+.bg{position:absolute;inset:0;overflow:hidden}.bg img{width:100%;height:100%;object-fit:cover}
+.sh{position:absolute;inset:0}
+.st{-webkit-text-stroke:0.07em var(--bg);paint-order:stroke fill;text-shadow:0 6px 24px rgba(0,0,0,.65)}
+.c{position:absolute;left:70px;right:70px;text-align:center}
+.pill{display:inline-block;background:var(--r1);color:var(--ink);font-size:44px;font-weight:700;padding:12px 34px;border-radius:50px}
+.hint{display:inline-block;border-radius:30px;color:rgba(244,241,232,.0);width:640px;height:230px}
+.cols{position:absolute;inset:0;display:flex;gap:8px}.cols div{flex:1;overflow:hidden}.cols img{width:100%;height:100%;object-fit:cover}
+.row{display:flex;align-items:center;gap:26px;background:rgba(20,27,52,.82);border-radius:28px;padding:26px 32px;margin-bottom:26px;text-align:left}
+.n{flex:none;width:70px;height:70px;border-radius:50%;background:var(--r1);font-size:40px;font-weight:900;display:flex;align-items:center;justify-content:center}
+.nm{font-size:46px;font-weight:900}.dt{font-size:34px;color:var(--r3);font-weight:700;margin-top:4px}
+.kw{display:inline-block;background:var(--r3);color:var(--bg);font-size:120px;font-weight:900;padding:6px 60px;border-radius:40px}
+</style></head><body>
+
+<!-- 1：開場＋投票 -->
+<div class="f" id="f1">
+ <div class="bg"><img src="../composition/media/cover-umeda.jpg" style="object-position:52% 50%;transform:scale(1.15);transform-origin:50% 30%"></div>
+ <div class="sh" style="background:linear-gradient(rgba(20,27,52,.55),rgba(20,27,52,.25) 45%,rgba(20,27,52,.75))"></div>
+ <div class="c st" style="top:330px">
+  <div style="font-size:64px;font-weight:900">12 月要去大阪？</div>
+  <div style="font-size:120px;font-weight:900;line-height:1.15;margin-top:20px">只有聖誕節<br>才有的 <span style="color:var(--r3)">3 個</span></div>
+ </div>
+ <div class="c" style="top:1150px"><div class="hint"></div></div>
+ <div class="c st" style="top:1420px;font-size:40px;font-weight:700">你去過幾個？👆 投票告訴我</div>
+</div>
+
+<!-- 2：3 站快速看 -->
+<div class="f" id="f2">
+ <div class="cols">
+  <div><img src="../composition/media/tenshiba-big-tree.jpg" style="object-position:50% 50%;transform:scale(1.7);transform-origin:50% 25%"></div>
+  <div><img src="../composition/media/midosuji-1.jpg" style="object-position:40% 50%;transform:scale(1.15);transform-origin:50% 40%"></div>
+  <div><img src="../composition/media/cover-umeda.jpg" style="object-position:52% 50%;transform:scale(1.2);transform-origin:50% 35%"></div>
+ </div>
+ <div class="sh" style="background:rgba(20,27,52,.45)"></div>
+ <div class="c st" style="top:300px"><div style="font-size:96px;font-weight:900">大阪必去<br><span style="color:var(--r3)">3 個聖誕限定</span></div></div>
+ <div class="c" style="top:640px">
+  <div class="row"><div class="n">1</div><div><div class="nm">天王寺てんしば 聖誕市集</div><div class="dt">11/20～12/25</div></div></div>
+  <div class="row"><div class="n">2</div><div><div class="nm">御堂筋點燈</div><div class="dt">11/3～12/31</div></div></div>
+  <div class="row"><div class="n">3</div><div><div class="nm">梅田藍天大廈 德國聖誕市集</div><div class="dt">11/13～12/25</div></div></div>
+  <div style="margin-top:20px"><span class="pill">🎄 3 站都免費入場</span></div>
+ </div>
+ <div class="c st" style="top:1460px;font-size:40px;font-weight:700">搭御堂筋線，一個晚上就能逛完</div>
+</div>
+
+<!-- 3：CTA，中間留位置貼 Reels -->
+<div class="f" id="f3">
+ <div class="bg"><img src="../composition/media/midosuji-ginkgo.jpg" style="object-position:50% 50%"></div>
+ <div class="sh" style="background:rgba(20,27,52,.6)"></div>
+ <div class="c st" style="top:290px">
+  <div style="font-size:60px;font-weight:900">想要「大阪聖誕」</div>
+  <div style="font-size:84px;font-weight:900;color:var(--r3);margin-top:6px">地圖＋時間表？</div>
+ </div>
+ <div class="c" style="top:560px"><div class="hint" style="width:560px;height:700px"></div></div>
+ <div class="c st" style="top:1310px;font-size:44px;font-weight:700">到影片底下留言</div>
+ <div class="c" style="top:1380px"><span class="kw">聖誕</span></div>
+ <div class="c st" style="top:1560px;font-size:40px;font-weight:700">我私訊傳給你 🎁</div>
+</div>
+
+<script>const n=new URLSearchParams(location.search).get('n')||'1';document.getElementById('f'+n).style.display='block';</script>
+</body></html>
