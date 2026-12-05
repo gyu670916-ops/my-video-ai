@@ -8,5 +8,5 @@
     "action": "留言「勝尾寺」，我傳給你交通資訊和小提醒！",
     "keyword": "勝尾寺"
   },
-  "voice": "inputs/voice-self.m4a"
+  "voice": "inputs/voice-self-cut.m4a"
 }
