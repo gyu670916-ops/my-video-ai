@@ -1,6 +1,6 @@
 ---
 name: banana-travel-reel
-description: "@banana.dailylife 的旅遊／景點型 IG Reels 標準做法：使用者只給一個主題（例如「東京 3 個冬季點燈」）和自己拍的照片影片，就照大阪聖誕市集那支的流程與風格做完：查資料附出處 → 腳本與畫面字 → 用使用者素材剪 30 秒左右的影片 → 換成本人錄音 → IG 說明文字 → 封面 → 私訊用的「地圖＋時間表」圖（含防截圖浮水印）→ 記錄 reel-log。當使用者在 banana-dailylife 品牌下說「做一支 XX 的影片」「照上次大阪那樣做」「給你主題」時使用；這個技能優先於直接用 reel-pipeline。"
+description: "@banana.dailylife 的旅遊／景點型 IG Reels 標準做法：使用者只給一個主題（例如「東京 3 個冬季點燈」）和自己拍的照片影片，就照大阪聖誕市集那支的流程與風格做完：查資料附出處 → 腳本與畫面字 → 用使用者素材剪 30 秒左右的影片 → 換成本人錄音 → IG 說明文字 → 封面 → 私訊用的「地圖＋時間表」攻略文字（圖片版可選，含防截圖浮水印）→ 記錄 reel-log。當使用者在 banana-dailylife 品牌下說「做一支 XX 的影片」「照上次大阪那樣做」「給你主題」時使用；這個技能優先於直接用 reel-pipeline。"
 ---
 
 # banana.dailylife 旅遊 Reels 標準流程
@@ -89,7 +89,16 @@ description: "@banana.dailylife 的旅遊／景點型 IG Reels 標準做法：�
 - 一樣檢查不能有小孩的臉；用 `transform:scale()` 放大裁掉。
 - 截圖：`node .claude/skills/banana-travel-reel/templates/shot.js <html 絕對路徑> <png 路徑>`
 
-### ⑥ 私訊用「地圖＋時間表」圖 → 停
+### ⑥ 私訊用「攻略」→ 停
+**主要交付是文字版**（使用者私訊沒辦法傳圖片），存在 `output/dm-guide.txt`，參考 `projects/osaka-xmas-markets/output/dm-guide.txt`：
+- 開頭一句謝謝留言＋標題，第二行：是否免費、搭哪條線怎麼串。
+- 每站一段：①②③ 站名／🚇 在哪站下車／📅 日期／🕚 時間／✨ 一句亮點。
+- 🌙 建議順序（最晚關的放最後）。
+- 結尾：「時間以各官網公告為準」＋請對方追蹤 @banana.dailylife。
+- 控制在 1000 字以內（IG 私訊上限），用 Python `len()` 算，`wc -m` 會算錯。
+- 只放有出處的資訊。
+
+使用者想要圖片版時，才另外做下面這張圖：
 - 模板：`templates/dm-map.html`（複製到 `projects/<專案>/dm-map/`）。
 - 1080×1920，標題「○○ N 站／地圖＋時間表」，一條紅色路線線串起各站卡片：在哪一站下車、日期、時間、一句亮點。
 - 黃色框：建議順序（例如傍晚→天黑→晚上，最晚關的放最後）。
@@ -100,7 +109,7 @@ description: "@banana.dailylife 的旅遊／景點型 IG Reels 標準做法：�
 ### ⑦ 收尾
 - 在 `brands/banana-dailylife/reel-log.md` 加一行：日期、專案、開頭公式、第一句（下次避免開頭重複）。
 - 提醒使用者：發布前對官網（列出非官方出處的項目）、留言關鍵字要自己手動私訊。
-- 交付清單：影片 mp4、封面 png、caption.txt、地圖 png，都在 `output/`。
+- 交付清單：影片 mp4、封面 png、caption.txt、私訊攻略 dm-guide.txt（有做圖片版才加地圖 png），都在 `output/`。
 
 ## Git 與隱私
 - 每一步做完就 commit＋push。素材、錄音、截圖檢查畫面都不進 Git（`.gitignore` 已設定）；交付的 mp4／png 用 `git add -f`。
