@@ -1,6 +1,6 @@
 {
  "language": "zh",
- "duration": 35.35,
+ "duration": 32.7,
  "segments": [
   {
    "start": 0.6,
@@ -583,58 +583,58 @@
   {
    "start": 25.55,
    "end": 27.8,
-   "text": "我是香蕉，追星的歌迷",
+   "text": "也要去日本看演唱會？",
    "words": [
     {
-     "text": "我",
+     "text": "也",
      "start": 25.55,
      "end": 25.8,
      "prob": 1.0
     },
     {
-     "text": "是",
+     "text": "要",
      "start": 25.8,
      "end": 26.05,
      "prob": 1.0
     },
     {
-     "text": "香",
+     "text": "去",
      "start": 26.05,
      "end": 26.3,
      "prob": 1.0
     },
     {
-     "text": "蕉",
+     "text": "日",
      "start": 26.3,
      "end": 26.55,
      "prob": 1.0
     },
     {
-     "text": "追",
+     "text": "本",
      "start": 26.55,
      "end": 26.8,
      "prob": 1.0
     },
     {
-     "text": "星",
+     "text": "看",
      "start": 26.8,
      "end": 27.05,
      "prob": 1.0
     },
     {
-     "text": "的",
+     "text": "演",
      "start": 27.05,
      "end": 27.3,
      "prob": 1.0
     },
     {
-     "text": "歌",
+     "text": "唱",
      "start": 27.3,
      "end": 27.55,
      "prob": 1.0
     },
     {
-     "text": "迷",
+     "text": "會",
      "start": 27.55,
      "end": 27.8,
      "prob": 1.0
@@ -643,140 +643,79 @@
   },
   {
    "start": 28.2,
-   "end": 30.45,
-   "text": "也要去日本看演唱會？",
+   "end": 31.2,
+   "text": "留言「接送」，我把安排整理給你！",
    "words": [
     {
-     "text": "也",
+     "text": "留",
      "start": 28.2,
      "end": 28.45,
      "prob": 1.0
     },
     {
-     "text": "要",
+     "text": "言",
      "start": 28.45,
      "end": 28.7,
      "prob": 1.0
     },
     {
-     "text": "去",
+     "text": "接",
      "start": 28.7,
      "end": 28.95,
      "prob": 1.0
     },
     {
-     "text": "日",
+     "text": "送",
      "start": 28.95,
      "end": 29.2,
      "prob": 1.0
     },
     {
-     "text": "本",
+     "text": "我",
      "start": 29.2,
      "end": 29.45,
      "prob": 1.0
     },
     {
-     "text": "看",
+     "text": "把",
      "start": 29.45,
      "end": 29.7,
      "prob": 1.0
     },
     {
-     "text": "演",
+     "text": "安",
      "start": 29.7,
      "end": 29.95,
      "prob": 1.0
     },
     {
-     "text": "唱",
+     "text": "排",
      "start": 29.95,
      "end": 30.2,
      "prob": 1.0
     },
     {
-     "text": "會",
+     "text": "整",
      "start": 30.2,
      "end": 30.45,
-     "prob": 1.0
-    }
-   ]
-  },
-  {
-   "start": 30.85,
-   "end": 33.85,
-   "text": "留言「接送」，我把安排整理給你！",
-   "words": [
-    {
-     "text": "留",
-     "start": 30.85,
-     "end": 31.1,
-     "prob": 1.0
-    },
-    {
-     "text": "言",
-     "start": 31.1,
-     "end": 31.35,
-     "prob": 1.0
-    },
-    {
-     "text": "接",
-     "start": 31.35,
-     "end": 31.6,
-     "prob": 1.0
-    },
-    {
-     "text": "送",
-     "start": 31.6,
-     "end": 31.85,
-     "prob": 1.0
-    },
-    {
-     "text": "我",
-     "start": 31.85,
-     "end": 32.1,
-     "prob": 1.0
-    },
-    {
-     "text": "把",
-     "start": 32.1,
-     "end": 32.35,
-     "prob": 1.0
-    },
-    {
-     "text": "安",
-     "start": 32.35,
-     "end": 32.6,
-     "prob": 1.0
-    },
-    {
-     "text": "排",
-     "start": 32.6,
-     "end": 32.85,
-     "prob": 1.0
-    },
-    {
-     "text": "整",
-     "start": 32.85,
-     "end": 33.1,
      "prob": 1.0
     },
     {
      "text": "理",
-     "start": 33.1,
-     "end": 33.35,
+     "start": 30.45,
+     "end": 30.7,
      "prob": 1.0
     },
     {
      "text": "給",
-     "start": 33.35,
-     "end": 33.6,
+     "start": 30.7,
+     "end": 30.95,
      "prob": 1.0
     },
     {
      "text": "你",
-     "start": 33.6,
-     "end": 33.85,
+     "start": 30.95,
+     "end": 31.2,
      "prob": 1.0
     }
    ]
