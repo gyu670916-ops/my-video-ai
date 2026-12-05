@@ -1,0 +1,216 @@
+<!doctype html>
+<html lang="zh-Hant" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="vendor/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Noto Sans TC"; font-weight: 400; src: url("fonts/NotoSansTC-Regular.otf"); }
+      @font-face { font-family: "Noto Sans TC"; font-weight: 700; src: url("fonts/NotoSansTC-Bold.otf"); }
+      @font-face { font-family: "Noto Sans TC"; font-weight: 900; src: url("fonts/NotoSansTC-Black.otf"); }
+      @font-face { font-family: "Noto Color Emoji"; src: url("fonts/NotoColorEmoji.ttf"); }
+
+      /* 品牌配色：brands/banana-dailylife/brand.md */
+      :root {
+        --bg: #1b1f24; --ink: #f4f1e8; --hi: #ffffff; --muted: #b8bcc2;
+        --r1: #f25f5c; --r2: #7fb7e6; --r3: #f5d547; --r4: #5fd3a5;
+        --soft: rgba(244, 241, 232, 0.1);
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+      body { font-family: "Noto Sans TC", "Noto Color Emoji", sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+      #root { position: relative; width: 1080px; height: 1920px; background: var(--bg); overflow: hidden; }
+      #bg { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      .scene { position: absolute; inset: 0; }
+      .abs { position: absolute; }
+      .emo { font-family: "Noto Color Emoji", sans-serif; line-height: 1; }
+      .card-bg { background: var(--bg); }
+
+      /* 時間膠囊、地點標籤 */
+      .pill {
+        display: inline-flex; align-items: center; gap: 14px; white-space: nowrap;
+        background: var(--r3); color: var(--bg); border-radius: 999px;
+        padding: 14px 40px; font-size: 56px; font-weight: 900; line-height: 1.2;
+        box-shadow: 0 8px 28px rgba(0,0,0,0.35);
+      }
+      .tag { left: 65px; top: 230px; }
+      .hook {
+        left: 60px; right: 60px; top: 330px; text-align: center;
+        font-size: 128px; font-weight: 900; line-height: 1.2; color: var(--r3);
+        text-shadow: 0 6px 30px rgba(0,0,0,0.75), 0 0 4px rgba(0,0,0,0.9);
+      }
+      .hook span { background: rgba(27,31,36,0.72); border-radius: 36px; padding: 6px 30px; }
+
+      /* 字幕：疊在實拍上，下方加深色漸層 */
+      #scrim { left: 0; right: 0; top: 1250px; height: 670px; background: linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,0.62) 35%, rgba(0,0,0,0.7)); }
+      #captions { position: absolute; left: 76px; right: 76px; top: 1375px; height: 205px; }
+      #captions p {
+        position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center;
+        text-align: center; font-size: 69px; font-weight: 900; line-height: 1.35; text-wrap: balance; opacity: 0;
+        text-shadow: 0 3px 14px rgba(0,0,0,0.8);
+      }
+      #captions .kw { color: var(--r3); }
+
+      .big { font-size: 96px; font-weight: 900; }
+      .mark { font-size: 120px; font-weight: 900; line-height: 1; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="36.6" data-width="1080" data-height="1920">
+
+      <audio id="voice" src="silent.m4a" data-start="0" data-duration="36.6" data-track-index="9" data-volume="1"></audio>
+
+      <!-- 背景：實拍素材（inputs/bg.mp4，已轉正、慢動作、模糊路人與司機名字） -->
+      <video id="bg" class="clip" src="bg.mp4" muted playsinline data-start="0" data-duration="36.6" data-track-index="0"></video>
+
+      <div id="scrim" class="abs clip" data-start="0" data-duration="29.25" data-track-index="2"></div>
+
+      <!-- S1：開頭大字（0–4.05），第 0 格就在 -->
+      <section id="g1" class="clip scene" data-start="0" data-duration="4.05" data-track-index="3">
+        <div id="s1-hook" class="abs hook"><span>散場<br>叫不到車？</span></div>
+      </section>
+
+      <!-- S2：地點（4.05–7.95） -->
+      <section id="g2" class="clip scene" data-start="4.05" data-duration="3.9" data-track-index="3">
+        <div id="s2-tag" class="abs tag pill"><span class="emo">📍</span>京瓷巨蛋・大阪</div>
+      </section>
+
+      <!-- S3：LINE 截圖（7.95–11.35） -->
+      <section id="g3" class="clip scene" data-start="7.95" data-duration="3.4" data-track-index="3">
+        <div id="s3-tag" class="abs tag pill" style="top:150px">07:48 司機到了</div>
+      </section>
+
+      <!-- S4：車上（11.35–14.25） -->
+      <section id="g4" class="clip scene" data-start="11.35" data-duration="2.9" data-track-index="3">
+        <div id="s4-tag" class="abs tag pill">08:03 <span class="emo">🚐</span></div>
+      </section>
+
+      <!-- S5：周邊 → 地鐵（14.25–18.40） -->
+      <section id="g5" class="clip scene" data-start="14.25" data-duration="4.15" data-track-index="3">
+        <div id="s5-tag1" data-layout-allow-overlap class="abs tag pill">11:29 <span class="emo">🛍️</span></div>
+        <div id="s5-tag2" data-layout-allow-overlap class="abs tag pill">12:03 <span class="emo">🚇</span></div>
+        <div id="s5-emo" class="abs emo" style="right:90px;top:220px;font-size:170px">😵</div>
+      </section>
+
+      <!-- S6：散場（18.40–21.80） -->
+      <section id="g6" class="clip scene" data-start="18.4" data-duration="3.4" data-track-index="3">
+        <div id="s6-tag" class="abs tag pill" style="background:var(--r1);color:var(--hi)">20:12 散場</div>
+      </section>
+
+      <!-- S7：字卡 不用擠電車（21.80–23.95） -->
+      <section id="g7" class="clip scene card-bg" data-start="21.8" data-duration="2.15" data-track-index="3">
+        <div id="s7-a" class="abs" style="left:150px;top:520px;width:320px;text-align:center">
+          <div class="emo" style="font-size:220px">🚃</div>
+          <div class="mark" style="color:var(--r1);margin-top:30px">✕</div>
+        </div>
+        <div id="s7-b" class="abs" style="left:610px;top:520px;width:320px;text-align:center">
+          <div class="emo" style="font-size:220px">🚐</div>
+          <div class="mark" style="color:var(--r4);margin-top:30px">✓</div>
+        </div>
+      </section>
+
+      <!-- S8：停車場上車（23.95–26.60） -->
+      <section id="g8" class="clip scene" data-start="23.95" data-duration="2.65" data-track-index="3">
+        <div id="s8-tag" class="abs tag pill" style="background:var(--r4)">20:35 直接上車</div>
+        <div id="s8-hotel" class="abs pill" style="left:65px;top:350px;background:var(--hi)"><span class="emo">🏨</span>回飯店</div>
+      </section>
+
+      <!-- S9：香蕉字卡（26.60–29.25） -->
+      <section id="g9" class="clip scene card-bg" data-start="26.6" data-duration="2.65" data-track-index="3">
+        <div id="s9-emo" class="abs emo" style="left:0;right:0;top:430px;text-align:center;font-size:260px">🍌</div>
+        <div id="s9-name" class="abs big" style="left:0;right:0;top:760px;text-align:center;color:var(--r3);font-size:130px">香蕉</div>
+        <div id="s9-ig" class="abs" style="left:0;right:0;top:950px;text-align:center;font-size:52px;font-weight:700;color:var(--muted)">@banana.dailylife</div>
+      </section>
+
+      <!-- S10：CTA（29.25–36.60）；文字由 project.json 填入 -->
+      <section id="g10" class="clip scene card-bg" data-start="29.25" data-duration="7.35" data-track-index="3">
+        <div id="c-q" class="abs" data-cta="question" style="left:65px;right:65px;top:420px;text-align:center;font-size:88px;font-weight:900;line-height:1.3;text-wrap:balance">也要去日本看演唱會？</div>
+        <div id="c-card" class="abs" style="left:110px;top:760px;width:860px;height:380px;border-radius:48px;background:var(--hi);color:var(--bg);display:flex;align-items:center;justify-content:center;gap:28px">
+          <span class="emo" style="font-size:110px">💬</span>
+          <span style="font-size:84px;font-weight:900">留言</span>
+          <span id="c-kw" data-cta="keyword" style="display:inline-block;background:var(--r3);border-radius:40px;padding:10px 40px;font-size:130px;font-weight:900;line-height:1.15">接送</span>
+        </div>
+        <div id="c-act" class="abs" data-cta="action-tail" style="left:65px;right:65px;top:1200px;text-align:center;font-size:62px;font-weight:700">我把安排整理給你！</div>
+      </section>
+
+      <!-- 字幕（prepare-composition.py 依 transcript.srt 產生）；CTA 問題出現後隱藏 -->
+      <div id="captions" class="clip" data-start="0" data-duration="36.6" data-track-index="5" data-hide-from="29.45">
+        <!-- CAPTIONS:BEGIN -->
+        <p data-s="0.60" data-e="2.10">散場叫不到車？</p>
+        <p data-s="2.10" data-e="4.25">看我怎麼回飯店</p>
+        <p data-s="4.25" data-e="6.00">京瓷巨蛋演唱會</p>
+        <p data-s="6.00" data-e="8.15">我來回都約接送</p>
+        <p data-s="8.15" data-e="11.55">早上 7:48，司機已經到飯店</p>
+        <p data-s="11.55" data-e="14.45">後座超寬，直接開去巨蛋</p>
+        <p data-s="14.45" data-e="16.45">11:29 周邊買完</p>
+        <p data-s="16.45" data-e="18.60">拖著搭地鐵超累</p>
+        <p data-s="18.60" data-e="22.00">20:12 散場，整條路都是人</p>
+        <p data-s="22.00" data-e="24.15">但我不用擠電車</p>
+        <p data-s="24.15" data-e="26.80">走到停車場，直接上車</p>
+        <p data-s="26.80" data-e="29.45">我是香蕉，追星的歌迷</p>
+        <p data-s="29.45" data-e="32.10">也要去日本看演唱會？</p>
+        <p data-s="32.10" data-e="33.10">留言「接送」</p>
+        <p data-s="33.10" data-e="35.50">我把安排整理給你！</p>
+        <!-- CAPTIONS:END -->
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const fadeUp = (s, t) => tl.fromTo(s, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, t);
+      const slideIn = (s, t) => tl.fromTo(s, { opacity: 0, x: -54 }, { opacity: 1, x: 0, duration: 0.45, ease: "power2.out" }, t);
+      const pop = (s, t) => tl.fromTo(s, { opacity: 0, y: -86, scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(2.2)" }, t);
+      const fadeOut = (s, t, to = 0) => tl.to(s, { opacity: to, duration: 0.35, ease: "none" }, t);
+      const breathe = (s, t, end, scale = 1.025) => {
+        const n = Math.max(1, Math.floor((end - t) / 1.1));
+        tl.to(s, { scale, duration: 0.55, ease: "sine.inOut", yoyo: true, repeat: n * 2 - 1 }, t);
+      };
+
+      // S1：大字第 0 格就在，輕微呼吸
+      breathe("#s1-hook", 0.2, 3.6, 1.03);
+      // S2
+      slideIn("#s2-tag", 4.4);
+      // S3
+      slideIn("#s3-tag", 8.3);
+      // S4
+      slideIn("#s4-tag", 11.55);
+      // S5：11:29 → 12:03（地鐵段從 15.85 開始）
+      slideIn("#s5-tag1", 14.45);
+      gsap.set(["#s5-tag2", "#s5-emo"], { opacity: 0 });
+      fadeOut("#s5-tag1", 15.7);
+      slideIn("#s5-tag2", 15.9);
+      pop("#s5-emo", 17.2);
+      // S6
+      slideIn("#s6-tag", 18.6);
+      // S7
+      pop("#s7-a", 21.9);
+      pop("#s7-b", 22.7);
+      // S8
+      slideIn("#s8-tag", 24.1);
+      gsap.set("#s8-hotel", { opacity: 0 });
+      fadeUp("#s8-hotel", 25.2);
+      // S9
+      pop("#s9-emo", 26.7);
+      fadeUp("#s9-name", 26.9);
+      fadeUp("#s9-ig", 27.2);
+      // S10 CTA
+      fadeUp("#c-q", 29.45);
+      gsap.set(["#c-card", "#c-act"], { opacity: 0 });
+      pop("#c-card", 32.1);
+      breathe("#c-kw", 32.6, 36.4, 1.06);
+      fadeUp("#c-act", 32.6);
+
+      const hideFrom = +document.getElementById("captions").dataset.hideFrom || Infinity;
+      document.querySelectorAll("#captions p").forEach((p) => {
+        const s = +p.dataset.s, e = Math.min(+p.dataset.e, hideFrom);
+        if (s >= hideFrom) return;
+        tl.set(p, { opacity: 1 }, s);
+        tl.set(p, { opacity: 0 }, e);
+      });
+
+      tl.set({}, {}, 36.6);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
