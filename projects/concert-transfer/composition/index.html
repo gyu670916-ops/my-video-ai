@@ -39,7 +39,7 @@
         font-size: 128px; font-weight: 900; line-height: 1.2; color: var(--r3);
         text-shadow: 0 6px 30px rgba(0,0,0,0.75), 0 0 4px rgba(0,0,0,0.9);
       }
-      .hook span { background: rgba(27,31,36,0.72); border-radius: 36px; padding: 6px 30px; }
+      .hook span { display: inline-block; background: rgba(27,31,36,0.72); border-radius: 40px; padding: 18px 48px; }
 
       /* 字幕：疊在實拍上，下方加深色漸層 */
       #scrim { left: 0; right: 0; top: 1250px; height: 670px; background: linear-gradient(to bottom, rgba(0,0,0,0), rgba(0,0,0,0.62) 35%, rgba(0,0,0,0.7)); }
@@ -134,7 +134,7 @@
       </section>
 
       <!-- 字幕（prepare-composition.py 依 transcript.srt 產生）；CTA 問題出現後隱藏 -->
-      <div id="captions" class="clip" data-start="0" data-duration="36.6" data-track-index="5" data-hide-from="29.45">
+      <div id="captions" class="clip" data-start="0" data-duration="36.6" data-track-index="5" data-hide-from="29.45" data-skip="散場叫不到車？">
         <!-- CAPTIONS:BEGIN -->
         <p data-s="0.60" data-e="2.10">散場叫不到車？</p>
         <p data-s="2.10" data-e="4.25">看我怎麼回飯店</p>
@@ -201,8 +201,13 @@
       fadeUp("#c-act", 32.6);
 
       const hideFrom = +document.getElementById("captions").dataset.hideFrom || Infinity;
+      // data-skip：和開頭大字重複的字幕不顯示，下一則提早到它的位置
+      const skip = (document.getElementById("captions").dataset.skip || "").split("|").filter(Boolean);
+      let carry = null;
       document.querySelectorAll("#captions p").forEach((p) => {
-        const s = +p.dataset.s, e = Math.min(+p.dataset.e, hideFrom);
+        if (skip.includes(p.textContent.trim())) { carry = +p.dataset.s; return; }
+        const s = carry ?? +p.dataset.s, e = Math.min(+p.dataset.e, hideFrom);
+        carry = null;
         if (s >= hideFrom) return;
         tl.set(p, { opacity: 1 }, s);
         tl.set(p, { opacity: 0 }, e);
