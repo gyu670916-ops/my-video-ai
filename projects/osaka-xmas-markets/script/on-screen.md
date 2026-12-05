@@ -4,7 +4,7 @@
 
 | 句 | 大字 | 建議素材 |
 |---|---|---|
-| 開頭 | 大阪聖誕 3 站｜免費又順路 | 三格快閃：umeda-blue-tree.mov → midosuji-1.jpg → tenshiba-big-tree.jpg |
+| 開頭 | 12 月去大阪｜先存這支 | 三格快閃：umeda-blue-tree.mov → midosuji-1.jpg → tenshiba-big-tree.jpg |
 | 第 1 站 | 📍 天王寺てんしば | tenshiba-big-tree.jpg（有「Christmas Market in OSAKA」字樣） |
 | 日期 | 11/20–12/25｜免費入場 | tenshiba-path.mov / tenshiba-hut-1.mov |
 | 攤位＋樹 | 24 家攤位＋3 棵樹 | tenshiba-stalls-ginkgo.jpg → tenshiba-carousel.jpg |
