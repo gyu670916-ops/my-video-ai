@@ -79,18 +79,18 @@
       <!-- ===== 背景（照片、影片） ===== -->
       <video id="v1" class="clip bg" src="media/s1-umeda.mp4" muted playsinline data-start="0" data-duration="1.3" data-track-index="0"></video>
       <img id="p1b" class="clip bg" src="media/midosuji-2.jpg" data-start="1.3" data-duration="1.2" data-track-index="0" />
-      <video id="v1c" class="clip bg" src="media/s1-hut.mp4" muted playsinline data-start="2.5" data-duration="1.6" data-track-index="0"></video>
+      <img id="p1c" class="clip bg" src="media/tenshiba-carousel.jpg" data-start="2.5" data-duration="1.6" data-track-index="0" />
       <img id="p2" class="clip bg" src="media/tenshiba-big-tree.jpg" data-start="4.1" data-duration="2.8" data-track-index="0" />
       <video id="v2b" class="clip bg" src="media/s2-hut.mp4" muted playsinline data-start="6.9" data-duration="1.0" data-track-index="0"></video>
       <video id="v3" class="clip bg" src="media/s3-path.mp4" muted playsinline data-start="7.9" data-duration="1.4" data-track-index="0"></video>
-      <img id="p3b" class="clip bg" src="media/tenshiba-carousel.jpg" data-start="9.3" data-duration="1.35" data-track-index="0" />
+      <img id="p3b" class="clip bg" src="media/tenshiba-small-tree.jpg" style="transform-origin:80% 45%" data-start="9.3" data-duration="1.35" data-track-index="0" />
       <img id="p4" class="clip bg" src="media/midosuji-1.jpg" data-start="10.65" data-duration="3.3" data-track-index="0" />
       <img id="p5" class="clip bg" src="media/midosuji-ginkgo.jpg" data-start="13.95" data-duration="2.75" data-track-index="0" />
       <video id="v6a" class="clip bg" src="media/s6-stalls.mp4" muted playsinline data-start="16.7" data-duration="1.3" data-track-index="0"></video>
       <video id="v6b" class="clip bg" src="media/s6-champ.mp4" muted playsinline data-start="18" data-duration="0.7" data-track-index="0"></video>
       <video id="v6c" class="clip bg" src="media/s6-mug.mp4" muted playsinline data-start="18.7" data-duration="1.55" data-track-index="0"></video>
       <video id="v7" class="clip bg" src="media/s7-tree.mp4" muted playsinline data-start="20.25" data-duration="3.15" data-track-index="0"></video>
-      <img id="p9" class="clip bg" src="media/tenshiba-small-tree.jpg" data-start="26.55" data-duration="4.5" data-track-index="0" />
+      <img id="p9" class="clip bg" src="media/tenshiba-small-tree.jpg" style="transform-origin:80% 45%" data-start="26.55" data-duration="4.5" data-track-index="0" />
 
       <div id="shade" class="clip" data-start="0" data-duration="23.4" data-track-index="1"></div>
 
@@ -191,11 +191,12 @@
 
       // 背景動態
       push("#p1b", 1.3, 1.2, 1.0, 1.06);
+      push("#p1c", 2.5, 1.6, 1.0, 1.06);
       push("#p2", 4.1, 2.8, 1.0, 1.08);
-      push("#p3b", 9.3, 1.35, 1.04, 1.0);
+      push("#p3b", 9.3, 1.35, 1.55, 1.5);
       push("#p4", 10.65, 3.3, 1.0, 1.08);
       push("#p5", 13.95, 2.75, 1.08, 1.08, -60);
-      push("#p9", 26.55, 4.5, 1.0, 1.06);
+      push("#p9", 26.55, 4.5, 1.5, 1.56);
 
       // S1（第 0 格就有標題）
       gsap.set("#s1-free", { opacity: 0 });
