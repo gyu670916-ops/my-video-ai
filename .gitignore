@@ -41,3 +41,6 @@ projects/*/storyboard/qa-sheet.jpg
 projects/*/storyboard/qa-final-facebox.jpg
 projects/*/composition-overlay/
 projects/*/composition-captions/
+
+# 使用者自己拍的照片也不進 Git
+projects/*/inputs/media/
