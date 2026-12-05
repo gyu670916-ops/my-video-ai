@@ -6,6 +6,7 @@ projects/*/inputs/*.aac
 projects/*/inputs/*.mp4
 projects/*/inputs/*.mov
 projects/*/inputs/*.MOV
+projects/*/inputs/*/
 projects/*/output/
 projects/*/storyboard/faces/
 projects/*/composition/renders/
