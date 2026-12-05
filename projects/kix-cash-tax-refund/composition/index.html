@@ -57,7 +57,7 @@
       .ring { position: absolute; inset: -20px; border: 10px solid var(--r1); border-radius: 62px; }
 
       /* 粉圓只有一種粗細：大字加一點描邊，看起來比較飽滿 */
-      .row b, .row .num, .card span, .pill, #s7-follow, #s7-kw, #s4b span { -webkit-text-stroke: 1.5px currentColor; }
+      .row b, .row .num, .card span, .pill, #s4b span { -webkit-text-stroke: 1.5px currentColor; }
       #captions { position: absolute; left: 76px; right: 76px; top: 1375px; height: 205px; }
       #captions p {
         position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center;
@@ -66,9 +66,9 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="35.03" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="32.98" data-width="1080" data-height="1920">
 
-      <audio id="voice" src="silent.m4a" data-start="0" data-duration="35.03" data-track-index="9" data-volume="1"></audio>
+      <audio id="voice" src="silent.m4a" data-start="0" data-duration="32.98" data-track-index="9" data-volume="1"></audio>
 
       <!-- S1：開場標題卡（0–4.33） -->
       <section id="g1" class="clip scene" data-start="0" data-duration="4.33" data-track-index="1">
@@ -183,22 +183,19 @@
         </div>
       </section>
 
-      <!-- S7：結尾 CTA（29.98–35.03） -->
-      <section id="g7" class="clip scene" data-start="29.98" data-duration="5.05" data-track-index="1">
-        <div id="s7-name" class="abs" style="left:0;right:0;top:250px;text-align:center"><span class="pill" style="font-size:56px"><span class="emo">🍌</span>我是香蕉</span></div>
-        <div id="s7-follow" class="abs" style="left:0;right:0;top:540px;text-align:center;font-size:140px;font-weight:900;line-height:1.2">追蹤我</div>
-        <div id="s7-card" class="abs" style="left:110px;top:800px;width:860px;height:380px;border-radius:56px;border:6px solid var(--ink);background:var(--hi);color:var(--ink);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:24px">
-          <span style="font-size:60px;font-weight:900">下一則</span>
-          <span id="s7-kw" style="display:inline-flex;align-items:center;gap:16px;background:var(--r3);border-radius:40px;padding:10px 40px;font-size:88px;font-weight:900;line-height:1.15"><span class="emo">💳</span>信用卡退稅</span>
-        </div>
+      <!-- S7：結尾署名（29.98–32.98），不放 CTA -->
+      <section id="g7" class="clip scene" data-start="29.98" data-duration="3.00" data-track-index="1">
+        <div id="s7-emo" class="abs emo" style="left:0;right:0;top:470px;text-align:center;font-size:260px">🍌</div>
+        <div id="s7-name" class="abs" style="left:0;right:0;top:800px;text-align:center;font-size:140px;line-height:1.2;-webkit-text-stroke:3px var(--ink)">我是香蕉</div>
+        <div id="s7-handle" class="abs" style="left:0;right:0;top:1010px;text-align:center"><span class="pill" style="font-size:52px">@banana.dailylife</span></div>
       </section>
 
       <!-- 浮水印：全片都在，防止影片被盜用 -->
-      <div id="watermark" class="clip" data-start="0" data-duration="35.03" data-track-index="6"
+      <div id="watermark" class="clip" data-start="0" data-duration="32.98" data-track-index="6"
         style="position:absolute;left:0;right:0;top:118px;text-align:center;opacity:0.6;font-size:40px;-webkit-text-stroke:1px currentColor;color:var(--ink)"><span class="emo">🍌</span> @banana.dailylife</div>
 
       <!-- 字幕（prepare-composition.py 依 transcript.srt 產生）；CTA 大字出現後隱藏 -->
-      <div id="captions" class="clip" data-start="0" data-duration="35.03" data-track-index="5" data-hide-from="30.87">
+      <div id="captions" class="clip" data-start="0" data-duration="32.98" data-track-index="5" data-hide-from="30.1">
         <!-- CAPTIONS:BEGIN -->
         <p data-s="0.60" data-e="2.82">沒人告訴你，行李一托運</p>
         <p data-s="2.82" data-e="4.33">退稅就沒了</p>
@@ -215,8 +212,7 @@
         <p data-s="23.62" data-e="25.62">能不能退現金看店家</p>
         <p data-s="25.62" data-e="27.36">結帳先問清楚</p>
         <p data-s="27.36" data-e="29.98">帶小孩別拖到最後一刻</p>
-        <p data-s="29.98" data-e="31.53">我是香蕉，追蹤我</p>
-        <p data-s="31.53" data-e="33.93">下一則講信用卡退稅！</p>
+        <p data-s="29.98" data-e="31.88">我是香蕉</p>
         <!-- CAPTIONS:END -->
       </div>
     </div>
@@ -295,12 +291,11 @@
       pop("#s6-c", 27.95);
       pop("#s6-warn", 28.3);
 
-      // S7 CTA（29.98–35.03）
-      gsap.set(["#s7-name", "#s7-follow", "#s7-card"], { opacity: 0 });
+      // S7 結尾署名（29.98–32.98）
+      gsap.set(["#s7-emo", "#s7-name", "#s7-handle"], { opacity: 0 });
+      pop("#s7-emo", 30.0);
       fadeUp("#s7-name", 30.1);
-      fadeUp("#s7-follow", 30.87);
-      pop("#s7-card", 32.42);
-      breathe("#s7-kw", 32.9, 35.0, 1.05);
+      fadeUp("#s7-handle", 30.5);
 
       const hideFrom = +document.getElementById("captions").dataset.hideFrom || Infinity;
       document.querySelectorAll("#captions p").forEach((p) => {
@@ -310,7 +305,7 @@
         tl.set(p, { opacity: 0 }, e);
       });
 
-      tl.set({}, {}, 35.03);
+      tl.set({}, {}, 32.98);
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;
     </script>

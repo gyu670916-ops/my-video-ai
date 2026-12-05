@@ -4,11 +4,12 @@
   "mode": "A",
   "cta": {
     "question": "",
-    "action": "追蹤我，下一則分享信用卡退稅！",
+    "action": "",
     "keyword": ""
   },
   "caption": {
     "px": 76,
     "line_units": 12.2
-  }
+  },
+  "ending": "不放 CTA，只有「我是香蕉」署名"
 }
