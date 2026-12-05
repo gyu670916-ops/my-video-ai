@@ -1,0 +1,698 @@
+[
+{
+"text": "只",
+"start": 0.6,
+"end": 0.85,
+"line": 1
+},
+{
+"text": "有",
+"start": 0.85,
+"end": 1.1,
+"line": 1
+},
+{
+"text": "聖",
+"start": 1.1,
+"end": 1.35,
+"line": 1
+},
+{
+"text": "誕",
+"start": 1.35,
+"end": 1.6,
+"line": 1
+},
+{
+"text": "季",
+"start": 1.6,
+"end": 1.85,
+"line": 1
+},
+{
+"text": "才",
+"start": 1.85,
+"end": 2.1,
+"line": 1
+},
+{
+"text": "有",
+"start": 2.1,
+"end": 2.35,
+"line": 1
+},
+{
+"text": "的",
+"start": 2.35,
+"end": 2.6,
+"line": 1
+},
+{
+"text": "3",
+"start": 2.6,
+"end": 2.85,
+"line": 1
+},
+{
+"text": "個",
+"start": 2.85,
+"end": 3.1,
+"line": 1
+},
+{
+"text": "大",
+"start": 3.1,
+"end": 3.35,
+"line": 1
+},
+{
+"text": "阪",
+"start": 3.35,
+"end": 3.6,
+"line": 1
+},
+{
+"text": "活",
+"start": 3.6,
+"end": 3.85,
+"line": 1
+},
+{
+"text": "動",
+"start": 3.85,
+"end": 4.1,
+"line": 1
+},
+{
+"text": "①",
+"start": 4.1,
+"end": 4.3,
+"line": 2
+},
+{
+"text": "天",
+"start": 4.5,
+"end": 4.75,
+"line": 2
+},
+{
+"text": "王",
+"start": 4.75,
+"end": 5.0,
+"line": 2
+},
+{
+"text": "寺",
+"start": 5.0,
+"end": 5.25,
+"line": 2
+},
+{
+"text": "て",
+"start": 5.25,
+"end": 5.25,
+"line": 2
+},
+{
+"text": "ん",
+"start": 5.25,
+"end": 5.25,
+"line": 2
+},
+{
+"text": "し",
+"start": 5.25,
+"end": 5.25,
+"line": 2
+},
+{
+"text": "ば",
+"start": 5.25,
+"end": 5.25,
+"line": 2
+},
+{
+"text": "到",
+"start": 5.25,
+"end": 5.5,
+"line": 2
+},
+{
+"text": "1",
+"start": 5.5,
+"end": 5.75,
+"line": 2
+},
+{
+"text": "2",
+"start": 5.75,
+"end": 6.0,
+"line": 2
+},
+{
+"text": "/",
+"start": 6.0,
+"end": 6.0,
+"line": 2
+},
+{
+"text": "2",
+"start": 6.0,
+"end": 6.25,
+"line": 2
+},
+{
+"text": "5",
+"start": 6.25,
+"end": 6.5,
+"line": 2
+},
+{
+"text": "免",
+"start": 6.5,
+"end": 6.75,
+"line": 2
+},
+{
+"text": "費",
+"start": 6.75,
+"end": 7.0,
+"line": 2
+},
+{
+"text": "入",
+"start": 7.0,
+"end": 7.25,
+"line": 2
+},
+{
+"text": "場",
+"start": 7.25,
+"end": 7.5,
+"line": 2
+},
+{
+"text": "2",
+"start": 7.9,
+"end": 8.15,
+"line": 3
+},
+{
+"text": "4",
+"start": 8.15,
+"end": 8.4,
+"line": 3
+},
+{
+"text": "家",
+"start": 8.4,
+"end": 8.65,
+"line": 3
+},
+{
+"text": "攤",
+"start": 8.65,
+"end": 8.9,
+"line": 3
+},
+{
+"text": "位",
+"start": 8.9,
+"end": 9.15,
+"line": 3
+},
+{
+"text": "＋",
+"start": 9.15,
+"end": 9.15,
+"line": 3
+},
+{
+"text": "3",
+"start": 9.15,
+"end": 9.4,
+"line": 3
+},
+{
+"text": "棵",
+"start": 9.4,
+"end": 9.65,
+"line": 3
+},
+{
+"text": "大",
+"start": 9.65,
+"end": 9.9,
+"line": 3
+},
+{
+"text": "聖",
+"start": 9.9,
+"end": 10.15,
+"line": 3
+},
+{
+"text": "誕",
+"start": 10.15,
+"end": 10.4,
+"line": 3
+},
+{
+"text": "樹",
+"start": 10.4,
+"end": 10.65,
+"line": 3
+},
+{
+"text": "②",
+"start": 10.65,
+"end": 10.85,
+"line": 4
+},
+{
+"text": "御",
+"start": 11.05,
+"end": 11.3,
+"line": 4
+},
+{
+"text": "堂",
+"start": 11.3,
+"end": 11.55,
+"line": 4
+},
+{
+"text": "筋",
+"start": 11.55,
+"end": 11.8,
+"line": 4
+},
+{
+"text": "點",
+"start": 11.8,
+"end": 12.05,
+"line": 4
+},
+{
+"text": "燈",
+"start": 12.05,
+"end": 12.3,
+"line": 4
+},
+{
+"text": "到",
+"start": 12.3,
+"end": 12.55,
+"line": 4
+},
+{
+"text": "1",
+"start": 12.55,
+"end": 12.8,
+"line": 4
+},
+{
+"text": "2",
+"start": 12.8,
+"end": 13.05,
+"line": 4
+},
+{
+"text": "/",
+"start": 13.05,
+"end": 13.05,
+"line": 4
+},
+{
+"text": "3",
+"start": 13.05,
+"end": 13.3,
+"line": 4
+},
+{
+"text": "1",
+"start": 13.3,
+"end": 13.55,
+"line": 4
+},
+{
+"text": "約",
+"start": 13.95,
+"end": 14.2,
+"line": 5
+},
+{
+"text": "4",
+"start": 14.2,
+"end": 14.45,
+"line": 5
+},
+{
+"text": "公",
+"start": 14.45,
+"end": 14.7,
+"line": 5
+},
+{
+"text": "里",
+"start": 14.7,
+"end": 14.95,
+"line": 5
+},
+{
+"text": "銀",
+"start": 14.95,
+"end": 15.2,
+"line": 5
+},
+{
+"text": "杏",
+"start": 15.2,
+"end": 15.45,
+"line": 5
+},
+{
+"text": "大",
+"start": 15.45,
+"end": 15.7,
+"line": 5
+},
+{
+"text": "道",
+"start": 15.7,
+"end": 15.95,
+"line": 5
+},
+{
+"text": "全",
+"start": 15.95,
+"end": 16.2,
+"line": 5
+},
+{
+"text": "點",
+"start": 16.2,
+"end": 16.45,
+"line": 5
+},
+{
+"text": "亮",
+"start": 16.45,
+"end": 16.7,
+"line": 5
+},
+{
+"text": "③",
+"start": 16.7,
+"end": 16.9,
+"line": 6
+},
+{
+"text": "梅",
+"start": 17.1,
+"end": 17.35,
+"line": 6
+},
+{
+"text": "田",
+"start": 17.35,
+"end": 17.6,
+"line": 6
+},
+{
+"text": "藍",
+"start": 17.6,
+"end": 17.85,
+"line": 6
+},
+{
+"text": "天",
+"start": 17.85,
+"end": 18.1,
+"line": 6
+},
+{
+"text": "大",
+"start": 18.1,
+"end": 18.35,
+"line": 6
+},
+{
+"text": "廈",
+"start": 18.35,
+"end": 18.6,
+"line": 6
+},
+{
+"text": "到",
+"start": 18.6,
+"end": 18.85,
+"line": 6
+},
+{
+"text": "1",
+"start": 18.85,
+"end": 19.1,
+"line": 6
+},
+{
+"text": "2",
+"start": 19.1,
+"end": 19.35,
+"line": 6
+},
+{
+"text": "/",
+"start": 19.35,
+"end": 19.35,
+"line": 6
+},
+{
+"text": "2",
+"start": 19.35,
+"end": 19.6,
+"line": 6
+},
+{
+"text": "5",
+"start": 19.6,
+"end": 19.85,
+"line": 6
+},
+{
+"text": "2",
+"start": 20.25,
+"end": 20.5,
+"line": 7
+},
+{
+"text": "5",
+"start": 20.5,
+"end": 20.75,
+"line": 7
+},
+{
+"text": "公",
+"start": 20.75,
+"end": 21.0,
+"line": 7
+},
+{
+"text": "尺",
+"start": 21.0,
+"end": 21.25,
+"line": 7
+},
+{
+"text": "LED",
+"start": 21.25,
+"end": 21.5,
+"line": 7
+},
+{
+"text": "聖",
+"start": 21.5,
+"end": 21.75,
+"line": 7
+},
+{
+"text": "誕",
+"start": 21.75,
+"end": 22.0,
+"line": 7
+},
+{
+"text": "樹",
+"start": 22.0,
+"end": 22.25,
+"line": 7
+},
+{
+"text": "＋",
+"start": 22.25,
+"end": 22.25,
+"line": 7
+},
+{
+"text": "光",
+"start": 22.25,
+"end": 22.5,
+"line": 7
+},
+{
+"text": "影",
+"start": 22.5,
+"end": 22.75,
+"line": 7
+},
+{
+"text": "秀",
+"start": 22.75,
+"end": 23.0,
+"line": 7
+},
+{
+"text": "搭",
+"start": 23.4,
+"end": 23.65,
+"line": 8
+},
+{
+"text": "御",
+"start": 23.65,
+"end": 23.9,
+"line": 8
+},
+{
+"text": "堂",
+"start": 23.9,
+"end": 24.15,
+"line": 8
+},
+{
+"text": "筋",
+"start": 24.15,
+"end": 24.4,
+"line": 8
+},
+{
+"text": "線",
+"start": 24.4,
+"end": 24.65,
+"line": 8
+},
+{
+"text": "一",
+"start": 24.65,
+"end": 24.9,
+"line": 8
+},
+{
+"text": "晚",
+"start": 24.9,
+"end": 25.15,
+"line": 8
+},
+{
+"text": "串",
+"start": 25.15,
+"end": 25.4,
+"line": 8
+},
+{
+"text": "起",
+"start": 25.4,
+"end": 25.65,
+"line": 8
+},
+{
+"text": "3",
+"start": 25.65,
+"end": 25.9,
+"line": 8
+},
+{
+"text": "站",
+"start": 25.9,
+"end": 26.15,
+"line": 8
+},
+{
+"text": "留",
+"start": 26.55,
+"end": 26.8,
+"line": 9
+},
+{
+"text": "言",
+"start": 26.8,
+"end": 27.05,
+"line": 9
+},
+{
+"text": "聖",
+"start": 27.05,
+"end": 27.3,
+"line": 9
+},
+{
+"text": "誕",
+"start": 27.3,
+"end": 27.55,
+"line": 9
+},
+{
+"text": "私",
+"start": 27.55,
+"end": 27.8,
+"line": 9
+},
+{
+"text": "訊",
+"start": 27.8,
+"end": 28.05,
+"line": 9
+},
+{
+"text": "你",
+"start": 28.05,
+"end": 28.3,
+"line": 9
+},
+{
+"text": "地",
+"start": 28.3,
+"end": 28.55,
+"line": 9
+},
+{
+"text": "圖",
+"start": 28.55,
+"end": 28.8,
+"line": 9
+},
+{
+"text": "＋",
+"start": 28.8,
+"end": 28.8,
+"line": 9
+},
+{
+"text": "時",
+"start": 28.8,
+"end": 29.05,
+"line": 9
+},
+{
+"text": "間",
+"start": 29.05,
+"end": 29.3,
+"line": 9
+},
+{
+"text": "表",
+"start": 29.3,
+"end": 29.55,
+"line": 9
+}
+]

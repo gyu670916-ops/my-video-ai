@@ -2,7 +2,7 @@
   "title": "大阪聖誕 3 站：天王寺・御堂筋・梅田",
   "brand": "banana-dailylife",
   "mode": "A",
-  "audio": "silent",
+  "audio": "inputs/voice-self.m4a（本人配音；無聲版時間在 storyboard/timing-silent/）",
   "cta": {
     "question": "想要大阪聖誕市集地圖＋時間表嗎？",
     "action": "留言「聖誕」，私訊傳給你！",
