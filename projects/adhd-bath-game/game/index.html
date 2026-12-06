@@ -122,7 +122,7 @@ footer{color:var(--soft);font-size:13px}
     <h2>今天的任務</h2>
     <div class="list" id="tasks"></div>
     <button class="add" id="addT" style="margin-top:12px;width:100%">＋ 新增任務</button>
-    <p class="hint">範例任務，按住「家長模式」1 秒就能修改名稱、時間、點數。</p>
+    <p class="hint">範例任務，按住「家長模式」1 秒就能修改名稱、時間、點數，還有提早完成要加幾點。</p>
   </div>
 </div></section>
 
@@ -145,6 +145,7 @@ footer{color:var(--soft);font-size:13px}
     <h2 style="margin:0">家長設定</h2>
     <div class="row">
       <label>超過時間才完成，給多少點？<select id="late"><option value="half">一半（無條件進位）</option><option value="full">全部照給</option><option value="zero">不給，下次再挑戰</option></select></label>
+      <label>提早完成，每早 1 分鐘多給<select id="early"><option value="0">不加分</option><option value="1">1 點</option><option value="2">2 點</option><option value="3">3 點</option></select></label>
       <label>集點卡每張幾格<select id="card"><option>10</option><option>20</option><option>30</option></select></label>
     </div>
     <div class="row">
@@ -186,7 +187,7 @@ const now=Date.now();
 const SAMPLE={
  tasks:[{id:'t1',name:'洗澡',icon:'bath',min:15,pts:10},{id:'t2',name:'刷牙',icon:'tooth',min:3,pts:3},{id:'t3',name:'換睡衣',icon:'shirt',min:5,pts:3},{id:'t4',name:'收書包',icon:'bag',min:10,pts:5},{id:'t5',name:'睡前看一本書',icon:'book',min:15,pts:5}],
  rewards:[{id:'r1',name:'挑一張貼紙',cost:10},{id:'r2',name:'睡前多聽一個故事',cost:15},{id:'r3',name:'決定明天晚餐一道菜',cost:30},{id:'r4',name:'週末去公園玩',cost:40},{id:'r5',name:'小玩具一個',cost:80}],
- points:23,late:'half',card:10,day:today(),done:['t2'],
+ points:23,late:'half',early:1,card:10,day:today(),done:['t2'],
  log:[{t:now-6e5,n:'刷牙（準時）',p:3},{t:now-864e5,n:'洗澡（準時）',p:10},{t:now-864e5-6e5,n:'收書包（準時）',p:5},{t:now-1728e5,n:'換到：挑一張貼紙',p:-10},{t:now-1728e5-6e5,n:'洗澡（準時）',p:10}],
  run:null};
 let S;
@@ -204,11 +205,13 @@ const $=id=>document.getElementById(id);
 const task=id=>S.tasks.find(t=>t.id===id);
 const fmt=ms=>{const s=Math.ceil(Math.abs(ms)/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 const icon=k=>ICONS[k]||ICONS.star;
+const ER=()=>S.early==null?1:+S.early;
+const bonusOf=left=>left>0?Math.floor(left/60000)*ER():0;
 
 function renderTasks(){
  $('tasks').innerHTML=S.tasks.map(t=>`<div class="card${S.run&&S.run.id===t.id?' cur':''}" data-id="${esc(t.id)}">
   <svg class="ic" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">${icon(t.icon)}</svg>
-  <div><div class="t">${esc(t.name)}${S.done.includes(t.id)?'<span class="stamp">今天完成</span>':''}</div><div class="m"><b class="num">${t.min} 分鐘</b>・準時拿 <b class="num">${t.pts} 點</b></div></div>
+  <div><div class="t">${esc(t.name)}${S.done.includes(t.id)?'<span class="stamp">今天完成</span>':''}</div><div class="m"><b class="num">${t.min} 分鐘</b>・準時拿 <b class="num">${t.pts} 點</b>${ER()?`・提早每分鐘 <b class="num">+${ER()}</b>`:''}</div></div>
   <button class="go" data-pick="${esc(t.id)}" aria-label="選擇 ${esc(t.name)}">選這個</button>
   <div class="ed">
    <label>名稱<input data-f="name" value="${esc(t.name)}"></label>
@@ -243,12 +246,12 @@ function renderStage(){
  $('bgo').textContent=!r?'開始':r.paused?(r.started?'繼續':'開始'):'暫停';
  $('bgo').disabled=!r;$('bdone').disabled=!r||!r.started;$('breset').disabled=!r;
  if(!r)$('msg').textContent='點任務卡的「選這個」，準備出發！';
- else if(!r.started)$('msg').textContent=`準備好了嗎？${t.min} 分鐘內完成，就能拿 ${t.pts} 點！`;
+ else if(!r.started)$('msg').textContent=`準備好了嗎？${t.min} 分鐘內完成拿 ${t.pts} 點${ER()?'，越早完成點數越多':''}！`;
  else if(left<0)$('msg').textContent='時間到了！還是可以完成喔，快衝！';
  else if(r.paused)$('msg').textContent='暫停中，準備好就按繼續。';
- else $('msg').textContent=left<60000?'最後一分鐘，加油加油！':'計時中，你可以的！';
+ else $('msg').textContent=left<60000?'最後一分鐘，加油加油！':`現在完成可以拿 ${t.pts+bonusOf(left)} 點，衝呀！`;
 }
-function renderAll(){$('pts').textContent=S.points;renderTasks();renderShop();renderChart();renderStage();$('late').value=S.late;$('card').value=String(S.card);save()}
+function renderAll(){$('pts').textContent=S.points;renderTasks();renderShop();renderChart();renderStage();$('late').value=S.late;$('early').value=String(ER());$('card').value=String(S.card);save()}
 
 let audio;
 function beep(){try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();[0,.25,.5].forEach((d,i)=>{const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=[660,880,1100][i];g.gain.setValueAtTime(.25,audio.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+d+.22);o.connect(g).connect(audio.destination);o.start(audio.currentTime+d);o.stop(audio.currentTime+d+.25)})}catch(e){}}
@@ -272,20 +275,22 @@ document.addEventListener('change',e=>{
 $('bgo').onclick=()=>{const r=S.run;if(!r)return;if(r.paused){r.end=Date.now()+r.left;r.paused=false;r.started=true;try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume()}catch(e){}}else{r.left=r.end-Date.now();r.paused=true}renderAll()};
 $('breset').onclick=()=>{const r=S.run;if(!r)return;const t=task(r.id);S.run={id:t.id,total:t.min*60000,left:t.min*60000,paused:true,started:false};renderAll()};
 $('bdone').onclick=()=>{const r=S.run;if(!r||!r.started)return;const t=task(r.id),left=r.paused?r.left:r.end-Date.now(),on=left>0;
- const p=on?t.pts:S.late==='full'?t.pts:S.late==='half'?Math.ceil(t.pts/2):0;
- S.points+=p;if(!S.done.includes(t.id))S.done.push(t.id);S.log.unshift({t:Date.now(),n:t.name+(on?'（準時）':'（超時完成）'),p});S.run=null;renderAll();
+ const bn=bonusOf(left),early=Math.floor(left/60000);
+ const p=on?t.pts+bn:S.late==='full'?t.pts:S.late==='half'?Math.ceil(t.pts/2):0;
+ S.points+=p;if(!S.done.includes(t.id))S.done.push(t.id);S.log.unshift({t:Date.now(),n:t.name+(!on?'（超時完成）':bn?`（提早 ${early} 分鐘）`:'（準時）'),p});S.run=null;renderAll();
  if(on)confetti();
- dialog('+'+p+' 點',on?`${t.name}完成！還剩 ${fmt(left)} 就做完了，超厲害！`:p?`${t.name}完成！雖然超過時間，還是做到了，給你 ${p} 點。`:`${t.name}完成！這次超過時間，下次一起挑戰準時吧！`,[['耶！','done',null]]);
+ dialog('+'+p+' 點',on?(bn?`${t.name}完成！提早 ${early} 分鐘，準時 ${t.pts} 點，再加碼 ${bn} 點！`:`${t.name}完成！還剩 ${fmt(left)} 就做完了，超厲害！`):p?`${t.name}完成！雖然超過時間，還是做到了，給你 ${p} 點。`:`${t.name}完成！這次超過時間，下次一起挑戰準時吧！`,[['耶！','done',null]]);
 };
 $('addT').onclick=()=>{S.tasks.push({id:uid(),name:'新任務',icon:'star',min:5,pts:3});renderAll()};
 $('addR').onclick=()=>{S.rewards.push({id:uid(),name:'新獎勵',cost:20});renderAll()};
 $('late').onchange=e=>{S.late=e.target.value;save()};
+$('early').onchange=e=>{S.early=+e.target.value;renderAll()};
 $('card').onchange=e=>{S.card=+e.target.value;renderAll()};
 $('adjGo').onclick=()=>{const v=Math.round(+$('adj').value||0);if(!v)return;S.points=Math.max(0,S.points+v);S.log.unshift({t:Date.now(),n:$('adjWhy').value.trim()||'家長調整',p:v});renderAll()};
 $('undo').onclick=()=>{const l=S.log.shift();if(!l)return;S.points=Math.max(0,S.points-l.p);$('bkMsg').textContent='已取消：'+l.n;renderAll()};
 $('bkCopy').onclick=async()=>{const code=btoa(unescape(encodeURIComponent(JSON.stringify(S))));$('bk').value=code;try{await navigator.clipboard.writeText(code);$('bkMsg').textContent='已複製備份碼，存到記事本就好。'}catch(e){$('bkMsg').textContent='已放進上面的框框，請自己全選複製。'}};
 $('bkLoad').onclick=()=>{try{const d=JSON.parse(decodeURIComponent(escape(atob($('bk').value.trim()))));if(!Array.isArray(d.tasks))throw 0;S=d;S.run=null;if(S.day!==today()){S.day=today();S.done=[]}renderAll();$('bkMsg').textContent='還原好了！'}catch(e){$('bkMsg').textContent='這段備份碼讀不出來，請確認有完整貼上。'}};
-$('wipe').onclick=()=>dialog('清空？','所有任務、獎勵、點數都會回到空白。',[['確定清空','del',()=>{S={tasks:[],rewards:[],points:0,late:'half',card:10,day:today(),done:[],log:[],run:null};renderAll()}],['算了','',null]]);
+$('wipe').onclick=()=>dialog('清空？','所有任務、獎勵、點數都會回到空白。',[['確定清空','del',()=>{S={tasks:[],rewards:[],points:0,late:'half',early:1,card:10,day:today(),done:[],log:[],run:null};renderAll()}],['算了','',null]]);
 
 let hold,entered=false;const pb=$('pbtn');
 const setP=on=>{document.body.classList.toggle('parent',on);pb.textContent=on?'完成設定':'家長模式'};
