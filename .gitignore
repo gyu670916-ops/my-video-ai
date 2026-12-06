@@ -44,3 +44,4 @@ projects/*/composition-captions/
 
 # 使用者的原始照片（可能拍到路人的臉）不進 Git；影片用的是裁切過的 composition/assets/
 projects/*/inputs/photos/
+projects/*/inputs/voice-parts/

@@ -1,0 +1,8 @@
+file 'voice-parts/part-20.wav'
+file 'voice-parts/part-21.wav'
+file 'voice-parts/part-22.wav'
+file 'voice-parts/part-23.wav'
+file 'voice-parts/part-24.wav'
+file 'voice-parts/part-25.wav'
+file 'voice-parts/part-26.wav'
+file 'voice-parts/part-27.wav'

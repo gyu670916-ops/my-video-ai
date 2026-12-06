@@ -1,722 +1,722 @@
 [
 {
 "text": "1",
-"start": 0.6,
-"end": 0.833,
+"start": 0.43,
+"end": 0.73,
 "line": 1
 },
 {
 "text": "1",
-"start": 0.833,
-"end": 1.065,
+"start": 0.73,
+"end": 1.03,
 "line": 1
 },
 {
 "text": "月",
-"start": 1.065,
-"end": 1.298,
+"start": 1.03,
+"end": 1.31,
 "line": 1
 },
 {
 "text": "起",
-"start": 1.298,
-"end": 1.53,
+"start": 1.31,
+"end": 1.55,
 "line": 1
 },
 {
 "text": "日",
-"start": 1.53,
-"end": 1.763,
+"start": 1.55,
+"end": 1.72,
 "line": 1
 },
 {
 "text": "本",
-"start": 1.763,
-"end": 1.995,
+"start": 1.72,
+"end": 1.89,
 "line": 1
 },
 {
 "text": "退",
-"start": 1.995,
-"end": 2.228,
+"start": 1.89,
+"end": 2.23,
 "line": 1
 },
 {
 "text": "稅",
-"start": 2.228,
-"end": 2.46,
+"start": 2.23,
+"end": 2.47,
 "line": 1
 },
 {
 "text": "變",
-"start": 2.46,
-"end": 2.693,
+"start": 2.47,
+"end": 2.67,
 "line": 1
 },
 {
 "text": "了",
-"start": 2.693,
-"end": 2.926,
+"start": 2.67,
+"end": 2.93,
 "line": 1
 },
 {
 "text": "結",
-"start": 3.326,
-"end": 3.558,
+"start": 3.01,
+"end": 4.19,
 "line": 2
 },
 {
 "text": "帳",
-"start": 3.558,
-"end": 3.791,
+"start": 4.19,
+"end": 4.47,
 "line": 2
 },
 {
 "text": "先",
-"start": 3.791,
-"end": 4.023,
+"start": 4.47,
+"end": 4.65,
 "line": 2
 },
 {
 "text": "付",
-"start": 4.023,
-"end": 4.256,
+"start": 4.65,
+"end": 4.79,
 "line": 2
 },
 {
 "text": "含",
-"start": 4.256,
-"end": 4.488,
+"start": 4.79,
+"end": 5.09,
 "line": 2
 },
 {
 "text": "稅",
-"start": 4.488,
-"end": 4.721,
+"start": 5.09,
+"end": 5.33,
 "line": 2
 },
 {
 "text": "出",
-"start": 4.721,
-"end": 4.953,
+"start": 5.33,
+"end": 5.67,
 "line": 2
 },
 {
 "text": "國",
-"start": 4.953,
-"end": 5.186,
+"start": 5.67,
+"end": 5.91,
 "line": 2
 },
 {
 "text": "時",
-"start": 5.186,
-"end": 5.419,
+"start": 5.91,
+"end": 6.09,
 "line": 2
 },
 {
 "text": "才",
-"start": 5.419,
-"end": 5.651,
+"start": 6.09,
+"end": 6.37,
 "line": 2
 },
 {
 "text": "退",
-"start": 5.651,
-"end": 5.884,
+"start": 6.37,
+"end": 6.65,
 "line": 2
 },
 {
 "text": "關",
-"start": 6.284,
-"end": 6.516,
+"start": 7.45,
+"end": 7.93,
 "line": 3
 },
 {
 "text": "西",
-"start": 6.516,
-"end": 6.749,
+"start": 7.93,
+"end": 8.07,
 "line": 3
 },
 {
 "text": "機",
-"start": 6.749,
-"end": 6.981,
+"start": 8.07,
+"end": 8.27,
 "line": 3
 },
 {
 "text": "場",
-"start": 6.981,
-"end": 7.214,
+"start": 8.27,
+"end": 8.53,
 "line": 3
 },
 {
 "text": "領",
-"start": 7.214,
-"end": 7.447,
+"start": 8.53,
+"end": 8.71,
 "line": 3
 },
 {
 "text": "現",
-"start": 7.447,
-"end": 7.679,
+"start": 8.71,
+"end": 8.89,
 "line": 3
 },
 {
 "text": "金",
-"start": 7.679,
-"end": 7.912,
+"start": 8.89,
+"end": 9.07,
 "line": 3
 },
 {
 "text": "三",
-"start": 7.912,
-"end": 8.144,
+"start": 9.07,
+"end": 9.41,
 "line": 3
 },
 {
 "text": "個",
-"start": 8.144,
-"end": 8.377,
+"start": 9.41,
+"end": 9.59,
 "line": 3
 },
 {
 "text": "步",
-"start": 8.377,
-"end": 8.609,
+"start": 9.59,
+"end": 9.77,
 "line": 3
 },
 {
 "text": "驟",
-"start": 8.609,
-"end": 8.842,
+"start": 9.77,
+"end": 9.99,
 "line": 3
 },
 {
 "text": "第",
-"start": 9.242,
-"end": 9.474,
+"start": 10.87,
+"end": 11.11,
 "line": 4
 },
 {
 "text": "一",
-"start": 9.474,
-"end": 9.707,
+"start": 11.11,
+"end": 11.35,
 "line": 4
 },
 {
 "text": "到",
-"start": 9.707,
-"end": 9.94,
+"start": 11.35,
+"end": 11.71,
 "line": 4
 },
 {
 "text": "第",
-"start": 9.94,
-"end": 10.172,
+"start": 11.71,
+"end": 11.85,
 "line": 4
 },
 {
 "text": "一",
-"start": 10.172,
-"end": 10.405,
+"start": 11.85,
+"end": 11.99,
 "line": 4
 },
 {
 "text": "航",
-"start": 10.405,
-"end": 10.637,
+"start": 11.99,
+"end": 12.19,
 "line": 4
 },
 {
 "text": "廈",
-"start": 10.637,
-"end": 10.87,
+"start": 12.19,
+"end": 12.31,
 "line": 4
 },
 {
 "text": "4",
-"start": 10.87,
-"end": 11.102,
+"start": 12.31,
+"end": 12.61,
 "line": 4
 },
 {
 "text": "樓",
-"start": 11.102,
-"end": 11.335,
+"start": 12.61,
+"end": 12.83,
 "line": 4
 },
 {
 "text": "托",
-"start": 11.735,
-"end": 11.967,
+"start": 13.11,
+"end": 13.99,
 "line": 5
 },
 {
 "text": "運",
-"start": 11.967,
-"end": 12.2,
+"start": 13.99,
+"end": 14.19,
 "line": 5
 },
 {
 "text": "行",
-"start": 12.2,
-"end": 12.433,
+"start": 14.19,
+"end": 14.41,
 "line": 5
 },
 {
 "text": "李",
-"start": 12.433,
-"end": 12.665,
+"start": 14.41,
+"end": 14.59,
 "line": 5
 },
 {
 "text": "前",
-"start": 12.665,
-"end": 12.898,
+"start": 14.59,
+"end": 14.83,
 "line": 5
 },
 {
 "text": "先",
-"start": 12.898,
-"end": 13.13,
+"start": 14.83,
+"end": 15.13,
 "line": 5
 },
 {
 "text": "刷",
-"start": 13.13,
-"end": 13.363,
+"start": 15.13,
+"end": 15.45,
 "line": 5
 },
 {
 "text": "護",
-"start": 13.363,
-"end": 13.595,
+"start": 15.45,
+"end": 15.67,
 "line": 5
 },
 {
 "text": "照",
-"start": 13.595,
-"end": 13.828,
+"start": 15.67,
+"end": 15.81,
 "line": 5
 },
 {
 "text": "確",
-"start": 13.828,
-"end": 14.06,
+"start": 15.81,
+"end": 15.99,
 "line": 5
 },
 {
 "text": "認",
-"start": 14.06,
-"end": 14.293,
+"start": 15.99,
+"end": 16.23,
 "line": 5
 },
 {
 "text": "第",
-"start": 14.693,
-"end": 14.926,
+"start": 17.01,
+"end": 17.25,
 "line": 6
 },
 {
 "text": "二",
-"start": 14.926,
-"end": 15.158,
+"start": 17.25,
+"end": 17.49,
 "line": 6
 },
 {
 "text": "托",
-"start": 15.158,
-"end": 15.391,
+"start": 17.49,
+"end": 17.97,
 "line": 6
 },
 {
 "text": "運",
-"start": 15.391,
-"end": 15.623,
+"start": 17.97,
+"end": 18.21,
 "line": 6
 },
 {
 "text": "安",
-"start": 15.623,
-"end": 15.856,
+"start": 18.21,
+"end": 18.45,
 "line": 6
 },
 {
 "text": "檢",
-"start": 15.856,
-"end": 16.088,
+"start": 18.45,
+"end": 18.73,
 "line": 6
 },
 {
 "text": "出",
-"start": 16.088,
-"end": 16.321,
+"start": 18.73,
+"end": 18.97,
 "line": 6
 },
 {
 "text": "境",
-"start": 16.321,
-"end": 16.553,
+"start": 18.97,
+"end": 19.23,
 "line": 6
 },
 {
 "text": "第",
-"start": 16.953,
-"end": 17.186,
+"start": 19.47,
+"end": 19.94,
 "line": 7
 },
 {
 "text": "三",
-"start": 17.186,
-"end": 17.419,
+"start": 19.94,
+"end": 20.41,
 "line": 7
 },
 {
 "text": "到",
-"start": 17.419,
-"end": 17.651,
+"start": 20.41,
+"end": 20.81,
 "line": 7
 },
 {
 "text": "3",
-"start": 17.651,
-"end": 17.884,
+"start": 20.81,
+"end": 21.03,
 "line": 7
 },
 {
 "text": "樓",
-"start": 17.884,
-"end": 18.116,
+"start": 21.03,
+"end": 21.27,
 "line": 7
 },
 {
 "text": "出",
-"start": 18.116,
-"end": 18.349,
+"start": 21.27,
+"end": 21.43,
 "line": 7
 },
 {
 "text": "境",
-"start": 18.349,
-"end": 18.581,
+"start": 21.43,
+"end": 21.61,
 "line": 7
 },
 {
 "text": "後",
-"start": 18.581,
-"end": 18.814,
+"start": 21.61,
+"end": 21.73,
 "line": 7
 },
 {
 "text": "的",
-"start": 18.814,
-"end": 19.047,
+"start": 21.73,
+"end": 21.93,
 "line": 7
 },
 {
 "text": "退",
-"start": 19.047,
-"end": 19.279,
+"start": 21.93,
+"end": 22.09,
 "line": 7
 },
 {
 "text": "稅",
-"start": 19.279,
-"end": 19.512,
+"start": 22.09,
+"end": 22.31,
 "line": 7
 },
 {
 "text": "機",
-"start": 19.512,
-"end": 19.744,
+"start": 22.31,
+"end": 22.57,
 "line": 7
 },
 {
 "text": "領",
-"start": 20.144,
-"end": 20.444,
+"start": 22.57,
+"end": 23.03,
 "line": 8
 },
 {
 "text": "日",
-"start": 20.444,
-"end": 20.744,
+"start": 23.03,
+"end": 23.19,
 "line": 8
 },
 {
 "text": "圓",
-"start": 20.744,
-"end": 21.044,
+"start": 23.19,
+"end": 23.39,
 "line": 8
 },
 {
 "text": "現",
-"start": 21.044,
-"end": 21.344,
+"start": 23.39,
+"end": 23.55,
 "line": 8
 },
 {
 "text": "金",
-"start": 21.344,
-"end": 21.644,
+"start": 23.55,
+"end": 23.83,
 "line": 8
 },
 {
 "text": "商",
-"start": 22.044,
-"end": 22.277,
+"start": 24.35,
+"end": 24.83,
 "line": 9
 },
 {
 "text": "品",
-"start": 22.277,
-"end": 22.509,
+"start": 24.83,
+"end": 25.03,
 "line": 9
 },
 {
 "text": "要",
-"start": 22.509,
-"end": 22.742,
+"start": 25.03,
+"end": 25.23,
 "line": 9
 },
 {
 "text": "在",
-"start": 22.742,
-"end": 22.974,
+"start": 25.23,
+"end": 25.37,
 "line": 9
 },
 {
 "text": "購",
-"start": 22.974,
-"end": 23.207,
+"start": 25.37,
+"end": 25.59,
 "line": 9
 },
 {
 "text": "買",
-"start": 23.207,
-"end": 23.44,
+"start": 25.59,
+"end": 25.77,
 "line": 9
 },
 {
 "text": "後",
-"start": 23.44,
-"end": 23.672,
+"start": 25.77,
+"end": 25.93,
 "line": 9
 },
 {
 "text": "9",
-"start": 23.672,
-"end": 23.905,
+"start": 25.93,
+"end": 26.08,
 "line": 9
 },
 {
 "text": "0",
-"start": 23.905,
-"end": 24.137,
+"start": 26.08,
+"end": 26.23,
 "line": 9
 },
 {
 "text": "天",
-"start": 24.137,
-"end": 24.37,
+"start": 26.23,
+"end": 26.49,
 "line": 9
 },
 {
 "text": "內",
-"start": 24.37,
-"end": 24.602,
+"start": 26.49,
+"end": 26.71,
 "line": 9
 },
 {
 "text": "帶",
-"start": 24.602,
-"end": 24.835,
+"start": 26.71,
+"end": 26.85,
 "line": 9
 },
 {
 "text": "出",
-"start": 24.835,
-"end": 25.067,
+"start": 26.85,
+"end": 27.01,
 "line": 9
 },
 {
 "text": "境",
-"start": 25.067,
-"end": 25.3,
+"start": 27.01,
+"end": 27.27,
 "line": 9
 },
 {
 "text": "不",
-"start": 25.7,
-"end": 25.933,
+"start": 27.27,
+"end": 27.62,
 "line": 10
 },
 {
 "text": "是",
-"start": 25.933,
-"end": 26.165,
+"start": 27.62,
+"end": 27.97,
 "line": 10
 },
 {
 "text": "每",
-"start": 26.165,
-"end": 26.398,
+"start": 27.97,
+"end": 28.21,
 "line": 10
 },
 {
 "text": "家",
-"start": 26.398,
-"end": 26.63,
+"start": 28.21,
+"end": 28.33,
 "line": 10
 },
 {
 "text": "店",
-"start": 26.63,
-"end": 26.863,
+"start": 28.33,
+"end": 28.55,
 "line": 10
 },
 {
 "text": "都",
-"start": 26.863,
-"end": 27.095,
+"start": 28.55,
+"end": 28.75,
 "line": 10
 },
 {
 "text": "能",
-"start": 27.095,
-"end": 27.328,
+"start": 28.75,
+"end": 28.91,
 "line": 10
 },
 {
 "text": "退",
-"start": 27.328,
-"end": 27.56,
+"start": 28.91,
+"end": 29.11,
 "line": 10
 },
 {
 "text": "現",
-"start": 27.56,
-"end": 27.793,
+"start": 29.11,
+"end": 29.29,
 "line": 10
 },
 {
 "text": "金",
-"start": 27.793,
-"end": 28.026,
+"start": 29.29,
+"end": 29.57,
 "line": 10
 },
 {
 "text": "結",
-"start": 28.426,
-"end": 28.658,
+"start": 29.57,
+"end": 30.05,
 "line": 11
 },
 {
 "text": "帳",
-"start": 28.658,
-"end": 28.891,
+"start": 30.05,
+"end": 30.29,
 "line": 11
 },
 {
 "text": "時",
-"start": 28.891,
-"end": 29.123,
+"start": 30.29,
+"end": 30.45,
 "line": 11
 },
 {
 "text": "先",
-"start": 29.123,
-"end": 29.356,
+"start": 30.45,
+"end": 30.75,
 "line": 11
 },
 {
 "text": "問",
-"start": 29.356,
-"end": 29.588,
+"start": 30.75,
+"end": 30.91,
 "line": 11
 },
 {
 "text": "店",
-"start": 29.588,
-"end": 29.821,
+"start": 30.91,
+"end": 31.07,
 "line": 11
 },
 {
 "text": "員",
-"start": 29.821,
-"end": 30.053,
+"start": 31.07,
+"end": 31.31,
 "line": 11
 },
 {
 "text": "現",
-"start": 30.453,
-"end": 30.686,
+"start": 31.43,
+"end": 31.91,
 "line": 12
 },
 {
 "text": "金",
-"start": 30.686,
-"end": 30.919,
+"start": 31.91,
+"end": 32.15,
 "line": 12
 },
 {
 "text": "會",
-"start": 30.919,
-"end": 31.151,
+"start": 32.15,
+"end": 32.29,
 "line": 12
 },
 {
 "text": "扣",
-"start": 31.151,
-"end": 31.384,
+"start": 32.29,
+"end": 32.55,
 "line": 12
 },
 {
 "text": "手",
-"start": 31.384,
-"end": 31.616,
+"start": 32.55,
+"end": 32.73,
 "line": 12
 },
 {
 "text": "續",
-"start": 31.616,
-"end": 31.849,
+"start": 32.73,
+"end": 32.95,
 "line": 12
 },
 {
 "text": "費",
-"start": 31.849,
-"end": 32.081,
+"start": 32.95,
+"end": 33.11,
 "line": 12
 },
 {
 "text": "以",
-"start": 32.081,
-"end": 32.314,
+"start": 33.11,
+"end": 33.45,
 "line": 12
 },
 {
 "text": "現",
-"start": 32.314,
-"end": 32.547,
+"start": 33.45,
+"end": 33.73,
 "line": 12
 },
 {
 "text": "場",
-"start": 32.547,
-"end": 32.779,
+"start": 33.73,
+"end": 33.95,
 "line": 12
 },
 {
 "text": "為",
-"start": 32.779,
-"end": 33.012,
+"start": 33.95,
+"end": 34.09,
 "line": 12
 },
 {
 "text": "準",
-"start": 33.012,
-"end": 33.244,
+"start": 34.09,
+"end": 34.31,
 "line": 12
 }
 ]
