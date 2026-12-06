@@ -54,6 +54,8 @@
         font-size: 38px; font-weight: 900; box-shadow: 0 6px 18px rgba(59, 47, 42, 0.12);
       }
       .chip .emo { font-size: 76px; }
+      .photo { border-radius: 36px; object-fit: cover; box-shadow: 0 10px 30px rgba(59, 47, 42, 0.18); }
+      .tag { background: var(--white); color: var(--ink); border-radius: 999px; padding: 8px 26px; font-size: 36px; font-weight: 900; }
       .ring { position: absolute; inset: -17px; border: 10px solid var(--hi); border-radius: 50px; }
 
       #captions { position: absolute; left: 76px; right: 76px; top: 1375px; height: 205px; }
@@ -94,21 +96,22 @@
 
       <!-- S3：過場（6.08–9.04） -->
       <section id="g3" class="clip scene" data-start="6.08" data-duration="2.96" data-track-index="1">
-        <div id="s3-emo" class="abs emo" style="left:0;right:0;top:560px;text-align:center;font-size:240px">🏢</div>
-        <div id="s3-pill" class="abs" style="left:0;right:0;top:880px;text-align:center"><span class="pill" style="font-size:52px">關西機場 第一航廈</span></div>
+        <img id="s3-emo" class="abs photo" src="assets/kix-gate.jpg" style="left:65px;top:330px;width:950px;height:760px" />
+        <div id="s3-pill" class="abs" style="left:0;right:0;top:1140px;text-align:center"><span class="pill" style="font-size:52px">關西機場 第一航廈</span></div>
       </section>
 
       <!-- S4：第一步 4樓（9.04–14.49） -->
       <section id="g4" class="clip scene" data-start="9.04" data-duration="5.45" data-track-index="1">
         <h1 id="s4-title" class="abs title">① 4樓</h1>
-        <div id="s4-f4" class="abs row" style="top:430px">
+        <div id="s4-f4" class="abs row" style="top:370px">
           <div class="lab"><b>4F</b><i>出發大廳</i></div>
           <div id="s4-chip" class="chip"><span class="emo">🛂</span>刷護照確認</div>
         </div>
-        <div id="s4-f3" class="abs row" style="top:670px">
-          <div class="lab"><b>3F</b><i>出境後</i></div>
+        <div id="s4-photo" class="abs" style="left:127px;top:610px;width:826px;height:630px">
+          <img class="abs photo" src="assets/kix-4f.jpg" style="left:0;top:0;width:826px;height:630px" />
+          <span class="abs tag" style="left:24px;top:24px">📷 4樓 退稅確認機</span>
         </div>
-        <div id="s4-warn" class="abs" style="left:0;right:0;top:960px;text-align:center"><span class="pill" style="background:var(--r1);color:var(--ink);font-size:64px;padding:20px 50px"><span class="emo">⚠️</span>托運行李前</span></div>
+        <div id="s4-warn" class="abs" data-layout-allow-overlap style="left:0;right:0;top:1180px;text-align:center"><span class="pill" style="background:var(--r1);color:var(--ink);font-size:64px;padding:20px 50px"><span class="emo">⚠️</span>托運行李前</span></div>
       </section>
 
       <!-- S5：第二步（14.49–16.75） -->
@@ -157,12 +160,11 @@
 
       <!-- S9：手續費＋出處（30.25–34.74） -->
       <section id="g9" class="clip scene" data-start="30.25" data-duration="4.49" data-track-index="1">
-        <div id="s9-card" class="abs card" style="left:290px;top:480px;width:500px;height:380px">
-          <span class="emo" style="font-size:150px">💴</span>
-          <span class="pill" style="background:var(--r1);color:var(--ink);font-size:56px">扣手續費</span>
-        </div>
-        <div id="s9-note" class="abs" style="left:0;right:0;top:940px;text-align:center;font-size:56px;font-weight:900">金額以現場公告為準</div>
-        <div id="s9-fn" class="abs footnote" style="top:1180px">資料：關西機場、日本經濟新聞（2026）<br />以官方最新公告為準</div>
+        <div id="s9-tag" class="abs" style="left:0;right:0;top:330px;text-align:center"><span class="pill" style="font-size:48px">📷 我這次的退稅機畫面</span></div>
+        <img id="s9-card" class="abs photo" src="assets/kix-receipt.jpg" style="left:65px;top:450px;width:950px;height:230px" />
+        <div id="s9-fee" class="abs" style="left:0;right:0;top:740px;text-align:center"><span class="pill" style="background:var(--r1);color:var(--ink);font-size:56px;padding:18px 44px">手續費約 1 成・最低 100 日圓</span></div>
+        <div id="s9-note" class="abs" style="left:0;right:0;top:900px;text-align:center;font-size:56px;font-weight:900">金額以現場公告為準</div>
+        <div id="s9-fn" class="abs footnote" style="top:1180px">資料：關西機場、日經（2026）、香蕉實測（12月）<br />以官方最新公告為準</div>
       </section>
 
       <div id="captions" class="clip" data-start="0" data-duration="34.74" data-track-index="5">
@@ -215,7 +217,7 @@
       // S4
       fadeUp("#s4-title", 9.1);
       slideIn("#s4-f4", 9.5);
-      slideIn("#s4-f3", 10.0);
+      fadeUp("#s4-photo", 10.0);
       toYellow("#s4-f4", 10.87);
       gsap.set("#s4-chip", { opacity: 0 });
       pop("#s4-warn", 11.73);
@@ -251,7 +253,9 @@
 
       // S9
       fadeIn("#s9-fn", 30.3);
-      pop("#s9-card", 31.3);
+      fadeUp("#s9-tag", 30.3);
+      fadeUp("#s9-card", 30.5);
+      pop("#s9-fee", 31.38);
       fadeUp("#s9-note", 32.05);
 
       // 字幕

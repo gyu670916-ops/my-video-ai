@@ -11,3 +11,4 @@
 | 5 | 第 1 航廈 4 樓：海關確認機；3 樓出境審查後：現金退稅機與櫃台 | Aviation Wire https://www.aviationwire.jp/archives/352751 ；taxfree.jp https://taxfree.jp/en/customs/kix/ |
 | 6 | 海關確認要在托運行李之前 | 商周（同上）；Funliday https://www.funliday.com/posts/japan-taxfree-2026/ |
 | 7 | 領現金要另外扣手續費（各來源數字不一致，腳本不寫金額） | 商周（同上）；https://www.beurlife.com/2026/11/japan_tax_refund_fee.html ；Cash Japan https://www.cashjapan.com/ja/get-your-refund/ |
+| 8 | 畫面「手續費約 1 成・最低 100 日圓」、退 3,400／扣 389／領 3,000（四捨五入到 50 日圓） | **香蕉本人實測**：關西機場 Cash Japan 退稅機畫面照片（2026/12），只代表這一次 |
