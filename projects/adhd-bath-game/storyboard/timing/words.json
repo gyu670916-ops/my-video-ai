@@ -8,12 +8,12 @@
 {
 "text": "豆",
 "start": 0.1,
-"end": 0.28,
+"end": 0.3,
 "line": 1
 },
 {
 "text": "去",
-"start": 0.4,
+"start": 0.42,
 "end": 0.56,
 "line": 1
 },
@@ -26,690 +26,738 @@
 {
 "text": "澡",
 "start": 0.8,
-"end": 1.06,
+"end": 1.08,
 "line": 1
 },
 {
 "text": "囉",
-"start": 1.06,
-"end": 1.86,
+"start": 1.08,
+"end": 1.24,
 "line": 1
 },
 {
 "text": "好",
-"start": 1.86,
-"end": 2.3,
+"start": 1.76,
+"end": 2.2,
 "line": 2
 },
 {
 "text": "豆",
-"start": 2.54,
-"end": 2.92,
+"start": 2.42,
+"end": 2.7,
 "line": 3
 },
 {
 "text": "豆",
-"start": 2.92,
-"end": 3.16,
+"start": 2.7,
+"end": 2.88,
 "line": 3
 },
 {
 "text": "洗",
-"start": 3.4,
-"end": 3.72,
+"start": 3.14,
+"end": 3.46,
 "line": 3
 },
 {
 "text": "澡",
-"start": 3.72,
-"end": 4.32,
+"start": 3.46,
+"end": 4.08,
 "line": 3
 },
 {
 "text": "等",
-"start": 4.94,
-"end": 5.133,
+"start": 4.84,
+"end": 4.987,
 "line": 4
 },
 {
 "text": "一",
-"start": 5.133,
-"end": 5.327,
+"start": 4.987,
+"end": 5.133,
 "line": 4
 },
 {
 "text": "下",
-"start": 5.327,
-"end": 5.52,
+"start": 5.133,
+"end": 5.28,
 "line": 4
 },
 {
 "text": "啦",
-"start": 6.38,
-"end": 6.86,
+"start": 6.08,
+"end": 6.5,
 "line": 4
 },
 {
 "text": "看",
-"start": 6.86,
-"end": 7.08,
+"start": 6.54,
+"end": 6.66,
 "line": 4
 },
 {
 "text": "我",
-"start": 7.08,
-"end": 7.22,
+"start": 6.66,
+"end": 6.82,
 "line": 4
 },
 {
 "text": "剛",
-"start": 7.22,
-"end": 7.31,
+"start": 6.82,
+"end": 6.92,
 "line": 4
 },
 {
 "text": "剛",
-"start": 7.31,
+"start": 6.92,
+"end": 7.02,
+"line": 4
+},
+{
+"text": "畫",
+"start": 7.02,
+"end": 7.28,
+"line": 4
+},
+{
+"text": "的",
+"start": 7.28,
 "end": 7.4,
 "line": 4
 },
 {
 "text": "畫",
 "start": 7.4,
-"end": 7.66,
-"line": 4
-},
-{
-"text": "的",
-"start": 7.66,
-"end": 7.8,
-"line": 4
-},
-{
-"text": "畫",
-"start": 7.8,
-"end": 7.92,
+"end": 7.54,
 "line": 4
 },
 {
 "text": "超",
-"start": 7.92,
-"end": 8.22,
+"start": 7.54,
+"end": 7.82,
 "line": 4
 },
 {
 "text": "級",
-"start": 8.22,
-"end": 8.56,
+"start": 7.82,
+"end": 8.18,
 "line": 4
 },
 {
 "text": "漂",
-"start": 8.56,
-"end": 8.75,
+"start": 8.18,
+"end": 8.37,
 "line": 4
 },
 {
 "text": "亮",
-"start": 8.75,
-"end": 8.94,
+"start": 8.37,
+"end": 8.56,
 "line": 4
 },
 {
 "text": "的",
-"start": 8.94,
-"end": 9.22,
+"start": 8.56,
+"end": 8.82,
 "line": 4
 },
 {
 "text": "喔",
-"start": 9.22,
-"end": 9.34,
+"start": 8.82,
+"end": 8.96,
 "line": 4
 },
 {
-"text": "每",
-"start": 9.58,
-"end": 10.04,
+"text": "後",
+"start": 9.2,
+"end": 9.56,
 "line": 5
 },
 {
-"text": "天",
-"start": 10.04,
+"text": "來",
+"start": 9.56,
+"end": 9.74,
+"line": 5
+},
+{
+"text": "我",
+"start": 9.74,
+"end": 9.85,
+"line": 5
+},
+{
+"text": "不",
+"start": 9.85,
+"end": 9.96,
+"line": 5
+},
+{
+"text": "催",
+"start": 9.96,
 "end": 10.26,
 "line": 5
 },
 {
-"text": "晚",
-"start": 10.26,
-"end": 10.4,
-"line": 5
-},
-{
-"text": "上",
-"start": 10.4,
-"end": 10.54,
-"line": 5
-},
-{
-"text": "我",
-"start": 10.54,
-"end": 10.8,
-"line": 5
-},
-{
-"text": "都",
-"start": 10.8,
-"end": 10.9,
-"line": 5
-},
-{
-"text": "在",
-"start": 10.9,
-"end": 11.12,
-"line": 5
-},
-{
-"text": "上",
-"start": 11.12,
-"end": 11.34,
-"line": 5
-},
-{
-"text": "演",
-"start": 11.34,
-"end": 11.54,
-"line": 5
-},
-{
-"text": "這",
-"start": 11.54,
-"end": 11.65,
-"line": 5
-},
-{
-"text": "一",
-"start": 11.65,
-"end": 11.76,
-"line": 5
-},
-{
-"text": "齣",
-"start": 11.76,
-"end": 12.34,
-"line": 5
-},
-{
-"text": "後",
-"start": 12.34,
-"end": 12.6,
-"line": 6
-},
-{
-"text": "來",
-"start": 12.6,
-"end": 12.82,
-"line": 6
-},
-{
-"text": "我",
-"start": 12.82,
-"end": 12.93,
-"line": 6
-},
-{
-"text": "不",
-"start": 12.93,
-"end": 13.04,
-"line": 6
-},
-{
-"text": "催",
-"start": 13.04,
-"end": 13.34,
-"line": 6
-},
-{
 "text": "了",
-"start": 13.34,
-"end": 13.5,
-"line": 6
+"start": 10.26,
+"end": 10.42,
+"line": 5
 },
 {
 "text": "改",
-"start": 13.5,
-"end": 13.7,
-"line": 6
+"start": 10.42,
+"end": 10.62,
+"line": 5
 },
 {
 "text": "玩",
-"start": 13.7,
-"end": 13.92,
-"line": 6
+"start": 10.62,
+"end": 10.84,
+"line": 5
 },
 {
 "text": "遊",
-"start": 13.92,
-"end": 14.1,
-"line": 6
+"start": 10.84,
+"end": 11.03,
+"line": 5
 },
 {
 "text": "戲",
-"start": 14.1,
-"end": 14.28,
+"start": 11.03,
+"end": 11.22,
+"line": 5
+},
+{
+"text": "我",
+"start": 11.42,
+"end": 11.72,
 "line": 6
 },
 {
-"text": "我",
-"start": 14.76,
-"end": 14.92,
-"line": 7
-},
-{
 "text": "做",
-"start": 14.92,
-"end": 15.14,
-"line": 7
+"start": 11.72,
+"end": 11.94,
+"line": 6
 },
 {
 "text": "了",
-"start": 15.14,
-"end": 15.28,
-"line": 7
+"start": 11.94,
+"end": 12.08,
+"line": 6
 },
 {
 "text": "一",
-"start": 15.28,
-"end": 15.38,
-"line": 7
+"start": 12.08,
+"end": 12.16,
+"line": 6
 },
 {
 "text": "個",
-"start": 15.38,
-"end": 15.48,
-"line": 7
+"start": 12.16,
+"end": 12.24,
+"line": 6
 },
 {
 "text": "網",
-"start": 15.48,
-"end": 15.72,
-"line": 7
+"start": 12.24,
+"end": 12.5,
+"line": 6
 },
 {
 "text": "頁",
-"start": 15.72,
-"end": 15.88,
-"line": 7
+"start": 12.5,
+"end": 12.68,
+"line": 6
 },
 {
 "text": "任",
-"start": 15.88,
-"end": 16.06,
-"line": 7
+"start": 12.68,
+"end": 12.86,
+"line": 6
 },
 {
 "text": "務",
-"start": 16.06,
-"end": 16.34,
-"line": 7
+"start": 12.86,
+"end": 13.14,
+"line": 6
 },
 {
 "text": "一",
-"start": 16.6,
-"end": 16.71,
-"line": 8
+"start": 13.22,
+"end": 13.35,
+"line": 7
 },
 {
 "text": "個",
-"start": 16.71,
-"end": 16.82,
-"line": 8
+"start": 13.35,
+"end": 13.48,
+"line": 7
 },
 {
 "text": "任",
-"start": 16.82,
-"end": 17.06,
-"line": 8
+"start": 13.48,
+"end": 13.72,
+"line": 7
 },
 {
 "text": "務",
-"start": 17.06,
-"end": 17.32,
-"line": 8
+"start": 13.72,
+"end": 13.98,
+"line": 7
 },
 {
 "text": "倒",
-"start": 17.32,
-"end": 17.56,
-"line": 8
+"start": 13.98,
+"end": 14.22,
+"line": 7
 },
 {
 "text": "數",
-"start": 17.56,
-"end": 17.82,
-"line": 8
+"start": 14.22,
+"end": 14.48,
+"line": 7
 },
 {
 "text": "1",
-"start": 17.82,
-"end": 18.01,
-"line": 8
+"start": 14.48,
+"end": 14.67,
+"line": 7
 },
 {
 "text": "5",
-"start": 18.01,
-"end": 18.2,
-"line": 8
+"start": 14.67,
+"end": 14.86,
+"line": 7
 },
 {
 "text": "分",
-"start": 18.2,
-"end": 18.4,
-"line": 8
+"start": 14.86,
+"end": 15.06,
+"line": 7
 },
 {
 "text": "鐘",
-"start": 18.4,
-"end": 18.6,
-"line": 8
+"start": 15.06,
+"end": 15.26,
+"line": 7
 },
 {
 "text": "準",
-"start": 19.06,
-"end": 19.22,
-"line": 9
+"start": 15.5,
+"end": 15.74,
+"line": 8
 },
 {
 "text": "時",
-"start": 19.22,
-"end": 19.46,
-"line": 9
+"start": 15.74,
+"end": 15.96,
+"line": 8
 },
 {
 "text": "洗",
-"start": 19.46,
-"end": 19.7,
-"line": 9
+"start": 15.96,
+"end": 16.22,
+"line": 8
 },
 {
 "text": "完",
-"start": 19.7,
-"end": 19.9,
-"line": 9
+"start": 16.22,
+"end": 16.44,
+"line": 8
 },
 {
 "text": "拿",
-"start": 19.9,
-"end": 20.16,
-"line": 9
+"start": 16.44,
+"end": 16.68,
+"line": 8
 },
 {
 "text": "三",
-"start": 20.16,
-"end": 20.4,
-"line": 9
+"start": 16.68,
+"end": 16.94,
+"line": 8
 },
 {
 "text": "顆",
-"start": 20.4,
-"end": 20.6,
-"line": 9
+"start": 16.94,
+"end": 17.12,
+"line": 8
 },
 {
 "text": "星",
-"start": 20.6,
-"end": 20.84,
+"start": 17.12,
+"end": 17.38,
+"line": 8
+},
+{
+"text": "泡",
+"start": 17.62,
+"end": 17.88,
 "line": 9
 },
 {
 "text": "泡",
-"start": 21.16,
-"end": 21.48,
-"line": 10
-},
-{
-"text": "泡",
-"start": 21.48,
-"end": 21.64,
-"line": 10
+"start": 17.88,
+"end": 18.04,
+"line": 9
 },
 {
 "text": "飛",
-"start": 21.64,
-"end": 21.82,
-"line": 10
+"start": 18.04,
+"end": 18.22,
+"line": 9
 },
 {
 "text": "出",
-"start": 21.82,
-"end": 21.96,
-"line": 10
+"start": 18.22,
+"end": 18.37,
+"line": 9
 },
 {
 "text": "來",
-"start": 21.96,
-"end": 22.1,
-"line": 10
+"start": 18.37,
+"end": 18.52,
+"line": 9
 },
 {
 "text": "她",
-"start": 22.1,
-"end": 22.36,
-"line": 10
+"start": 18.66,
+"end": 18.78,
+"line": 9
 },
 {
 "text": "笑",
-"start": 22.36,
-"end": 22.66,
-"line": 10
+"start": 18.78,
+"end": 19.06,
+"line": 9
 },
 {
 "text": "得",
-"start": 22.66,
-"end": 22.76,
-"line": 10
+"start": 19.06,
+"end": 19.18,
+"line": 9
 },
 {
 "text": "超",
-"start": 22.76,
-"end": 22.96,
-"line": 10
+"start": 19.18,
+"end": 19.38,
+"line": 9
 },
 {
 "text": "開",
-"start": 22.96,
-"end": 23.15,
-"line": 10
+"start": 19.38,
+"end": 19.57,
+"line": 9
 },
 {
 "text": "心",
-"start": 23.15,
-"end": 23.34,
-"line": 10
-},
-{
-"text": "還",
-"start": 24.02,
-"end": 24.16,
-"line": 11
-},
-{
-"text": "一",
-"start": 24.16,
-"end": 24.25,
-"line": 11
-},
-{
-"text": "直",
-"start": 24.25,
-"end": 24.34,
-"line": 11
-},
-{
-"text": "問",
-"start": 24.34,
-"end": 24.52,
-"line": 11
-},
-{
-"text": "我",
-"start": 24.52,
-"end": 24.7,
-"line": 11
-},
-{
-"text": "還",
-"start": 24.7,
-"end": 24.88,
-"line": 11
-},
-{
-"text": "剩",
-"start": 24.88,
-"end": 25.12,
-"line": 11
-},
-{
-"text": "幾",
-"start": 25.12,
-"end": 25.28,
-"line": 11
-},
-{
-"text": "分",
-"start": 25.28,
-"end": 25.44,
-"line": 11
-},
-{
-"text": "鐘",
-"start": 25.44,
-"end": 25.6,
-"line": 11
+"start": 19.57,
+"end": 19.76,
+"line": 9
 },
 {
 "text": "衝",
-"start": 26.06,
-"end": 26.26,
-"line": 12
+"start": 20.26,
+"end": 20.48,
+"line": 10
 },
 {
 "text": "出",
-"start": 26.26,
-"end": 26.37,
-"line": 12
+"start": 20.48,
+"end": 20.59,
+"line": 10
 },
 {
 "text": "來",
-"start": 26.37,
-"end": 26.48,
-"line": 12
+"start": 20.59,
+"end": 20.7,
+"line": 10
 },
 {
 "text": "之",
-"start": 26.48,
-"end": 26.64,
-"line": 12
+"start": 20.7,
+"end": 20.87,
+"line": 10
 },
 {
 "text": "後",
-"start": 26.64,
-"end": 26.8,
-"line": 12
+"start": 20.87,
+"end": 21.04,
+"line": 10
 },
 {
 "text": "說",
-"start": 26.8,
-"end": 27.18,
-"line": 12
+"start": 21.18,
+"end": 21.42,
+"line": 10
 },
 {
 "text": "我",
-"start": 27.18,
-"end": 27.46,
-"line": 12
+"start": 21.42,
+"end": 21.68,
+"line": 10
 },
 {
 "text": "完",
-"start": 27.46,
-"end": 27.6,
-"line": 12
+"start": 21.68,
+"end": 21.83,
+"line": 10
 },
 {
 "text": "成",
-"start": 27.6,
-"end": 27.74,
+"start": 21.83,
+"end": 21.98,
+"line": 10
+},
+{
+"text": "了",
+"start": 21.98,
+"end": 22.22,
+"line": 10
+},
+{
+"text": "才",
+"start": 22.36,
+"end": 22.56,
+"line": 11
+},
+{
+"text": "發",
+"start": 22.56,
+"end": 22.73,
+"line": 11
+},
+{
+"text": "現",
+"start": 22.73,
+"end": 22.9,
+"line": 11
+},
+{
+"text": "她",
+"start": 22.9,
+"end": 23.08,
+"line": 11
+},
+{
+"text": "不",
+"start": 23.08,
+"end": 23.21,
+"line": 11
+},
+{
+"text": "是",
+"start": 23.21,
+"end": 23.34,
+"line": 11
+},
+{
+"text": "不",
+"start": 23.34,
+"end": 23.58,
+"line": 11
+},
+{
+"text": "想",
+"start": 23.58,
+"end": 23.74,
+"line": 11
+},
+{
+"text": "洗",
+"start": 23.74,
+"end": 23.94,
+"line": 11
+},
+{
+"text": "澡",
+"start": 23.94,
+"end": 24.3,
+"line": 11
+},
+{
+"text": "是",
+"start": 24.38,
+"end": 24.68,
+"line": 12
+},
+{
+"text": "洗",
+"start": 24.68,
+"end": 24.88,
+"line": 12
+},
+{
+"text": "澡",
+"start": 24.88,
+"end": 25.14,
+"line": 12
+},
+{
+"text": "太",
+"start": 25.14,
+"end": 25.3,
+"line": 12
+},
+{
+"text": "無",
+"start": 25.3,
+"end": 25.44,
+"line": 12
+},
+{
+"text": "聊",
+"start": 25.44,
+"end": 25.66,
 "line": 12
 },
 {
 "text": "了",
-"start": 27.74,
-"end": 28.0,
+"start": 25.66,
+"end": 25.84,
 "line": 12
 },
 {
-"text": "才",
-"start": 28.42,
-"end": 28.54,
+"text": "與",
+"start": 25.98,
+"end": 26.2,
 "line": 13
 },
 {
-"text": "發",
-"start": 28.54,
-"end": 28.68,
+"text": "其",
+"start": 26.2,
+"end": 26.52,
 "line": 13
 },
 {
-"text": "現",
-"start": 28.68,
-"end": 28.82,
+"text": "一",
+"start": 26.52,
+"end": 26.63,
+"line": 13
+},
+{
+"text": "直",
+"start": 26.63,
+"end": 26.74,
+"line": 13
+},
+{
+"text": "催",
+"start": 26.74,
+"end": 27.12,
+"line": 13
+},
+{
+"text": "促",
+"start": 27.12,
+"end": 27.3,
 "line": 13
 },
 {
 "text": "她",
-"start": 28.82,
-"end": 29.02,
+"start": 27.3,
+"end": 27.44,
 "line": 13
 },
 {
 "text": "不",
-"start": 29.02,
-"end": 29.14,
+"start": 27.52,
+"end": 27.66,
 "line": 13
 },
 {
-"text": "是",
-"start": 29.14,
-"end": 29.26,
+"text": "如",
+"start": 27.66,
+"end": 27.82,
 "line": 13
 },
 {
-"text": "不",
-"start": 29.26,
-"end": 29.48,
+"text": "讓",
+"start": 27.82,
+"end": 27.96,
+"line": 13
+},
+{
+"text": "它",
+"start": 27.96,
+"end": 28.06,
+"line": 13
+},
+{
+"text": "變",
+"start": 28.06,
+"end": 28.26,
+"line": 13
+},
+{
+"text": "好",
+"start": 28.26,
+"end": 28.44,
+"line": 13
+},
+{
+"text": "玩",
+"start": 28.44,
+"end": 28.64,
 "line": 13
 },
 {
 "text": "想",
-"start": 29.48,
+"start": 28.64,
+"end": 29.1,
+"line": 14
+},
+{
+"text": "讓",
+"start": 29.1,
+"end": 29.38,
+"line": 14
+},
+{
+"text": "你",
+"start": 29.38,
+"end": 29.56,
+"line": 14
+},
+{
+"text": "家",
+"start": 29.56,
 "end": 29.66,
-"line": 13
+"line": 14
 },
 {
-"text": "洗",
+"text": "孩",
 "start": 29.66,
-"end": 29.86,
-"line": 13
+"end": 29.8,
+"line": 14
 },
 {
-"text": "澡",
-"start": 29.86,
-"end": 30.22,
-"line": 13
+"text": "子",
+"start": 29.8,
+"end": 29.94,
+"line": 14
 },
 {
-"text": "是",
-"start": 30.6,
+"text": "也",
+"start": 29.94,
+"end": 30.2,
+"line": 14
+},
+{
+"text": "搶",
+"start": 30.2,
+"end": 30.42,
+"line": 14
+},
+{
+"text": "著",
+"start": 30.42,
+"end": 30.56,
+"line": 14
+},
+{
+"text": "去",
+"start": 30.56,
 "end": 30.72,
 "line": 14
 },
@@ -726,255 +774,75 @@
 "line": 14
 },
 {
-"text": "太",
+"text": "嗎",
 "start": 31.2,
-"end": 31.34,
+"end": 31.32,
 "line": 14
 },
 {
-"text": "無",
-"start": 31.34,
-"end": 31.48,
-"line": 14
-},
-{
-"text": "聊",
-"start": 31.48,
-"end": 31.72,
-"line": 14
-},
-{
-"text": "了",
-"start": 31.72,
-"end": 31.9,
-"line": 14
-},
-{
-"text": "與",
-"start": 32.28,
-"end": 32.38,
+"text": "我",
+"start": 32.2,
+"end": 32.32,
 "line": 15
 },
 {
-"text": "其",
-"start": 32.38,
-"end": 32.68,
+"text": "把",
+"start": 32.32,
+"end": 32.48,
 "line": 15
 },
 {
-"text": "一",
-"start": 32.68,
-"end": 32.8,
+"text": "這",
+"start": 32.48,
+"end": 32.59,
 "line": 15
 },
 {
-"text": "直",
-"start": 32.8,
-"end": 32.92,
+"text": "個",
+"start": 32.59,
+"end": 32.7,
 "line": 15
 },
 {
-"text": "催",
-"start": 32.92,
+"text": "任",
+"start": 32.7,
+"end": 32.94,
+"line": 15
+},
+{
+"text": "務",
+"start": 32.94,
+"end": 33.14,
+"line": 15
+},
+{
+"text": "遊",
+"start": 33.14,
+"end": 33.22,
+"line": 15
+},
+{
+"text": "戲",
+"start": 33.22,
 "end": 33.3,
 "line": 15
 },
 {
-"text": "促",
-"start": 33.3,
-"end": 33.5,
-"line": 15
-},
-{
-"text": "她",
-"start": 33.5,
-"end": 33.62,
-"line": 15
-},
-{
-"text": "不",
-"start": 33.62,
-"end": 33.84,
-"line": 15
-},
-{
-"text": "如",
-"start": 33.84,
-"end": 34.0,
-"line": 15
-},
-{
-"text": "讓",
-"start": 34.0,
-"end": 34.14,
-"line": 15
-},
-{
-"text": "它",
-"start": 34.14,
-"end": 34.24,
-"line": 15
-},
-{
-"text": "變",
-"start": 34.24,
-"end": 34.44,
-"line": 15
-},
-{
-"text": "好",
-"start": 34.44,
-"end": 34.6,
-"line": 15
-},
-{
-"text": "玩",
-"start": 34.6,
-"end": 34.8,
-"line": 15
-},
-{
-"text": "想",
-"start": 35.26,
-"end": 35.4,
-"line": 16
-},
-{
-"text": "讓",
-"start": 35.4,
-"end": 35.66,
-"line": 16
-},
-{
-"text": "你",
-"start": 35.66,
-"end": 35.84,
-"line": 16
-},
-{
-"text": "家",
-"start": 35.84,
-"end": 35.96,
-"line": 16
-},
-{
-"text": "孩",
-"start": 35.96,
-"end": 36.11,
-"line": 16
-},
-{
-"text": "子",
-"start": 36.11,
-"end": 36.26,
-"line": 16
-},
-{
-"text": "也",
-"start": 36.26,
-"end": 36.52,
-"line": 16
-},
-{
-"text": "搶",
-"start": 36.52,
-"end": 36.72,
-"line": 16
-},
-{
-"text": "著",
-"start": 36.72,
-"end": 36.82,
-"line": 16
-},
-{
-"text": "去",
-"start": 36.82,
-"end": 37.0,
-"line": 16
-},
-{
-"text": "洗",
-"start": 37.0,
-"end": 37.2,
-"line": 16
-},
-{
-"text": "澡",
-"start": 37.2,
-"end": 37.5,
-"line": 16
-},
-{
-"text": "嗎",
-"start": 37.5,
-"end": 37.62,
-"line": 16
-},
-{
-"text": "我",
-"start": 38.6,
-"end": 38.76,
-"line": 17
-},
-{
-"text": "把",
-"start": 38.76,
-"end": 38.9,
-"line": 17
-},
-{
-"text": "這",
-"start": 38.9,
-"end": 39.02,
-"line": 17
-},
-{
-"text": "個",
-"start": 39.02,
-"end": 39.14,
-"line": 17
-},
-{
-"text": "任",
-"start": 39.14,
-"end": 39.38,
-"line": 17
-},
-{
-"text": "務",
-"start": 39.38,
-"end": 39.54,
-"line": 17
-},
-{
-"text": "遊",
-"start": 39.54,
-"end": 39.63,
-"line": 17
-},
-{
-"text": "戲",
-"start": 39.63,
-"end": 39.72,
-"line": 17
-},
-{
 "text": "傳",
-"start": 39.72,
-"end": 40.12,
-"line": 17
+"start": 33.3,
+"end": 33.68,
+"line": 15
 },
 {
 "text": "給",
-"start": 40.12,
-"end": 40.38,
-"line": 17
+"start": 33.68,
+"end": 33.92,
+"line": 15
 },
 {
 "text": "你",
-"start": 40.38,
-"end": 40.62,
-"line": 17
+"start": 33.92,
+"end": 34.2,
+"line": 15
 }
 ]
