@@ -1,0 +1,268 @@
+<!doctype html>
+<html lang="zh-Hant" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="vendor/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Noto Sans TC"; font-weight: 400; src: url("fonts/NotoSansTC-Regular.otf"); }
+      @font-face { font-family: "Noto Sans TC"; font-weight: 700; src: url("fonts/NotoSansTC-Bold.otf"); }
+      @font-face { font-family: "Noto Sans TC"; font-weight: 900; src: url("fonts/NotoSansTC-Black.otf"); }
+      @font-face { font-family: "Noto Color Emoji"; src: url("fonts/NotoColorEmoji.ttf"); }
+
+      /* 品牌配色 brands/banana/brand.md（淺色底：色塊上用深色字） */
+      :root {
+        --bg: #fff6e5; --ink: #3b2f2a; --hi: #3b2f2a; --muted: #8a7b70;
+        --r1: #e8664a; --r2: #f2a93b; --r3: #f5c518; --r4: #8fb9a8;
+        --soft: rgba(59, 47, 42, 0.08); --white: #ffffff;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+      body { font-family: "Noto Sans TC", "Noto Color Emoji", sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+      #root { position: relative; width: 1080px; height: 1920px; background: var(--bg); overflow: hidden; }
+      .scene { position: absolute; inset: 0; }
+      .abs { position: absolute; }
+      .emo { font-family: "Noto Color Emoji", sans-serif; line-height: 1; }
+
+      .title { left: 65px; top: 200px; font-size: 108px; font-weight: 900; letter-spacing: 0.02em; line-height: 1.2; }
+      .pill {
+        display: inline-flex; align-items: center; gap: 12px; white-space: nowrap;
+        background: var(--hi); color: var(--bg); border-radius: 999px;
+        padding: 13px 37px; font-size: 44px; font-weight: 900; line-height: 1.2;
+      }
+      .badge {
+        width: 86px; height: 86px; border-radius: 50%; background: var(--hi); color: var(--bg);
+        display: grid; place-items: center; font-size: 64px; font-weight: 900; line-height: 1;
+      }
+      .card {
+        background: var(--white); border-radius: 36px; box-shadow: 0 10px 30px rgba(59, 47, 42, 0.12);
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center;
+      }
+      .footnote { left: 76px; right: 76px; text-align: center; font-size: 37px; font-weight: 700; color: var(--muted); line-height: 1.4; }
+      .arrow { font-size: 70px; font-weight: 900; color: var(--muted); }
+
+      .row {
+        left: 65px; width: 950px; height: 210px; border-radius: 32px; background: var(--soft);
+        display: flex; align-items: center; color: var(--ink);
+      }
+      .row .lab { width: 300px; padding-left: 48px; flex: none; }
+      .row b { display: block; font-size: 96px; font-weight: 900; line-height: 1.05; }
+      .row i { display: block; font-style: normal; font-size: 40px; font-weight: 700; margin-top: 6px; }
+      .chip {
+        width: 260px; height: 170px; border-radius: 27px; background: var(--white); color: var(--ink);
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 10px;
+        font-size: 38px; font-weight: 900; box-shadow: 0 6px 18px rgba(59, 47, 42, 0.12);
+      }
+      .chip .emo { font-size: 76px; }
+      .ring { position: absolute; inset: -17px; border: 10px solid var(--hi); border-radius: 50px; }
+
+      #captions { position: absolute; left: 76px; right: 76px; top: 1375px; height: 205px; }
+      #captions p {
+        position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center;
+        text-align: center; font-size: 69px; font-weight: 900; line-height: 1.35; text-wrap: balance; opacity: 0;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="34.74" data-width="1080" data-height="1920">
+
+      <audio id="voice" src="silent.m4a" data-start="0" data-duration="34.74" data-track-index="9" data-volume="1"></audio>
+
+      <!-- S1：標題（0–3.13） -->
+      <section id="g1" class="clip scene" data-start="0" data-duration="3.13" data-track-index="1">
+        <div class="abs emo" style="left:0;right:0;top:330px;text-align:center;font-size:170px">🇯🇵✈️</div>
+        <h1 class="abs" style="left:65px;right:65px;top:580px;text-align:center;font-size:150px;font-weight:900;line-height:1.2">11月起<br />退稅變了</h1>
+        <div id="s1-pill" class="abs" style="left:0;right:0;top:1000px;text-align:center"><span class="pill" style="background:var(--r3);color:var(--ink);font-size:52px">2026/11/1 新制</span></div>
+      </section>
+
+      <!-- S2：現在的退稅（3.13–6.08） -->
+      <section id="g2" class="clip scene" data-start="3.13" data-duration="2.95" data-track-index="1">
+        <h1 id="s2-title" class="abs title">現在的退稅</h1>
+        <div id="s2-a" class="abs card" style="left:45px;top:560px;width:270px;height:330px">
+          <span class="emo" style="font-size:120px">💳</span><span style="font-size:48px;font-weight:900">先付含稅</span>
+        </div>
+        <div id="s2-x1" class="abs arrow" style="left:318px;top:680px">→</div>
+        <div id="s2-b" class="abs card" style="left:405px;top:560px;width:270px;height:330px">
+          <span class="emo" style="font-size:120px">✈️</span><span style="font-size:48px;font-weight:900">出國</span>
+        </div>
+        <div id="s2-x2" class="abs arrow" style="left:678px;top:680px">→</div>
+        <div id="s2-c" class="abs card" style="left:765px;top:560px;width:270px;height:330px;background:var(--r3)">
+          <span class="emo" style="font-size:120px">💴</span><span style="font-size:48px;font-weight:900">才退</span>
+          <div id="s2-ring" class="ring"></div>
+        </div>
+      </section>
+
+      <!-- S3：過場（6.08–9.04） -->
+      <section id="g3" class="clip scene" data-start="6.08" data-duration="2.96" data-track-index="1">
+        <div id="s3-emo" class="abs emo" style="left:0;right:0;top:560px;text-align:center;font-size:240px">🏢</div>
+        <div id="s3-pill" class="abs" style="left:0;right:0;top:880px;text-align:center"><span class="pill" style="font-size:52px">關西機場 第一航廈</span></div>
+      </section>
+
+      <!-- S4：第一步 4樓（9.04–14.49） -->
+      <section id="g4" class="clip scene" data-start="9.04" data-duration="5.45" data-track-index="1">
+        <h1 id="s4-title" class="abs title">① 4樓</h1>
+        <div id="s4-f4" class="abs row" style="top:430px">
+          <div class="lab"><b>4F</b><i>出發大廳</i></div>
+          <div id="s4-chip" class="chip"><span class="emo">🛂</span>刷護照確認</div>
+        </div>
+        <div id="s4-f3" class="abs row" style="top:670px">
+          <div class="lab"><b>3F</b><i>出境後</i></div>
+        </div>
+        <div id="s4-warn" class="abs" style="left:0;right:0;top:960px;text-align:center"><span class="pill" style="background:var(--r1);color:var(--ink);font-size:64px;padding:20px 50px"><span class="emo">⚠️</span>托運行李前</span></div>
+      </section>
+
+      <!-- S5：第二步（14.49–16.75） -->
+      <section id="g5" class="clip scene" data-start="14.49" data-duration="2.26" data-track-index="1">
+        <h1 id="s5-title" class="abs title">②</h1>
+        <div id="s5-a" class="abs card" style="left:45px;top:600px;width:270px;height:300px"><span class="emo" style="font-size:110px">🧳</span><span style="font-size:50px;font-weight:900">托運</span></div>
+        <div class="abs arrow" style="left:318px;top:705px">→</div>
+        <div id="s5-b" class="abs card" style="left:405px;top:600px;width:270px;height:300px"><span class="emo" style="font-size:110px">🔍</span><span style="font-size:50px;font-weight:900">安檢</span></div>
+        <div class="abs arrow" style="left:678px;top:705px">→</div>
+        <div id="s5-c" class="abs card" style="left:765px;top:600px;width:270px;height:300px"><span class="emo" style="font-size:110px">🛂</span><span style="font-size:50px;font-weight:900">出境</span></div>
+      </section>
+
+      <!-- S6：第三步 3樓（16.75–21.84） -->
+      <section id="g6" class="clip scene" data-start="16.75" data-duration="5.09" data-track-index="1">
+        <h1 id="s6-title" class="abs title">③ 3樓</h1>
+        <div class="abs row" style="top:430px;opacity:0.55">
+          <div class="lab"><b>4F</b><i>出發大廳</i></div>
+        </div>
+        <div id="s6-f3" class="abs row" style="top:670px">
+          <div class="lab"><b>3F</b><i id="s6-after">出境後</i></div>
+          <div id="s6-chip" class="chip"><span class="emo">🏧</span>退稅機</div>
+        </div>
+        <div id="s6-cash" class="abs card" style="left:240px;top:950px;width:600px;height:300px;flex-direction:row;gap:30px;background:var(--r3)">
+          <span class="emo" style="font-size:130px">💴</span><span style="font-size:76px;font-weight:900">日圓現金</span>
+          <div id="s6-ring" class="ring"></div>
+        </div>
+      </section>
+
+      <!-- S7：90 天（21.84–25.50） -->
+      <section id="g7" class="clip scene" data-start="21.84" data-duration="3.66" data-track-index="1">
+        <h1 id="s7-title" class="abs title"><span class="emo">⏰</span> 期限</h1>
+        <div id="s7-num" class="abs" style="left:190px;top:520px;width:700px;height:400px;border-radius:48px;background:var(--r3);display:flex;align-items:center;justify-content:center;gap:20px">
+          <b style="font-size:230px;font-weight:900;line-height:1">90</b><span style="font-size:110px;font-weight:900">天</span>
+        </div>
+        <div id="s7-sub" class="abs" style="left:65px;right:65px;top:990px;text-align:center;font-size:64px;font-weight:900">購買後 帶出境</div>
+      </section>
+
+      <!-- S8：信用卡／現金（25.50–30.25） -->
+      <section id="g8" class="clip scene" data-start="25.5" data-duration="4.75" data-track-index="1">
+        <div id="s8-a" class="abs card" style="left:120px;top:480px;width:380px;height:360px"><span class="emo" style="font-size:140px">💳</span><span style="font-size:58px;font-weight:900">信用卡</span></div>
+        <div id="s8-b" class="abs card" style="left:580px;top:480px;width:380px;height:360px"><span class="emo" style="font-size:140px">💴</span><span style="font-size:58px;font-weight:900">現金</span>
+          <div id="s8-q" class="abs badge" style="right:-30px;top:-40px">?</div>
+        </div>
+        <div id="s8-ask" class="abs" style="left:0;right:0;top:960px;text-align:center"><span class="pill" style="font-size:60px;padding:20px 50px"><span class="emo">🙋‍♀️</span>結帳先問店員</span></div>
+      </section>
+
+      <!-- S9：手續費＋出處（30.25–34.74） -->
+      <section id="g9" class="clip scene" data-start="30.25" data-duration="4.49" data-track-index="1">
+        <div id="s9-card" class="abs card" style="left:290px;top:480px;width:500px;height:380px">
+          <span class="emo" style="font-size:150px">💴</span>
+          <span class="pill" style="background:var(--r1);color:var(--ink);font-size:56px">扣手續費</span>
+        </div>
+        <div id="s9-note" class="abs" style="left:0;right:0;top:940px;text-align:center;font-size:56px;font-weight:900">金額以現場公告為準</div>
+        <div id="s9-fn" class="abs footnote" style="top:1180px">資料：關西機場、日本經濟新聞（2026）<br />以官方最新公告為準</div>
+      </section>
+
+      <div id="captions" class="clip" data-start="0" data-duration="34.74" data-track-index="5">
+        <!-- CAPTIONS:BEGIN -->
+        <p data-s="0.60" data-e="3.33">11月起，日本退稅變了</p>
+        <p data-s="3.33" data-e="6.28">結帳先付含稅，出國時才退</p>
+        <p data-s="6.28" data-e="9.24">關西機場領現金，三個步驟</p>
+        <p data-s="9.24" data-e="11.73">第一，到第一航廈4樓</p>
+        <p data-s="11.73" data-e="14.69">托運行李前，先刷護照確認</p>
+        <p data-s="14.69" data-e="16.95">第二，托運、安檢、出境</p>
+        <p data-s="16.95" data-e="20.14">第三，到3樓出境後的退稅機</p>
+        <p data-s="20.14" data-e="22.04">領日圓現金</p>
+        <p data-s="22.04" data-e="25.70">商品要在購買後90天內帶出境</p>
+        <p data-s="25.70" data-e="28.43">不是每家店都能退現金</p>
+        <p data-s="28.43" data-e="30.45">結帳時先問店員</p>
+        <p data-s="30.45" data-e="33.64">現金會扣手續費，以現場為準</p>
+        <!-- CAPTIONS:END -->
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const fadeUp = (s, t) => tl.fromTo(s, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, t);
+      const slideIn = (s, t) => tl.fromTo(s, { opacity: 0, x: -54 }, { opacity: 1, x: 0, duration: 0.45, ease: "power2.out" }, t);
+      const pop = (s, t) => tl.fromTo(s, { opacity: 0, y: -86, scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(2.2)" }, t);
+      const fadeIn = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "none" }, t);
+      const breathe = (s, t, end, scale = 1.025) => {
+        const n = Math.max(1, Math.floor((end - t) / 1.1));
+        tl.to(s, { scale, duration: 0.55, ease: "sine.inOut", yoyo: true, repeat: n * 2 - 1 }, t);
+      };
+      const toYellow = (s, t) => tl.to(s, { backgroundColor: "#f5c518", duration: 0.35, ease: "none" }, t);
+
+      // S1：標題第 0 格就在
+      pop("#s1-pill", 1.2);
+
+      // S2
+      fadeUp("#s2-title", 3.2);
+      gsap.set(["#s2-x1", "#s2-x2", "#s2-ring"], { opacity: 0 });
+      pop("#s2-a", 4.2);
+      fadeIn("#s2-x1", 4.6);
+      pop("#s2-b", 4.72);
+      fadeIn("#s2-x2", 5.1);
+      pop("#s2-c", 5.42);
+      fadeIn("#s2-ring", 5.75);
+
+      // S3
+      pop("#s3-emo", 6.2);
+      fadeUp("#s3-pill", 6.6);
+
+      // S4
+      fadeUp("#s4-title", 9.1);
+      slideIn("#s4-f4", 9.5);
+      slideIn("#s4-f3", 10.0);
+      toYellow("#s4-f4", 10.87);
+      gsap.set("#s4-chip", { opacity: 0 });
+      pop("#s4-warn", 11.73);
+      breathe("#s4-warn", 12.2, 14.4, 1.04);
+      pop("#s4-chip", 13.36);
+
+      // S5
+      fadeUp("#s5-title", 14.55);
+      pop("#s5-a", 15.16);
+      pop("#s5-b", 15.62);
+      pop("#s5-c", 16.09);
+
+      // S6
+      fadeUp("#s6-title", 16.8);
+      toYellow("#s6-f3", 17.65);
+      gsap.set(["#s6-after", "#s6-chip", "#s6-ring"], { opacity: 0 });
+      fadeIn("#s6-after", 18.12);
+      pop("#s6-chip", 19.05);
+      pop("#s6-cash", 21.0);
+      fadeIn("#s6-ring", 21.3);
+
+      // S7
+      fadeUp("#s7-title", 21.9);
+      pop("#s7-num", 23.6);
+      fadeUp("#s7-sub", 24.1);
+
+      // S8
+      pop("#s8-a", 25.7);
+      pop("#s8-b", 26.1);
+      gsap.set("#s8-q", { opacity: 0 });
+      pop("#s8-q", 27.56);
+      fadeUp("#s8-ask", 28.1);
+
+      // S9
+      fadeIn("#s9-fn", 30.3);
+      pop("#s9-card", 31.3);
+      fadeUp("#s9-note", 32.05);
+
+      // 字幕
+      document.querySelectorAll("#captions p").forEach((p) => {
+        tl.set(p, { opacity: 1 }, +p.dataset.s);
+        tl.set(p, { opacity: 0 }, +p.dataset.e);
+      });
+
+      tl.set({}, {}, 34.74);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
