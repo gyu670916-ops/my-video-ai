@@ -1,6 +1,7 @@
 #!/usr/bin/env python3
 """把使用者的實拍片段與照片剪成一支 1080x1920、30fps、無聲的背景影片（inputs/bg.mp4）。
-用法：python3 build-bg.py <素材資料夾>
+用法：python3 build-bg.py <素材資料夾> <yunet.onnx>
+路人臉部馬賽克：MOSAIC 列出的片段會跑 mosaic.py（YuNet 臉部偵測模型，從 opencv_zoo 下載）。
 素材檔名用原始檔名的結尾比對（例如 IMG_7894.mov、IMG_6330.jpeg 的上傳檔）。"""
 import subprocess, sys, json, glob, os
 from pathlib import Path
@@ -19,7 +20,7 @@ def find(key):
 # (素材, 起點秒, 使用秒數, 輸出秒數) ；照片：('photo', 檔, 輸出秒數, 動作)
 PLAN = [
     ("v", "IMG_7894", 0.0, 2.2667, 2.45),
-    ("v", "11302026175634402", 0.9, 2.74, 2.74),
+    ("v", "11302026182856376", 0.8, 2.74, 2.74),   # 改用城堡投影（村莊人潮太多，馬賽克效果差）
     ("v", "IMG_7867", 0.0, 1.58, 2.97),
     ("v", "IMG_7870", 0.0, 1.33, 2.08),
     ("v", "IMG_7995", 0.0, 2.16, 2.97),
@@ -30,10 +31,21 @@ PLAN = [
     ("v", "IMG_8035", 1.0, 1.00, 1.00),
     ("v", "IMG_8050", 0.3, 1.50, 1.50),
     ("p", "817962b1-image", 1.47, "zoom"),     # PIER 41
-    ("v", "11302026182856376", 4.5, 2.30, 2.30),
+    ("v", "11302026182856376", 5.3, 2.30, 2.30),
     ("v", "IMG_1277", 0.0, 3.41, 3.41),
     ("v", "11302026180431622", 0.0, 3.78, 4.37),
 ]
+
+MODEL = sys.argv[2]
+# 片段編號 → mosaic.py 參數（使用者本人用 --keep 保留不打）
+MOSAIC = {
+    0: [],
+    2: [],
+    7: ["--ymin", "1150", "--maxsize", "60"],
+    8: [],
+    13: ["--keep", "0,300,560,1000"],
+    14: [],
+}
 
 def is_hdr(p):
     r = subprocess.run(["ffprobe", "-v", "error", "-select_streams", "v:0", "-show_entries",
@@ -47,7 +59,8 @@ ENC = ["-an", "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", 
 
 segs = []
 for i, item in enumerate(PLAN):
-    out = TMP / f"s{i:02d}.mp4"
+    final_seg = TMP / f"s{i:02d}.mp4"
+    out = TMP / f"s{i:02d}_raw.mp4"
     if item[0] == "v":
         _, key, ss, use, dur = item
         src = find(key)
@@ -74,7 +87,11 @@ for i, item in enumerate(PLAN):
             cmd = ["ffmpeg", "-v", "error", "-y", "-loop", "1", "-i", str(src), "-vf", vf,
                    "-frames:v", str(n)] + ENC + [str(out)]
     subprocess.run(cmd, check=True)
-    segs.append(out)
+    if i in MOSAIC:
+        subprocess.run([sys.executable, str(Path(__file__).parent / "mosaic.py"), MODEL, str(out), str(final_seg)] + MOSAIC[i], check=True)
+    else:
+        out.replace(final_seg)
+    segs.append(final_seg)
     print(f"s{i:02d} ok", key)
 
 lst = TMP / "list.txt"
