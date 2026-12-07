@@ -41,3 +41,7 @@ projects/*/storyboard/qa-sheet.jpg
 projects/*/storyboard/qa-final-facebox.jpg
 projects/*/composition-overlay/
 projects/*/composition-captions/
+
+# 實拍專案：剪好的片段暫存、含本人畫面的截圖
+projects/*/inputs/_seg/
+projects/*/storyboard/qa/
