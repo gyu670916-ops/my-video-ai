@@ -108,7 +108,9 @@
           <div id="s4-chip" class="chip"><span class="emo">🛂</span>刷護照確認</div>
         </div>
         <div id="s4-photo" class="abs" style="left:127px;top:610px;width:826px;height:630px">
-          <img class="abs photo" src="assets/kix-4f.jpg" style="left:0;top:0;width:826px;height:630px" />
+          <div class="abs" style="inset:0;border-radius:36px;overflow:hidden;box-shadow:0 10px 30px rgba(59,47,42,0.18)">
+            <img id="s4-img" class="abs" src="assets/kix-4f.jpg" style="left:0;top:0;width:826px;height:630px;object-fit:cover;transform-origin:47% 6%" />
+          </div>
           <span class="abs tag" style="left:24px;top:24px">📷 4樓 退稅確認機</span>
         </div>
         <div id="s4-warn" class="abs" data-layout-allow-overlap style="left:0;right:0;top:1180px;text-align:center"><span class="pill" style="background:var(--r1);color:var(--ink);font-size:64px;padding:20px 50px"><span class="emo">⚠️</span>托運行李前</span></div>
@@ -223,6 +225,8 @@
       pop("#s4-warn", 13.11);
       breathe("#s4-warn", 14.19, 16.44, 1.04);
       pop("#s4-chip", 15.45);
+      // 講到「刷護照」：照片放大到退稅確認機
+      tl.to("#s4-img", { scale: 1.9, duration: 0.8, ease: "power2.inOut" }, 14.9);
 
       // S5
       fadeUp("#s5-title", 16.73);
