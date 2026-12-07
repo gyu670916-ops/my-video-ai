@@ -1,662 +1,560 @@
 [
 {
 "text": "演",
-"start": 0.6,
-"end": 0.85,
+"start": 0.0,
+"end": 0.36,
 "line": 1
 },
 {
 "text": "唱",
-"start": 0.85,
-"end": 1.1,
+"start": 0.36,
+"end": 0.68,
 "line": 1
 },
 {
 "text": "會",
-"start": 1.1,
-"end": 1.35,
+"start": 0.68,
+"end": 0.92,
 "line": 1
 },
 {
 "text": "散",
-"start": 1.35,
-"end": 1.6,
+"start": 0.92,
+"end": 1.16,
 "line": 1
 },
 {
 "text": "場",
-"start": 1.6,
-"end": 1.85,
+"start": 1.16,
+"end": 1.4,
 "line": 1
 },
 {
 "text": "叫",
-"start": 1.85,
-"end": 2.1,
+"start": 1.4,
+"end": 1.58,
 "line": 1
 },
 {
 "text": "不",
-"start": 2.1,
-"end": 2.35,
+"start": 1.58,
+"end": 1.7,
 "line": 1
 },
 {
 "text": "到",
-"start": 2.35,
-"end": 2.6,
+"start": 1.7,
+"end": 1.82,
 "line": 1
 },
 {
 "text": "車",
-"start": 2.6,
-"end": 2.85,
+"start": 1.82,
+"end": 2.14,
 "line": 1
 },
 {
 "text": "這",
-"start": 3.25,
-"end": 3.5,
+"start": 2.14,
+"end": 2.96,
 "line": 2
 },
 {
 "text": "次",
-"start": 3.5,
-"end": 3.75,
+"start": 2.96,
+"end": 3.28,
 "line": 2
 },
 {
 "text": "京",
-"start": 3.75,
-"end": 4.0,
+"start": 3.28,
+"end": 3.48,
 "line": 2
 },
 {
 "text": "瓷",
-"start": 4.0,
-"end": 4.25,
+"start": 3.48,
+"end": 3.68,
 "line": 2
 },
 {
 "text": "巨",
-"start": 4.25,
-"end": 4.5,
+"start": 3.68,
+"end": 3.98,
 "line": 2
 },
 {
 "text": "蛋",
-"start": 4.5,
-"end": 4.75,
+"start": 3.98,
+"end": 4.08,
 "line": 2
 },
 {
 "text": "我",
-"start": 4.75,
-"end": 5.0,
+"start": 4.08,
+"end": 4.28,
 "line": 2
 },
 {
 "text": "來",
-"start": 5.0,
-"end": 5.25,
+"start": 4.28,
+"end": 4.46,
 "line": 2
 },
 {
 "text": "回",
-"start": 5.25,
-"end": 5.5,
+"start": 4.46,
+"end": 4.68,
 "line": 2
 },
 {
 "text": "都",
-"start": 5.5,
-"end": 5.75,
+"start": 4.68,
+"end": 4.82,
+"line": 2
+},
+{
+"text": "預",
+"start": 4.82,
+"end": 5.04,
 "line": 2
 },
 {
 "text": "約",
-"start": 5.75,
-"end": 6.0,
+"start": 5.04,
+"end": 5.28,
 "line": 2
 },
 {
 "text": "接",
-"start": 6.0,
-"end": 6.25,
+"start": 5.28,
+"end": 5.44,
 "line": 2
 },
 {
 "text": "送",
-"start": 6.25,
-"end": 6.5,
+"start": 5.44,
+"end": 5.72,
 "line": 2
 },
 {
 "text": "早",
-"start": 6.9,
-"end": 7.15,
+"start": 5.72,
+"end": 6.44,
 "line": 3
 },
 {
 "text": "上",
-"start": 7.15,
-"end": 7.4,
+"start": 6.44,
+"end": 6.74,
 "line": 3
 },
 {
 "text": "7",
-"start": 7.4,
-"end": 7.65,
+"start": 6.74,
+"end": 6.96,
 "line": 3
 },
 {
 "text": "4",
-"start": 7.65,
-"end": 7.9,
+"start": 7.22,
+"end": 7.38,
 "line": 3
 },
 {
 "text": "8",
-"start": 7.9,
-"end": 8.15,
+"start": 7.38,
+"end": 7.54,
 "line": 3
 },
 {
 "text": "司",
-"start": 8.15,
-"end": 8.4,
+"start": 7.82,
+"end": 8.28,
 "line": 3
 },
 {
 "text": "機",
-"start": 8.4,
-"end": 8.65,
+"start": 8.28,
+"end": 8.54,
 "line": 3
 },
 {
 "text": "已",
-"start": 8.65,
-"end": 8.9,
+"start": 8.54,
+"end": 8.66,
 "line": 3
 },
 {
-"text": "經",
-"start": 8.9,
-"end": 9.15,
+"text": "抵",
+"start": 8.66,
+"end": 8.88,
 "line": 3
 },
 {
-"text": "到",
-"start": 9.15,
-"end": 9.4,
+"text": "達",
+"start": 8.88,
+"end": 9.02,
 "line": 3
 },
 {
-"text": "飯",
-"start": 9.4,
-"end": 9.65,
+"text": "民",
+"start": 9.02,
+"end": 9.2,
 "line": 3
 },
 {
-"text": "店",
-"start": 9.65,
-"end": 9.9,
+"text": "宿",
+"start": 9.2,
+"end": 9.5,
 "line": 3
 },
 {
-"text": "後",
-"start": 10.3,
-"end": 10.55,
+"text": "周",
+"start": 12.0,
+"end": 12.44,
 "line": 4
 },
 {
-"text": "座",
-"start": 10.55,
-"end": 10.8,
+"text": "邊",
+"start": 12.44,
+"end": 12.7,
+"line": 4
+},
+{
+"text": "買",
+"start": 12.7,
+"end": 12.86,
 "line": 4
 },
 {
 "text": "超",
-"start": 10.8,
-"end": 11.05,
+"start": 12.86,
+"end": 13.2,
 "line": 4
 },
 {
-"text": "寬",
-"start": 11.05,
-"end": 11.3,
+"text": "多",
+"start": 13.2,
+"end": 13.48,
 "line": 4
 },
 {
-"text": "直",
-"start": 11.3,
-"end": 11.55,
+"text": "散",
+"start": 13.48,
+"end": 13.94,
 "line": 4
 },
 {
-"text": "接",
-"start": 11.55,
-"end": 11.8,
+"text": "場",
+"start": 13.94,
+"end": 14.4,
 "line": 4
 },
 {
-"text": "開",
-"start": 11.8,
-"end": 12.05,
+"text": "還",
+"start": 14.4,
+"end": 14.48,
+"line": 4
+},
+{
+"text": "要",
+"start": 14.48,
+"end": 14.62,
+"line": 4
+},
+{
+"text": "拖",
+"start": 14.62,
+"end": 14.82,
+"line": 4
+},
+{
+"text": "著",
+"start": 14.82,
+"end": 14.9,
 "line": 4
 },
 {
 "text": "去",
-"start": 12.05,
-"end": 12.3,
+"start": 14.9,
+"end": 15.08,
 "line": 4
 },
 {
-"text": "巨",
-"start": 12.3,
-"end": 12.55,
+"text": "擠",
+"start": 15.08,
+"end": 15.36,
 "line": 4
 },
 {
-"text": "蛋",
-"start": 12.55,
-"end": 12.8,
+"text": "地",
+"start": 15.36,
+"end": 15.54,
 "line": 4
 },
 {
-"text": "周",
-"start": 13.2,
-"end": 13.45,
+"text": "鐵",
+"start": 15.54,
+"end": 15.9,
+"line": 4
+},
+{
+"text": "超",
+"start": 15.9,
+"end": 16.32,
+"line": 4
+},
+{
+"text": "麻",
+"start": 16.32,
+"end": 16.72,
+"line": 4
+},
+{
+"text": "煩",
+"start": 16.72,
+"end": 17.14,
+"line": 4
+},
+{
+"text": "但",
+"start": 17.14,
+"end": 17.74,
 "line": 5
 },
 {
-"text": "邊",
-"start": 13.45,
-"end": 13.7,
+"text": "我",
+"start": 20.14,
+"end": 20.32,
 "line": 5
 },
 {
-"text": "買",
-"start": 13.7,
-"end": 13.95,
+"text": "不",
+"start": 20.32,
+"end": 20.44,
 "line": 5
 },
 {
-"text": "滿",
-"start": 13.95,
-"end": 14.2,
-"line": 5
-},
-{
-"text": "滿",
-"start": 14.2,
-"end": 14.45,
-"line": 5
-},
-{
-"text": "散",
-"start": 14.45,
-"end": 14.7,
-"line": 5
-},
-{
-"text": "場",
-"start": 14.7,
-"end": 14.95,
-"line": 5
-},
-{
-"text": "還",
-"start": 14.95,
-"end": 15.2,
-"line": 5
-},
-{
-"text": "要",
-"start": 15.2,
-"end": 15.45,
-"line": 5
-},
-{
-"text": "拖",
-"start": 15.45,
-"end": 15.7,
-"line": 5
-},
-{
-"text": "著",
-"start": 15.7,
-"end": 15.95,
+"text": "用",
+"start": 20.44,
+"end": 20.56,
 "line": 5
 },
 {
 "text": "擠",
-"start": 15.95,
-"end": 16.2,
+"start": 20.56,
+"end": 20.92,
 "line": 5
 },
 {
 "text": "地",
-"start": 16.2,
-"end": 16.45,
+"start": 20.92,
+"end": 21.08,
 "line": 5
 },
 {
 "text": "鐵",
-"start": 16.45,
-"end": 16.7,
+"start": 21.08,
+"end": 21.4,
 "line": 5
-},
-{
-"text": "超",
-"start": 16.7,
-"end": 16.95,
-"line": 5
-},
-{
-"text": "麻",
-"start": 16.95,
-"end": 17.2,
-"line": 5
-},
-{
-"text": "煩",
-"start": 17.2,
-"end": 17.45,
-"line": 5
-},
-{
-"text": "2",
-"start": 17.85,
-"end": 18.1,
-"line": 6
-},
-{
-"text": "0",
-"start": 18.1,
-"end": 18.35,
-"line": 6
-},
-{
-"text": "1",
-"start": 18.35,
-"end": 18.6,
-"line": 6
-},
-{
-"text": "2",
-"start": 18.6,
-"end": 18.85,
-"line": 6
-},
-{
-"text": "散",
-"start": 18.85,
-"end": 19.1,
-"line": 6
-},
-{
-"text": "場",
-"start": 19.1,
-"end": 19.35,
-"line": 6
-},
-{
-"text": "整",
-"start": 19.35,
-"end": 19.6,
-"line": 6
-},
-{
-"text": "條",
-"start": 19.6,
-"end": 19.85,
-"line": 6
-},
-{
-"text": "路",
-"start": 19.85,
-"end": 20.1,
-"line": 6
-},
-{
-"text": "都",
-"start": 20.1,
-"end": 20.35,
-"line": 6
-},
-{
-"text": "是",
-"start": 20.35,
-"end": 20.6,
-"line": 6
-},
-{
-"text": "人",
-"start": 20.6,
-"end": 20.85,
-"line": 6
-},
-{
-"text": "但",
-"start": 21.25,
-"end": 21.5,
-"line": 7
-},
-{
-"text": "我",
-"start": 21.5,
-"end": 21.75,
-"line": 7
-},
-{
-"text": "不",
-"start": 21.75,
-"end": 22.0,
-"line": 7
-},
-{
-"text": "用",
-"start": 22.0,
-"end": 22.25,
-"line": 7
-},
-{
-"text": "擠",
-"start": 22.25,
-"end": 22.5,
-"line": 7
-},
-{
-"text": "電",
-"start": 22.5,
-"end": 22.75,
-"line": 7
-},
-{
-"text": "車",
-"start": 22.75,
-"end": 23.0,
-"line": 7
 },
 {
 "text": "走",
-"start": 23.4,
-"end": 23.65,
-"line": 8
+"start": 21.88,
+"end": 22.32,
+"line": 6
 },
 {
 "text": "到",
-"start": 23.65,
-"end": 23.9,
-"line": 8
+"start": 22.32,
+"end": 22.5,
+"line": 6
 },
 {
 "text": "停",
-"start": 23.9,
-"end": 24.15,
-"line": 8
+"start": 22.5,
+"end": 22.66,
+"line": 6
 },
 {
 "text": "車",
-"start": 24.15,
-"end": 24.4,
-"line": 8
+"start": 22.66,
+"end": 22.78,
+"line": 6
 },
 {
 "text": "場",
-"start": 24.4,
-"end": 24.65,
-"line": 8
+"start": 22.78,
+"end": 23.0,
+"line": 6
 },
 {
 "text": "直",
-"start": 24.65,
-"end": 24.9,
-"line": 8
+"start": 23.0,
+"end": 23.15,
+"line": 6
 },
 {
 "text": "接",
-"start": 24.9,
-"end": 25.15,
-"line": 8
+"start": 23.15,
+"end": 23.3,
+"line": 6
 },
 {
 "text": "上",
-"start": 25.15,
-"end": 25.4,
-"line": 8
+"start": 23.3,
+"end": 23.66,
+"line": 6
 },
 {
 "text": "車",
-"start": 25.4,
-"end": 25.65,
-"line": 8
-},
-{
-"text": "也",
-"start": 26.05,
-"end": 26.3,
-"line": 9
-},
-{
-"text": "要",
-"start": 26.3,
-"end": 26.55,
-"line": 9
-},
-{
-"text": "去",
-"start": 26.55,
-"end": 26.8,
-"line": 9
-},
-{
-"text": "日",
-"start": 26.8,
-"end": 27.05,
-"line": 9
-},
-{
-"text": "本",
-"start": 27.05,
-"end": 27.3,
-"line": 9
-},
-{
-"text": "看",
-"start": 27.3,
-"end": 27.55,
-"line": 9
-},
-{
-"text": "演",
-"start": 27.55,
-"end": 27.8,
-"line": 9
-},
-{
-"text": "唱",
-"start": 27.8,
-"end": 28.05,
-"line": 9
-},
-{
-"text": "會",
-"start": 28.05,
-"end": 28.3,
-"line": 9
-},
-{
-"text": "留",
-"start": 28.7,
-"end": 28.95,
-"line": 10
-},
-{
-"text": "言",
-"start": 28.95,
-"end": 29.2,
-"line": 10
-},
-{
-"text": "接",
-"start": 29.2,
-"end": 29.45,
-"line": 10
-},
-{
-"text": "送",
-"start": 29.45,
-"end": 29.7,
-"line": 10
-},
-{
-"text": "我",
-"start": 29.7,
-"end": 29.95,
-"line": 10
-},
-{
-"text": "把",
-"start": 29.95,
-"end": 30.2,
-"line": 10
-},
-{
-"text": "安",
-"start": 30.2,
-"end": 30.45,
-"line": 10
-},
-{
-"text": "排",
-"start": 30.45,
-"end": 30.7,
-"line": 10
-},
-{
-"text": "整",
-"start": 30.7,
-"end": 30.95,
-"line": 10
-},
-{
-"text": "理",
-"start": 30.95,
-"end": 31.2,
-"line": 10
-},
-{
-"text": "給",
-"start": 31.2,
-"end": 31.45,
-"line": 10
+"start": 23.66,
+"end": 23.94,
+"line": 6
 },
 {
 "text": "你",
-"start": 31.45,
-"end": 31.7,
-"line": 10
+"start": 23.94,
+"end": 24.82,
+"line": 7
+},
+{
+"text": "也",
+"start": 24.82,
+"end": 25.0,
+"line": 7
+},
+{
+"text": "要",
+"start": 25.0,
+"end": 25.14,
+"line": 7
+},
+{
+"text": "去",
+"start": 25.14,
+"end": 25.3,
+"line": 7
+},
+{
+"text": "日",
+"start": 25.3,
+"end": 25.45,
+"line": 7
+},
+{
+"text": "本",
+"start": 25.45,
+"end": 25.6,
+"line": 7
+},
+{
+"text": "看",
+"start": 25.6,
+"end": 25.82,
+"line": 7
+},
+{
+"text": "演",
+"start": 25.82,
+"end": 25.94,
+"line": 7
+},
+{
+"text": "唱",
+"start": 25.94,
+"end": 26.14,
+"line": 7
+},
+{
+"text": "會",
+"start": 26.14,
+"end": 26.32,
+"line": 7
+},
+{
+"text": "嗎",
+"start": 26.32,
+"end": 26.5,
+"line": 7
+},
+{
+"text": "留",
+"start": 26.88,
+"end": 27.1,
+"line": 8
+},
+{
+"text": "言",
+"start": 27.1,
+"end": 27.32,
+"line": 8
+},
+{
+"text": "接",
+"start": 27.32,
+"end": 27.56,
+"line": 8
+},
+{
+"text": "送",
+"start": 27.56,
+"end": 27.78,
+"line": 8
+},
+{
+"text": "我",
+"start": 27.78,
+"end": 27.96,
+"line": 8
+},
+{
+"text": "把",
+"start": 27.96,
+"end": 28.12,
+"line": 8
+},
+{
+"text": "接",
+"start": 28.12,
+"end": 28.4,
+"line": 8
+},
+{
+"text": "送",
+"start": 28.4,
+"end": 28.62,
+"line": 8
+},
+{
+"text": "資",
+"start": 28.62,
+"end": 28.78,
+"line": 8
+},
+{
+"text": "訊",
+"start": 28.78,
+"end": 29.04,
+"line": 8
+},
+{
+"text": "傳",
+"start": 29.04,
+"end": 29.22,
+"line": 8
+},
+{
+"text": "給",
+"start": 29.22,
+"end": 29.4,
+"line": 8
+},
+{
+"text": "你",
+"start": 29.4,
+"end": 29.64,
+"line": 8
 }
 ]
