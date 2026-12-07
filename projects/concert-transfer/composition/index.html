@@ -56,14 +56,14 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="31.5" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="33.3" data-width="1080" data-height="1920">
 
-      <audio id="voice" src="voice-self.m4a" data-start="0" data-duration="31.5" data-track-index="9" data-volume="1"></audio>
+      <audio id="voice" src="voice-self.m4a" data-start="0" data-duration="33.3" data-track-index="9" data-volume="1"></audio>
 
       <!-- 背景：實拍素材（inputs/bg.mp4，已轉正、慢動作、模糊路人與司機名字） -->
-      <video id="bg" class="clip" src="bg.mp4" muted playsinline data-start="0" data-duration="31.5" data-track-index="0"></video>
+      <video id="bg" class="clip" src="bg.mp4" muted playsinline data-start="0" data-duration="33.3" data-track-index="0"></video>
 
-      <div id="scrim" class="abs clip" data-start="0" data-duration="24.53" data-track-index="2"></div>
+      <div id="scrim" class="abs clip" data-start="0" data-duration="26.31" data-track-index="2"></div>
 
       <!-- S1：開頭大字（0–4.05），第 0 格就在 -->
       <section id="g1" class="clip scene" data-start="0" data-duration="2.62" data-track-index="3">
@@ -81,23 +81,23 @@
       </section>
 
       <!-- S4：車上（11.35–14.25） -->
-      <section id="g4" class="clip scene" data-start="9.93" data-duration="2.2" data-track-index="3">
+      <section id="g4" class="clip scene" data-start="9.93" data-duration="2.84" data-track-index="3">
         <div id="s4-tag" class="abs tag pill">08:03 <span class="emo">🚐</span></div>
       </section>
 
       <!-- S5：周邊 → 地鐵（14.25–18.40） -->
-      <section id="g5" class="clip scene" data-start="12.13" data-duration="5.5" data-track-index="3">
+      <section id="g5" class="clip scene" data-start="12.77" data-duration="5.49" data-track-index="3">
         <div id="s5-tag2" data-layout-allow-overlap class="abs tag pill"><span class="emo">🚇</span>散場還要擠地鐵？</div>
         <div id="s5-emo" class="abs emo" style="right:90px;top:220px;font-size:170px">😵</div>
       </section>
 
       <!-- S6：散場（18.40–21.80） -->
-      <section id="g6" class="clip scene" data-start="17.63" data-duration="2.2" data-track-index="3">
+      <section id="g6" class="clip scene" data-start="18.26" data-duration="3.34" data-track-index="3">
         <div id="s6-tag" class="abs tag pill" style="background:var(--r1);color:var(--hi)">20:12 散場</div>
       </section>
 
       <!-- S7：字卡 不用擠電車（21.80–23.95） -->
-      <section id="g7" class="clip scene card-bg" data-start="19.83" data-duration="2.14" data-track-index="3">
+      <section id="g7" class="clip scene card-bg" data-start="21.6" data-duration="2.15" data-track-index="3">
         <div id="s7-a" class="abs" style="left:150px;top:520px;width:320px;text-align:center">
           <div class="emo" style="font-size:220px">🚃</div>
           <div class="mark" style="color:var(--r1);margin-top:30px">✕</div>
@@ -109,13 +109,13 @@
       </section>
 
       <!-- S8：停車場上車（23.95–26.60） -->
-      <section id="g8" class="clip scene" data-start="21.97" data-duration="2.56" data-track-index="3">
+      <section id="g8" class="clip scene" data-start="23.75" data-duration="2.56" data-track-index="3">
         <div id="s8-tag" class="abs tag pill" style="background:var(--r4)">20:35 直接上車</div>
         <div id="s8-hotel" class="abs pill" style="left:65px;top:350px;background:var(--hi)"><span class="emo">🏠</span>回民宿</div>
       </section>
 
-      <!-- S10：CTA（24.53–31.50）；文字由 project.json 填入 -->
-      <section id="g10" class="clip scene card-bg" data-start="24.53" data-duration="6.97" data-track-index="3">
+      <!-- S10：CTA（26.31–33.30）；文字由 project.json 填入 -->
+      <section id="g10" class="clip scene card-bg" data-start="26.31" data-duration="6.99" data-track-index="3">
         <div id="c-q" class="abs" data-cta="question" style="left:65px;right:65px;top:420px;text-align:center;font-size:88px;font-weight:900;line-height:1.3;text-wrap:balance">你也要去日本看演唱會嗎？</div>
         <div id="c-card" class="abs" style="left:110px;top:760px;width:860px;height:380px;border-radius:48px;background:var(--hi);color:var(--bg);display:flex;align-items:center;justify-content:center;gap:28px">
           <span class="emo" style="font-size:110px">💬</span>
@@ -126,17 +126,19 @@
       </section>
 
       <!-- 字幕（prepare-composition.py 依 transcript.srt 產生）；CTA 問題出現後隱藏 -->
-      <div id="captions" class="clip" data-start="0" data-duration="31.5" data-track-index="5" data-hide-from="24.53" data-skip="演唱會散場叫不到車？">
+      <div id="captions" class="clip" data-start="0" data-duration="33.3" data-track-index="5" data-hide-from="26.31" data-skip="演唱會散場叫不到車？">
         <!-- CAPTIONS:BEGIN -->
-        <p data-s="0.20" data-e="2.82">演唱會散場叫不到車？</p>
-        <p data-s="2.82" data-e="6.32" style="font-size:61px">這次京瓷巨蛋，我來回都預約接送</p>
+        <p data-s="0.20" data-e="2.62">演唱會散場叫不到車？</p>
+        <p data-s="2.82" data-e="6.12" style="font-size:61px">這次京瓷巨蛋，我來回都預約接送</p>
         <p data-s="6.32" data-e="9.93">早上 7:48，司機已抵達民宿</p>
-        <p data-s="12.33" data-e="14.04">周邊買超多</p>
-        <p data-s="14.04" data-e="17.63" style="font-size:66px">散場還要拖著去擠地鐵，超麻煩</p>
-        <p data-s="20.02" data-e="22.17">但我不用擠地鐵</p>
-        <p data-s="22.17" data-e="24.73">走到停車場，直接上車</p>
-        <p data-s="24.73" data-e="27.09">你也要去日本看演唱會嗎？</p>
-        <p data-s="27.09" data-e="30.60" style="font-size:54px">留言「接送」，我把接送資訊傳給你！</p>
+        <p data-s="10.13" data-e="12.77">後座超寬敞，直接開去巨蛋</p>
+        <p data-s="12.97" data-e="14.55">周邊買超多</p>
+        <p data-s="14.68" data-e="18.26" style="font-size:66px">散場還要拖著去擠地鐵，超麻煩</p>
+        <p data-s="18.46" data-e="21.60">晚上散場，整條路都是人</p>
+        <p data-s="21.80" data-e="23.75">但我不用擠地鐵</p>
+        <p data-s="23.95" data-e="26.31">走到停車場，直接上車</p>
+        <p data-s="26.51" data-e="28.80">你也要去日本看演唱會嗎？</p>
+        <p data-s="28.87" data-e="32.00" style="font-size:54px">留言「接送」，我把接送資訊傳給你！</p>
         <!-- CAPTIONS:END -->
       </div>
     </div>
@@ -155,22 +157,22 @@
       breathe("#s1-hook", 0.2, 2.4, 1.03);
       slideIn("#s2-tag", 2.9);
       slideIn("#s3-tag", 6.4);
-      slideIn("#s4-tag", 10.1);
-      // S5：周邊（12.13–13.97）→ 地鐵月台（13.97–17.63）
+      slideIn("#s4-tag", 10.13);
+      // S5：周邊（12.77–14.55）→ 地鐵月台（14.55–18.26）
       gsap.set(["#s5-tag2", "#s5-emo"], { opacity: 0 });
-      slideIn("#s5-tag2", 14.05);
-      pop("#s5-emo", 15.9);
-      slideIn("#s6-tag", 17.8);
-      pop("#s7-a", 20.0);
-      pop("#s7-b", 20.8);
-      slideIn("#s8-tag", 22.2);
+      slideIn("#s5-tag2", 14.65);
+      pop("#s5-emo", 16.5);
+      slideIn("#s6-tag", 18.46);
+      pop("#s7-a", 21.75);
+      pop("#s7-b", 22.5);
+      slideIn("#s8-tag", 23.95);
       gsap.set("#s8-hotel", { opacity: 0 });
-      fadeUp("#s8-hotel", 23.3);
-      fadeUp("#c-q", 24.73);
+      fadeUp("#s8-hotel", 25.0);
+      fadeUp("#c-q", 26.51);
       gsap.set(["#c-card", "#c-act"], { opacity: 0 });
-      pop("#c-card", 27.09);
-      breathe("#c-kw", 27.6, 31.3, 1.06);
-      fadeUp("#c-act", 28.0);
+      pop("#c-card", 28.87);
+      breathe("#c-kw", 29.4, 33.1, 1.06);
+      fadeUp("#c-act", 29.6);
 
       // data-skip：和開頭大字重複的字幕不顯示
       const skip = (document.getElementById("captions").dataset.skip || "").split("|").filter(Boolean);
@@ -183,7 +185,7 @@
         tl.set(p, { opacity: 0 }, e);
       });
 
-      tl.set({}, {}, 31.5);
+      tl.set({}, {}, 33.3);
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;
     </script>
