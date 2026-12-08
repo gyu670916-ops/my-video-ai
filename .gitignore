@@ -41,3 +41,9 @@ projects/*/storyboard/qa-sheet.jpg
 projects/*/storyboard/qa-final-facebox.jpg
 projects/*/composition-overlay/
 projects/*/composition-captions/
+
+# 使用者上傳的照片（有小孩的臉）不進 Git
+projects/*/inputs/*.jpg
+projects/*/inputs/*.jpeg
+projects/*/inputs/*.png
+projects/*/inputs/*.heic
