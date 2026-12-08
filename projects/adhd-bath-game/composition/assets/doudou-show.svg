@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="-170 -190 340 520" width="340" height="520">
+<!-- 辮子（在身體後面） -->
+<path d="M-70 10 Q-110 80 -92 150" stroke="#1d1717" stroke-width="34" fill="none" stroke-linecap="round"/>
+<path d="M70 10 Q110 80 92 150" stroke="#1d1717" stroke-width="34" fill="none" stroke-linecap="round"/>
+<circle cx="-100" cy="70" r="11" fill="#b98cf2"/><circle cx="100" cy="70" r="11" fill="#b98cf2"/>
+<!-- 褲子、腿 -->
+<rect x="-58" y="180" width="116" height="70" rx="16" fill="#bfe3ee"/>
+<rect x="-50" y="240" width="40" height="60" rx="14" fill="#bfe3ee"/><rect x="10" y="240" width="40" height="60" rx="14" fill="#bfe3ee"/>
+<ellipse cx="-30" cy="304" rx="28" ry="12" fill="#e9e4da"/><ellipse cx="30" cy="304" rx="28" ry="12" fill="#e9e4da"/>
+<!-- T 恤 -->
+<path d="M-62 82 Q-80 90 -96 120 L-76 136 L-66 122 L-64 196 L64 196 L66 122 L76 136 L96 120 Q80 90 62 82 Q0 70 -62 82Z" fill="#fbfaf5"/>
+<polygon points="0.0,114.0 6.9,130.5 24.7,132.0 11.1,143.6 15.3,161.0 0.0,151.7 -15.3,161.0 -11.1,143.6 -24.7,132.0 -6.9,130.5" fill="#ffd23f" stroke="none" stroke-width="4" stroke-linejoin="round"/>
+<path d="M-82 126 L-20 170" stroke="#ffdcc2" stroke-width="24" stroke-linecap="round"/><path d="M82 126 L90 150" stroke="#ffdcc2" stroke-width="24" stroke-linecap="round"/>
+<!-- 頭髮後片 -->
+<path d="M-98 -20 Q-104 -130 0 -136 Q104 -130 98 -20 L96 60 L-96 60Z" fill="#1d1717"/>
+<!-- 臉 -->
+<ellipse cx="0" cy="0" rx="86" ry="90" fill="#ffdcc2"/>
+<ellipse cx="-56" cy="34" rx="15" ry="9" fill="#ff9c8f" opacity=".6"/><ellipse cx="56" cy="34" rx="15" ry="9" fill="#ff9c8f" opacity=".6"/>
+<!-- 齊瀏海 -->
+<path d="M-90 -36 Q-92 -118 0 -122 Q92 -118 90 -36 L72 -40 L60 -30 L44 -42 L28 -32 L12 -44 L-4 -32 L-20 -44 L-36 -32 L-52 -42 L-68 -30 L-80 -40Z" fill="#1d1717"/>
+<!-- 側邊頭髮 -->
+<path d="M-90 -40 Q-100 20 -84 60 L-76 60 Q-82 10 -78 -36Z" fill="#1d1717"/><path d="M90 -40 Q100 20 84 60 L76 60 Q82 10 78 -36Z" fill="#1d1717"/>
+<!-- 星星髮夾 -->
+<polygon points="-66.0,-106.0 -60.7,-93.3 -47.0,-92.2 -57.4,-83.2 -54.2,-69.8 -66.0,-77.0 -77.8,-69.8 -74.6,-83.2 -85.0,-92.2 -71.3,-93.3" fill="#ffffff" stroke="#d9d3c7" stroke-width="4" stroke-linejoin="round"/>
+<path d="M-54 -4 Q-44 -16 -34 -4" stroke="#2a1a12" stroke-width="6" fill="none" stroke-linecap="round"/><path d="M34 -4 Q44 -16 54 -4" stroke="#2a1a12" stroke-width="6" fill="none" stroke-linecap="round"/>
+<path d="M-24 38 Q0 70 24 38Z" fill="#b8322a"/><rect x="-14" y="38" width="28" height="9" rx="3" fill="#fff"/>
+<!-- 眼鏡 -->
+<rect x="-74" y="-30" width="60" height="44" rx="16" fill="#ffffff" fill-opacity=".18" stroke="#b98cf2" stroke-width="7"/>
+<rect x="14" y="-30" width="60" height="44" rx="16" fill="#ffffff" fill-opacity=".18" stroke="#b98cf2" stroke-width="7"/>
+<path d="M-14 -10 Q0 -18 14 -10" stroke="#b98cf2" stroke-width="6" fill="none"/>
+<path d="M-74 -12 L-88 -16" stroke="#b98cf2" stroke-width="6"/><path d="M74 -12 L88 -16" stroke="#b98cf2" stroke-width="6"/>
+<g transform="translate(62,150) rotate(-8)"><rect x="-80" y="-58" width="160" height="116" rx="10" fill="#fff" stroke="#e6a700" stroke-width="9"/>
+<path d="M-60 34 l24 -40 l22 26 l18 -18 l36 32z" fill="#2fbf71"/><circle cx="40" cy="-26" r="13" fill="#ffd23f"/></g>
+</svg>
