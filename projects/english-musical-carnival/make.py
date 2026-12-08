@@ -32,6 +32,8 @@ texts = {
  "t9": (["全美語《小木偶》", "＋雙語《小毛驢》"], None),
  "t10": (["你家小孩", "敢上台說英文嗎？"], "留言告訴我"),
 }
+# 個別字卡的高度（畫面上方有人時改放下方）
+YPOS = {"t2": 1420}
 def card(key):
     lines, sub = texts[key]
     im = Image.new("RGBA", (W, H), (0,0,0,0)); d = ImageDraw.Draw(im)
@@ -39,7 +41,7 @@ def card(key):
     f = ImageFont.truetype(FONT, size)
     while max(d.textlength(l, font=f) for l in lines) > W - 120:
         size -= 4; f = ImageFont.truetype(FONT, size)
-    y = 150
+    y = YPOS.get(key, 150)
     for l in lines:
         w = d.textlength(l, font=f)
         d.text(((W-w)/2, y), l, font=f, fill="white", stroke_width=10, stroke_fill=(20,20,40))
