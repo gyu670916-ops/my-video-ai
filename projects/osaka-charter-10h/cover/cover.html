@@ -1,0 +1,39 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="UTF-8">
+<style>
+@font-face { font-family: "Noto Sans TC"; font-weight: 700; src: url("fonts/NotoSansTC-Bold.otf"); }
+@font-face { font-family: "Noto Sans TC"; font-weight: 900; src: url("fonts/NotoSansTC-Black.otf"); }
+@font-face { font-family: "Noto Color Emoji"; src: url("fonts/NotoColorEmoji.ttf"); }
+:root { --bg:#172a3a; --ink:#f4f1e8; --r3:#e9c46a; --r1:#e76f51; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { width:1080px; height:1920px; overflow:hidden; font-family:"Noto Sans TC","Noto Color Emoji",sans-serif; color:var(--ink); background:#000; }
+.c { position:relative; width:1080px; height:1920px; overflow:hidden; }
+.half { position:absolute; left:0; width:1080px; height:960px; background-size:cover; }
+.top { top:0; background-image:url(assets/day.jpg); background-position:50% 30%; }
+.bot { top:960px; background-image:url(assets/night.jpg); background-position:50% 55%; }
+.lab { position:absolute; left:65px; padding:12px 34px; border-radius:999px; font-size:52px; font-weight:900; color:var(--bg); background:var(--r3); box-shadow:0 6px 24px rgba(0,0,0,.4); }
+.band { position:absolute; left:0; right:0; top:760px; height:400px; background:rgba(15,26,38,.86); display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; }
+.t1 { font-size:150px; font-weight:900; line-height:1.1; letter-spacing:.02em; }
+.t1 b { color:var(--r3); }
+.t2 { font-size:64px; font-weight:700; }
+/* B */
+.photo { position:absolute; inset:0; background:url(assets/daruma.jpg) 22% 50% / auto 1920px no-repeat; }
+.shade { position:absolute; left:0; right:0; bottom:0; height:1100px; background:linear-gradient(to bottom, rgba(10,18,28,0), rgba(10,18,28,.92) 45%); }
+.bt { position:absolute; left:65px; right:65px; top:1050px; }
+.bt .k { font-size:60px; font-weight:900; color:var(--r3); }
+.bt .t1 { font-size:156px; }
+.bt .t2 { margin-top:16px; }
+</style></head>
+<body>
+<div class="c" id="A" style="display:none">
+  <div class="half top"></div><div class="half bot"></div>
+  <div class="lab" style="top:300px">☀️ 10:00 勝尾寺紅葉</div>
+  <div class="lab" style="top:1230px">🌙 20:00 環球城堡</div>
+  <div class="band"><div class="t1">包車<b>10</b>小時</div><div class="t2">大阪一日路線｜不用自己轉車</div></div>
+</div>
+<div class="c" id="B" style="display:none">
+  <div class="photo"></div><div class="shade"></div>
+  <div class="bt"><div class="k">大阪一日路線</div><div class="t1">包車<b style="color:var(--r3)">10</b>小時</div><div class="t2">勝尾寺紅葉 → 環球影城夜景</div></div>
+</div>
+<script>document.getElementById(location.hash.slice(1)||'A').style.display='block'</script>
+</body></html>

@@ -45,3 +45,5 @@ projects/*/composition-captions/
 # 實拍專案：剪好的片段暫存、含本人畫面的截圖
 projects/*/inputs/_seg/
 projects/*/storyboard/qa/
+projects/*/cover/assets/
+projects/*/cover/fonts/
