@@ -5,20 +5,20 @@ FONT = "/home/user/my-video-ai/fonts/NotoSansTC-Black.otf"; FONTR = "/home/user/
 W, H, FPS = 1080, 1920, 30
 # (素材, 起點, 長度, 是否照片, 字幕key)
 clips = [
- ("p1-passport.jpg", 0, 3.5, True, "t1"),
- ("06ab6522.mp4", 1.0, 3.0, False, "t2"),
- ("d141a586.mov", 0.0, 2.5, False, "t3"),
+ ("b919837a.mp4", 7.0, 3.5, False, "t1"),
+ ("06ab6522.mp4", 1.0, 2.5, False, "t2"),
+ ("d141a586.mov", 0.0, 2.2, False, "t3"),
  ("bea9a92a.mov", 0.0, 0.95, False, "t4"),
  ("92a23c35.mov", 0.0, 0.85, False, "t4c"),
- ("0c22d4f0.mov", 7.3, 2.2, False, "t4c"),
- ("6c2fb538.mp4", 4.0, 2.5, False, "t5"),
- ("aa858846.mp4", 0.3, 2.0, False, "t5c"),
- ("p2-roman-soldier.jpg", 0, 2.5, True, "t6"),
- ("87555d6a.mp4", 1.0, 2.5, False, "t6c"),
- ("b919837a.mp4", 7.0, 4.0, False, "t6c"),
- ("1165f325.mp4", 1.0, 3.0, False, "t6c"),
- ("30e64951.mp4", 1.5, 2.5, False, None),
- ("p3-party-horn.jpg", 0, 1.5, True, None),
+ ("0c22d4f0.mov", 7.5, 2.0, False, "t4c"),
+ ("6c2fb538.mp4", 4.0, 2.2, False, "t5"),
+ ("aa858846.mp4", 0.3, 1.8, False, "t5c"),
+ ("p2-roman-soldier.jpg", 0, 2.2, True, "t6"),
+ ("87555d6a.mp4", 1.0, 2.0, False, "t6c"),
+ ("b919837a.mp4", 0.3, 2.5, False, "t6c"),
+ ("1165f325.mp4", 1.0, 2.6, False, "t6c"),
+ ("30e64951.mp4", 1.5, 2.0, False, None),
+ ("p3-party-horn.jpg", 0, 1.3, True, None),
  ("f9e335b4.mp4", 0.0, 3.4, False, "t9"),
  ("END", 0, 3.0, True, "t10"),
 ]
@@ -39,7 +39,7 @@ def card(key):
     f = ImageFont.truetype(FONT, size)
     while max(d.textlength(l, font=f) for l in lines) > W - 120:
         size -= 4; f = ImageFont.truetype(FONT, size)
-    y = 360
+    y = 150
     for l in lines:
         w = d.textlength(l, font=f)
         d.text(((W-w)/2, y), l, font=f, fill="white", stroke_width=10, stroke_fill=(20,20,40))
@@ -57,20 +57,20 @@ for n, (src, ss, dur, photo, key) in enumerate(clips):
         inp = ["-loop","1","-t",str(dur),"-i",f"{T}/last.png"]
         vf = fill + ",gblur=sigma=12,eq=brightness=-0.25"
     elif photo:
-        inp = ["-loop","1","-t",str(dur),"-i",f"{I}/{src}"]
+        inp = ["-loop","1","-framerate",str(FPS),"-t",str(dur),"-i",f"{I}/{src}"]
         nf = int(dur*FPS)
         vf = f"scale=2160:-2,zoompan=z='1+0.08*on/{nf}':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=1:s=1080x1920:fps={FPS},setsar=1"
     else:
         inp = ["-ss",str(ss),"-t",str(dur),"-i",f"{I}/{src}"]
         vf = fill
-    vf += f",fps={FPS},format=yuv420p"
+    vf += f",fps={FPS},format=yuv420p,tpad=stop_mode=clone:stop_duration=1"
     if key and not key.endswith("c"):
         c = card(key)
-        fc = f"[0:v]{vf}[b];[1:v]format=rgba," + ("null" if key=="t1" else "fade=in:st=0:d=0.3:alpha=1") + "[t];[b][t]overlay=0:0:shortest=1[v]"
+        fc = f"[0:v]{vf}[b];[1:v]format=rgba," + ("null" if key=="t1" else "fade=in:st=0:d=0.3:alpha=1") + "[t];[b][t]overlay=0:0:eof_action=pass[v]"
         cmd = ["ffmpeg","-y","-v","error",*inp,"-loop","1","-t",str(dur),"-i",c,"-filter_complex",fc,"-map","[v]"]
     elif key:  # 延續上一張字卡（不淡入）
         c = f"{T}/{last_key}.png"
-        fc = f"[0:v]{vf}[b];[b][1:v]overlay=0:0:shortest=1[v]"
+        fc = f"[0:v]{vf}[b];[b][1:v]overlay=0:0:eof_action=pass[v]"
         cmd = ["ffmpeg","-y","-v","error",*inp,"-loop","1","-t",str(dur),"-i",c,"-filter_complex",fc,"-map","[v]"]
     else:
         cmd = ["ffmpeg","-y","-v","error",*inp,"-vf",vf]
