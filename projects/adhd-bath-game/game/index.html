@@ -91,6 +91,10 @@ body.parent .panel{display:grid}
 .dlg{position:fixed;inset:0;background:rgba(8,30,42,.55);display:none;align-items:center;justify-content:center;padding:16px;z-index:9}
 .dlg.show{display:flex}
 .box{background:var(--bg);border-radius:24px;padding:24px;max-width:380px;width:100%;text-align:center}
+.sr{display:inline-flex;gap:4px;vertical-align:-4px;margin-left:6px}.sr svg{width:20px;height:20px}
+#dStars{display:flex;justify-content:center;gap:10px;margin-bottom:6px}#dStars svg{width:64px;height:64px}
+#dStars svg.on{animation:pop .45s cubic-bezier(.3,1.6,.5,1) backwards}#dStars svg:nth-child(2){animation-delay:.15s}#dStars svg:nth-child(3){animation-delay:.3s}
+@keyframes pop{from{transform:scale(.2);opacity:0}}
 .box .big2{font-size:56px;font-weight:800;color:var(--aqd);line-height:1.1}
 .cf{position:fixed;top:-20px;width:12px;height:16px;border-radius:3px;z-index:10;animation:fall 1.6s ease-in forwards;pointer-events:none}
 @keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
@@ -122,7 +126,7 @@ footer{color:var(--soft);font-size:13px}
     <h2>今天的任務</h2>
     <div class="list" id="tasks"></div>
     <button class="add" id="addT" style="margin-top:12px;width:100%">＋ 新增任務</button>
-    <p class="hint">範例任務，按住「家長模式」1 秒就能修改名稱、時間、點數，還有提早完成要加幾點。</p>
+    <p class="hint">範例任務，按住「家長模式」1 秒就能修改名稱、時間、點數，還有提早完成要加幾點。星星：準時完成 3 顆，超時 5 分鐘內 2 顆，再晚也有 1 顆。</p>
   </div>
 </div></section>
 
@@ -163,7 +167,7 @@ footer{color:var(--soft);font-size:13px}
   <footer><p>小提醒：獎勵是用來「幫忙開始」，不是交換條件。孩子做到了，先給擁抱和一句具體的稱讚，點數是加碼。</p></footer>
 </div></section>
 
-<div class="dlg" id="dlg" role="dialog" aria-modal="true"><div class="box"><div class="big2 num" id="dBig"></div><p id="dTxt" style="font-size:18px;font-weight:700"></p><div class="ctl" id="dBtns"></div></div></div>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true"><div class="box"><div id="dStars"></div><div class="big2 num" id="dBig"></div><p id="dTxt" style="font-size:18px;font-weight:700"></p><div class="ctl" id="dBtns"></div></div></div>
 
 <script>
 {
@@ -196,7 +200,7 @@ function boot(data){
  S=data&&data.tasks?data:null;
  if(!S){try{S=JSON.parse(localStorage.getItem(K))}catch(e){S=null}}
  if(!S||!Array.isArray(S.tasks))S=JSON.parse(JSON.stringify(SAMPLE));
- if(S.day!==today()){S.day=today();S.done=[]}
+ if(S.day!==today()){S.day=today();S.done=[];S.stars={}}
  if(hot&&hot.snapshot)hot.snapshot(()=>S);
  renderAll();setInterval(tick,250);
 }
@@ -205,13 +209,16 @@ const $=id=>document.getElementById(id);
 const task=id=>S.tasks.find(t=>t.id===id);
 const fmt=ms=>{const s=Math.ceil(Math.abs(ms)/1000);return String(Math.floor(s/60)).padStart(2,'0')+':'+String(s%60).padStart(2,'0')};
 const icon=k=>ICONS[k]||ICONS.star;
+const STAR=on=>`<svg viewBox="0 0 48 48" class="${on?'on':''}" aria-hidden="true"><path d="M24 3l6 13 14 1.5-10.5 9.5 3 14L24 34l-12.5 7 3-14L4 17.5 18 16z" fill="${on?'#ffd23f':'none'}" stroke="${on?'#e6a700':'var(--line)'}" stroke-width="3" stroke-linejoin="round"/></svg>`;
+const starsOf=left=>left>0?3:left>-300000?2:1;
+const starRow=n=>[1,2,3].map(i=>STAR(i<=n)).join('');
 const ER=()=>S.early==null?1:+S.early;
 const bonusOf=left=>left>0?Math.floor(left/60000)*ER():0;
 
 function renderTasks(){
  $('tasks').innerHTML=S.tasks.map(t=>`<div class="card${S.run&&S.run.id===t.id?' cur':''}" data-id="${esc(t.id)}">
   <svg class="ic" viewBox="0 0 48 48" fill="currentColor" aria-hidden="true">${icon(t.icon)}</svg>
-  <div><div class="t">${esc(t.name)}${S.done.includes(t.id)?'<span class="stamp">今天完成</span>':''}</div><div class="m"><b class="num">${t.min} 分鐘</b>・準時拿 <b class="num">${t.pts} 點</b>${ER()?`・提早每分鐘 <b class="num">+${ER()}</b>`:''}</div></div>
+  <div><div class="t">${esc(t.name)}${S.stars&&S.stars[t.id]?`<span class="sr" aria-label="今天拿到 ${S.stars[t.id]} 顆星">${starRow(S.stars[t.id])}</span>`:S.done.includes(t.id)?'<span class="stamp">今天完成</span>':''}</div><div class="m"><b class="num">${t.min} 分鐘</b>・準時拿 <b class="num">${t.pts} 點</b>＋<b>3 顆星</b>${ER()?`・提早每分鐘 <b class="num">+${ER()}</b>`:''}</div></div>
   <button class="go" data-pick="${esc(t.id)}" aria-label="選擇 ${esc(t.name)}">選這個</button>
   <div class="ed">
    <label>名稱<input data-f="name" value="${esc(t.name)}"></label>
@@ -258,7 +265,7 @@ function beep(){try{audio=audio||new (window.AudioContext||window.webkitAudioCon
 function tick(){const r=S.run;if(!r||r.paused)return;if(!r.rang&&r.end<=Date.now()){r.rang=true;beep();save()}renderStage()}
 
 function confetti(){const c=['#ffd23f','#ff6b5b','#1fb1c3','#2fbf71','#ffffff'];for(let i=0;i<36;i++){const d=document.createElement('div');d.className='cf';d.style.left=Math.random()*100+'vw';d.style.background=c[i%c.length];d.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}}
-function dialog(big,txt,btns){$('dBig').textContent=big;$('dTxt').textContent=txt;$('dBtns').innerHTML='';btns.forEach(([label,cls,fn])=>{const b=document.createElement('button');b.className='big '+cls;b.textContent=label;b.onclick=()=>{$('dlg').classList.remove('show');fn&&fn()};$('dBtns').appendChild(b)});$('dlg').classList.add('show');$('dBtns').firstChild.focus()}
+function dialog(big,txt,btns){if(!/點$/.test(big)||big.indexOf('+')!==0)$('dStars').innerHTML='';$('dBig').textContent=big;$('dTxt').textContent=txt;$('dBtns').innerHTML='';btns.forEach(([label,cls,fn])=>{const b=document.createElement('button');b.className='big '+cls;b.textContent=label;b.onclick=()=>{$('dlg').classList.remove('show');fn&&fn()};$('dBtns').appendChild(b)});$('dlg').classList.add('show');$('dBtns').firstChild.focus()}
 
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
@@ -275,10 +282,12 @@ document.addEventListener('change',e=>{
 $('bgo').onclick=()=>{const r=S.run;if(!r)return;if(r.paused){r.end=Date.now()+r.left;r.paused=false;r.started=true;try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();audio.resume()}catch(e){}}else{r.left=r.end-Date.now();r.paused=true}renderAll()};
 $('breset').onclick=()=>{const r=S.run;if(!r)return;const t=task(r.id);S.run={id:t.id,total:t.min*60000,left:t.min*60000,paused:true,started:false};renderAll()};
 $('bdone').onclick=()=>{const r=S.run;if(!r||!r.started)return;const t=task(r.id),left=r.paused?r.left:r.end-Date.now(),on=left>0;
- const bn=bonusOf(left),early=Math.floor(left/60000);
+ const bn=bonusOf(left),early=Math.floor(left/60000),st=starsOf(left);
+ S.stars=S.stars||{};S.stars[t.id]=Math.max(S.stars[t.id]||0,st);
  const p=on?t.pts+bn:S.late==='full'?t.pts:S.late==='half'?Math.ceil(t.pts/2):0;
- S.points+=p;if(!S.done.includes(t.id))S.done.push(t.id);S.log.unshift({t:Date.now(),n:t.name+(!on?'（超時完成）':bn?`（提早 ${early} 分鐘）`:'（準時）'),p});S.run=null;renderAll();
+ S.points+=p;if(!S.done.includes(t.id))S.done.push(t.id);S.log.unshift({t:Date.now(),n:t.name+(!on?'（超時完成）':bn?`（提早 ${early} 分鐘）`:'（準時）')+' '+'★'.repeat(st),p});S.run=null;renderAll();
  if(on)confetti();
+ $('dStars').innerHTML=starRow(st);
  dialog('+'+p+' 點',on?(bn?`${t.name}完成！提早 ${early} 分鐘，準時 ${t.pts} 點，再加碼 ${bn} 點！`:`${t.name}完成！還剩 ${fmt(left)} 就做完了，超厲害！`):p?`${t.name}完成！雖然超過時間，還是做到了，給你 ${p} 點。`:`${t.name}完成！這次超過時間，下次一起挑戰準時吧！`,[['耶！','done',null]]);
 };
 $('addT').onclick=()=>{S.tasks.push({id:uid(),name:'新任務',icon:'star',min:5,pts:3});renderAll()};
@@ -289,7 +298,7 @@ $('card').onchange=e=>{S.card=+e.target.value;renderAll()};
 $('adjGo').onclick=()=>{const v=Math.round(+$('adj').value||0);if(!v)return;S.points=Math.max(0,S.points+v);S.log.unshift({t:Date.now(),n:$('adjWhy').value.trim()||'家長調整',p:v});renderAll()};
 $('undo').onclick=()=>{const l=S.log.shift();if(!l)return;S.points=Math.max(0,S.points-l.p);$('bkMsg').textContent='已取消：'+l.n;renderAll()};
 $('bkCopy').onclick=async()=>{const code=btoa(unescape(encodeURIComponent(JSON.stringify(S))));$('bk').value=code;try{await navigator.clipboard.writeText(code);$('bkMsg').textContent='已複製備份碼，存到記事本就好。'}catch(e){$('bkMsg').textContent='已放進上面的框框，請自己全選複製。'}};
-$('bkLoad').onclick=()=>{try{const d=JSON.parse(decodeURIComponent(escape(atob($('bk').value.trim()))));if(!Array.isArray(d.tasks))throw 0;S=d;S.run=null;if(S.day!==today()){S.day=today();S.done=[]}renderAll();$('bkMsg').textContent='還原好了！'}catch(e){$('bkMsg').textContent='這段備份碼讀不出來，請確認有完整貼上。'}};
+$('bkLoad').onclick=()=>{try{const d=JSON.parse(decodeURIComponent(escape(atob($('bk').value.trim()))));if(!Array.isArray(d.tasks))throw 0;S=d;S.run=null;if(S.day!==today()){S.day=today();S.done=[];S.stars={}}renderAll();$('bkMsg').textContent='還原好了！'}catch(e){$('bkMsg').textContent='這段備份碼讀不出來，請確認有完整貼上。'}};
 $('wipe').onclick=()=>dialog('清空？','所有任務、獎勵、點數都會回到空白。',[['確定清空','del',()=>{S={tasks:[],rewards:[],points:0,late:'half',early:1,card:10,day:today(),done:[],log:[],run:null};renderAll()}],['算了','',null]]);
 
 let hold,entered=false;const pb=$('pbtn');

@@ -46,9 +46,9 @@
       <!-- S1：每晚的洗澡大戰（0–4.84） -->
       <section id="g1" class="clip scene" data-start="0" data-duration="4.84" data-track-index="1">
         <h1 id="s1-title" class="abs title">每晚的洗澡大戰</h1>
-        <div id="s1-girl" class="abs card" style="left:90px;top:560px;width:400px;height:440px">
-          <span class="emo" style="font-size:200px">👧</span>
-          <span style="font-size:52px;font-weight:900"><span class="emo">🎨</span> 畫畫中</span>
+        <div id="s1-girl" class="abs card" style="left:90px;top:540px;width:400px;height:480px;gap:0">
+          <img src="assets/doudou-meh.svg" style="flex:none;width:270px;height:413px;margin-top:-20px" alt="" />
+          <span style="font-size:46px;font-weight:900;margin-top:-18px"><span class="emo">🎨</span> 畫畫中</span>
         </div>
         <div id="s1-tub" class="abs card" style="left:600px;top:600px;width:390px;height:380px;background:var(--r2);color:var(--bg)">
           <span class="emo" style="font-size:180px">🛁</span>
@@ -62,13 +62,8 @@
       <!-- S2：等一下啦～（4.84–9.20） -->
       <section id="g2" class="clip scene" data-start="4.84" data-duration="4.36" data-track-index="1">
         <h1 id="s2-title" class="abs title" style="text-align:center">等一下啦～</h1>
-        <div id="s2-girl" class="abs emo" style="left:0;right:0;top:390px;text-align:center;font-size:260px">👧</div>
-        <div id="s2-art" class="abs card" style="left:290px;top:720px;width:500px;height:420px;background:var(--ink);color:var(--bg)">
-          <span class="emo" style="font-size:230px">🖼️</span>
-          <span style="font-size:50px;font-weight:900">我畫的！</span>
-          <div id="s2-ring" class="ring"></div>
-        </div>
-        <div id="s2-pill" class="abs" style="left:0;right:0;top:1200px;text-align:center"><span class="pill" style="font-size:56px;background:var(--r3)">超級漂亮！</span></div>
+        <img id="s2-girl" class="abs" src="assets/doudou-show.svg" style="left:250px;top:370px;width:560px;height:856px" alt="" />
+        <div id="s2-pill" class="abs" style="left:0;right:0;top:1250px;text-align:center"><span class="pill" style="font-size:56px;background:var(--r3)">超級漂亮！</span></div>
       </section>
 
       <!-- S3：不催了，改玩遊戲（9.20–11.42） -->
@@ -87,32 +82,21 @@
       <!-- S4：遊戲網頁（11.42–20.26） -->
       <section id="g4" class="clip scene" data-start="11.42" data-duration="8.84" data-track-index="1">
         <div id="s4-tag" class="abs" style="left:0;right:0;top:200px;text-align:center"><span class="pill" style="font-size:56px">小任務大冒險</span></div>
-        <div id="s4-phone" class="abs" style="left:230px;top:320px;width:620px;height:990px;border-radius:70px;border:14px solid rgba(244,241,232,0.35);background:rgba(31,177,195,0.12);overflow:hidden">
-          <div id="s4-bz" class="abs" style="inset:0"></div>
-        </div>
-        <div id="s4-task" class="abs" style="left:280px;top:380px;width:520px;height:130px;border-radius:30px;background:var(--ink);color:var(--bg);display:flex;align-items:center;gap:22px;padding:0 30px">
-          <span class="emo" style="font-size:78px">🛁</span>
-          <b style="font-size:56px;font-weight:900">洗澡</b>
-          <span style="margin-left:auto;font-size:40px;font-weight:700">15 分鐘</span>
-        </div>
-        <svg id="s4-timer" class="abs" style="left:330px;top:560px" width="420" height="420" viewBox="0 0 420 420">
-          <circle cx="210" cy="210" r="180" fill="none" stroke="rgba(244,241,232,0.18)" stroke-width="30" />
-          <circle id="s4-arc" cx="210" cy="210" r="180" fill="none" stroke="#1fb1c3" stroke-width="30" stroke-linecap="round" stroke-dasharray="1131" stroke-dashoffset="0" transform="rotate(-90 210 210)" />
-        </svg>
-        <div id="s4-num" class="abs" style="left:330px;top:560px;width:420px;height:420px;display:grid;place-items:center;font-size:112px;font-weight:900;font-variant-numeric:tabular-nums">15:00</div>
-        <div id="s4-stars" class="abs" style="left:285px;top:1040px;width:510px;display:flex;justify-content:space-between">
-          <div class="star"><span id="st1" class="emo">⭐</span></div>
-          <div class="star"><span id="st2" class="emo">⭐</span></div>
-          <div class="star"><span id="st3" class="emo">⭐</span></div>
-        </div>
-        <div id="s4-happy" class="abs emo" style="left:740px;top:560px;font-size:190px">😆</div>
+        <div id="s4-phone" class="abs" style="left:230px;top:310px;width:620px;height:1010px;border-radius:70px;border:14px solid rgba(244,241,232,0.35);background:#ffffff;overflow:hidden"></div>
+      </section>
+
+      <!-- S4 真正的遊戲畫面（直接放在舞台下，自己計時） -->
+        <video id="s4-rec" class="clip abs" src="assets/game-rec.mp4" muted playsinline data-start="11.42" data-duration="8.84" data-track-index="2" style="left:244px;top:324px;width:592px;height:962px;border-radius:56px;object-fit:cover"></video>
+      <section id="g4b" class="clip scene" data-start="11.42" data-duration="8.84" data-track-index="3">
+        <div id="s4-bz" class="abs" style="left:244px;top:324px;width:592px;height:962px;overflow:hidden;border-radius:56px"></div>
+        <img id="s4-happy" class="abs" src="assets/doudou-yeah.svg" style="left:740px;top:820px;width:300px;height:459px" alt="" />
       </section>
 
       <!-- S5：我完成了！（20.26–22.36） -->
       <section id="g5" class="clip scene" data-start="20.26" data-duration="2.10" data-track-index="1">
-        <div id="s5-girl" class="abs emo" style="left:130px;top:520px;font-size:300px">👧</div>
-        <div id="s5-stamp" class="abs" style="left:590px;top:500px;width:340px;height:340px;border-radius:50%;background:var(--r4);color:var(--hi);display:grid;place-items:center;font-size:220px;font-weight:900;line-height:1">✓</div>
-        <div id="s5-txt" class="abs" style="left:0;right:0;top:960px;text-align:center;font-size:140px;font-weight:900;line-height:1.2">我完成了！</div>
+        <img id="s5-girl" class="abs" src="assets/doudou-yeah.svg" style="left:110px;top:380px;width:400px;height:612px" alt="" />
+        <div id="s5-stamp" class="abs" style="left:600px;top:480px;width:340px;height:340px;border-radius:50%;background:var(--r4);color:var(--hi);display:grid;place-items:center;font-size:220px;font-weight:900;line-height:1">✓</div>
+        <div id="s5-txt" class="abs" style="left:0;right:0;top:1060px;text-align:center;font-size:140px;font-weight:900;line-height:1.2">我完成了！</div>
       </section>
 
       <!-- S6：不是不想洗，是太無聊（22.36–25.98） -->
@@ -152,9 +136,9 @@
       <!-- 字幕（prepare-composition.py 依 transcript.srt 產生）；CTA 大字出現後隱藏 -->
       <div id="captions" class="clip" data-start="0" data-duration="35.09" data-track-index="5" data-hide-from="28.64">
         <!-- CAPTIONS:BEGIN -->
-        <p data-s="0.00" data-e="1.76">豆豆，去洗澡囉～</p>
+        <p data-s="0.00" data-e="1.76">荳荳，去洗澡囉～</p>
         <p data-s="1.76" data-e="2.42">好！</p>
-        <p data-s="2.42" data-e="4.84">豆豆！洗澡！</p>
+        <p data-s="2.42" data-e="4.84">荳荳！洗澡！</p>
         <p data-s="4.84" data-e="7.54">等一下啦～看我剛剛畫的畫</p>
         <p data-s="7.54" data-e="9.20">超級漂亮的喔！</p>
         <p data-s="9.20" data-e="11.42">後來我不催了，改玩遊戲</p>
@@ -197,12 +181,10 @@
 
       // S2（4.84–9.20）
       fadeUp("#s2-title", 4.9);
+      gsap.set("#s2-pill", { opacity: 0 });
       pop("#s2-girl", 5.0);
-      gsap.set(["#s2-art", "#s2-ring", "#s2-pill"], { opacity: 0 });
-      pop("#s2-art", 6.54);
-      fadeIn("#s2-ring", 8.18);
-      breathe("#s2-ring", 8.2, 9.15, 1.02);
-      fadeUp("#s2-pill", 8.3);
+      breathe("#s2-girl", 6.54, 8.2, 1.03);
+      pop("#s2-pill", 8.18);
 
       // S3（9.20–11.42）
       gsap.set(["#s3-a", "#s3-b"], { opacity: 0 });
@@ -213,24 +195,8 @@
       pop("#s3-b", 10.62);
 
       // S4（11.42–20.26）
-      gsap.set(["#s4-phone", "#s4-task", "#s4-timer", "#s4-num", "#s4-stars", "#st1", "#st2", "#st3", "#s4-happy"], { opacity: 0 });
+      gsap.set("#s4-happy", { opacity: 0 });
       fadeUp("#s4-tag", 11.5);
-      fadeIn("#s4-phone", 12.24);
-      slideIn("#s4-task", 12.68);
-      fadeIn("#s4-timer", 13.98);
-      fadeIn("#s4-stars", 14.2);
-      pop("#s4-num", 14.48);
-      // 倒數：從 14.6 秒開始真的一秒一秒往下數（15:00 → 14:54）
-      const clock = { s: 900 };
-      const numEl = document.getElementById("s4-num");
-      tl.to(clock, {
-        s: 900 - 5.66, duration: 5.66, ease: "none",
-        onUpdate: () => { const v = Math.ceil(clock.s); numEl.textContent = String(Math.floor(v / 60)).padStart(2, "0") + ":" + String(v % 60).padStart(2, "0"); }
-      }, 14.6);
-      tl.fromTo("#s4-arc", { attr: { "stroke-dashoffset": 0 } }, { attr: { "stroke-dashoffset": 1131 * 5.66 / 900 }, duration: 5.66, ease: "none" }, 14.6);
-      pop("#st1", 16.68);
-      pop("#st2", 16.94);
-      pop("#st3", 17.12);
       // 泡泡：決定性的位置與時間（不用亂數）
       const bz = document.getElementById("s4-bz");
       const xs = [60, 470, 150, 380, 250, 520, 90, 330, 440, 200];
@@ -238,7 +204,7 @@
         const b = document.createElement("div");
         b.className = "fz abs";
         const sz = 34 + (i * 17) % 40;
-        b.style.cssText = `left:${x}px;top:960px;width:${sz}px;height:${sz}px`;
+        b.style.cssText = `left:${x}px;top:900px;width:${sz}px;height:${sz}px`;
         bz.appendChild(b);
         tl.fromTo(b, { y: 0, opacity: 0 }, { y: -900, opacity: 1, duration: 2.4, ease: "none" }, 17.62 + i * 0.22);
         tl.to(b, { opacity: 0, duration: 0.4, ease: "none" }, 17.62 + i * 0.22 + 2.0);
