@@ -56,3 +56,10 @@
 1. ~~S6 露不露臉~~ → 使用者決定：露臉。
 2. S12 地球儀合照有露臉（遠景），要不要換別的畫面？
 3. 結尾 CTA 先用「留言『包車』」，要改的話跟我說。
+
+## 配音版（2026-12-08）
+
+- 使用者照 `script/voiceover.md` 錄了 13 段（一句一檔），用 `scripts/assemble-voice.py` 接成 `inputs/voice-self.m4a`，整體加快 8%，總長 35.16 秒。
+- 每句的起訖在 `storyboard/voice-lines.json`；`build-bg.py` 依此重新算每個畫面的長度（畫面、素材、順序不變）。
+- 字幕改成照錄音的講法（`script/voiceover-recorded.txt`）。咖哩那句沒唸店名，店名改放在左上標籤「Kush Kush・箕面」；結尾問句改為「想知道包車資訊？」。
+- 無聲版的時間表保留在 `storyboard/timing-silent/`。

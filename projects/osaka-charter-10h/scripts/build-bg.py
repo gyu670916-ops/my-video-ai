@@ -18,23 +18,44 @@ def find(key):
     return m[0]
 
 # (素材, 起點秒, 使用秒數, 輸出秒數) ；照片：('photo', 檔, 輸出秒數, 動作)
+# 每個畫面（S1…S13）的素材；同一畫面有兩段時用比例分。
+# ("v", 素材, 起點秒, 畫面編號, 比例)；("p", 照片, 畫面編號, 比例, 動作)
 PLAN = [
-    ("v", "IMG_7894", 0.0, 2.2667, 2.45),
-    ("v", "11302026182856376", 0.8, 2.74, 2.74),   # 改用城堡投影（村莊人潮太多，馬賽克效果差）
-    ("v", "IMG_7867", 0.0, 1.58, 2.97),
-    ("v", "IMG_7870", 0.0, 1.33, 2.08),
-    ("v", "IMG_7995", 0.0, 2.16, 2.97),
-    ("p", "0394566d-image", 2.30, "pan"),      # 達摩牆：由本人橫移到大達摩
-    ("p", "73740499-image", 2.07, "zoom"),     # 咖哩
-    ("v", "IMG_8028", 0.5, 2.08, 2.08),
-    ("v", "IMG_8044", 7.0, 1.30, 1.30),
-    ("v", "IMG_8035", 1.0, 1.00, 1.00),
-    ("v", "IMG_8050", 0.3, 1.50, 1.50),
-    ("p", "817962b1-image", 1.47, "zoom"),     # PIER 41
-    ("v", "11302026182856376", 5.3, 2.30, 2.30),
-    ("v", "IMG_1277", 0.0, 3.41, 3.41),
-    ("v", "11302026180431622", 0.0, 3.78, 4.37),
+    ("v", "IMG_7894", 0.0, 1, 1.0),
+    ("v", "11302026182856376", 0.8, 2, 1.0),   # 城堡投影（村莊人潮太多，馬賽克效果差）
+    ("v", "IMG_7867", 0.0, 3, 1.0),
+    ("v", "IMG_7870", 0.0, 4, 1.0),
+    ("v", "IMG_7995", 0.0, 5, 1.0),
+    ("p", "0394566d-image", 6, 1.0, "pan"),      # 達摩牆：由本人橫移到大達摩
+    ("p", "73740499-image", 7, 1.0, "zoom"),     # 咖哩
+    ("v", "IMG_8028", 0.5, 8, 1.0),
+    ("v", "IMG_8044", 7.0, 9, 0.56),
+    ("v", "IMG_8035", 1.0, 9, 0.44),
+    ("v", "IMG_8050", 0.3, 10, 0.5),
+    ("p", "817962b1-image", 10, 0.5, "zoom"),    # PIER 41
+    ("v", "11302026182856376", 5.3, 11, 1.0),
+    ("v", "IMG_1277", 0.0, 12, 1.0),
+    ("v", "11302026180431622", 0.0, 13, 1.0),
 ]
+
+# 畫面時間：有配音就用 storyboard/voice-lines.json（每句一個畫面），否則用無聲版 timing
+VL = PROJ / "storyboard/voice-lines.json"
+if VL.exists():
+    vl = json.load(open(VL))
+    starts = [0.0] + [l["start"] - 0.08 for l in vl["lines"][1:]]
+    SCENES = [round(b - a, 3) for a, b in zip(starts, starts[1:] + [vl["total"]])]
+else:
+    lines = json.load(open(PROJ / "storyboard/timing/lines.json"))
+    lines = lines if isinstance(lines, list) else lines["lines"]
+    starts = [0.0] + [l["start"] - 0.15 for l in lines[1:]]
+    end = float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+                                str(PROJ / "inputs/silent.m4a")], capture_output=True, text=True).stdout)
+    SCENES = [round(b - a, 3) for a, b in zip(starts, starts[1:] + [end])]
+print("畫面秒數", SCENES)
+
+def vdur(p):
+    return float(subprocess.run(["ffprobe", "-v", "error", "-show_entries", "format=duration", "-of", "csv=p=0",
+                                 str(p)], capture_output=True, text=True).stdout)
 
 MODEL = sys.argv[2]
 # 片段編號 → mosaic.py 參數（使用者本人用 --keep 保留不打）
@@ -58,20 +79,25 @@ FIT = f"scale={W}:{H}:force_original_aspect_ratio=increase,crop={W}:{H},setsar=1
 ENC = ["-an", "-c:v", "libx264", "-preset", "medium", "-crf", "17", "-pix_fmt", "yuv420p", "-r", str(FPS)]
 
 segs = []
+cum = 0.0
 for i, item in enumerate(PLAN):
     final_seg = TMP / f"s{i:02d}.mp4"
     out = TMP / f"s{i:02d}_raw.mp4"
     if item[0] == "v":
-        _, key, ss, use, dur = item
+        _, key, ss, sc, frac = item
         src = find(key)
+        dur = SCENES[sc - 1] * frac
+        use = min(dur, vdur(src) - ss - 0.05)
+        nfr = round((cum + dur) * FPS) - round(cum * FPS); cum += dur
         speed = dur / use
-        vf = (TONEMAP if is_hdr(src) else "") + f"setpts=(PTS-STARTPTS)*{speed:.5f},fps={FPS}," + FIT + ",format=yuv420p"
+        vf = (TONEMAP if is_hdr(src) else "") + f"setpts=(PTS-STARTPTS)*{speed:.5f},fps={FPS},tpad=stop_mode=clone:stop_duration=0.3," + FIT + ",format=yuv420p"
         cmd = ["ffmpeg", "-v", "error", "-y", "-ss", str(ss), "-t", f"{use:.3f}", "-i", str(src),
-               "-vf", vf, "-t", f"{dur:.3f}"] + ENC + [str(out)]
+               "-vf", vf, "-frames:v", str(nfr)] + ENC + [str(out)]
     else:
-        _, key, dur, move = item
+        _, key, sc, frac, move = item
         src = find(key)
-        n = round(dur * FPS)
+        dur = SCENES[sc - 1] * frac
+        n = round((cum + dur) * FPS) - round(cum * FPS); cum += dur
         if move == "pan":
             # 2576x1932 橫式照片 → 縮放成高 1920，橫移裁切 1080 寬
             # 寬 2560；本人約在 x 300–1000，大達摩約在 x 1250–2350

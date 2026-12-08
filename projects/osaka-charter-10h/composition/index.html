@@ -39,16 +39,16 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="35.01" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="35.16" data-width="1080" data-height="1920">
 
-      <audio id="voice" src="silent.m4a" data-start="0" data-duration="35.01" data-track-index="9" data-volume="1"></audio>
+      <audio id="voice" src="voice-self.m4a" data-start="0" data-duration="35.16" data-track-index="9" data-volume="1"></audio>
 
       <!-- 背景：使用者實拍片段與照片（scripts/build-bg.py 剪好，無聲） -->
       <video id="bg" class="clip" src="bg.mp4" muted playsinline
-        data-start="0" data-duration="34.96" data-track-index="0"></video>
+        data-start="0" data-duration="35.13" data-track-index="0"></video>
 
-      <!-- S3：包車 10 小時時間軸（5.19–8.16） -->
-      <section id="g3" class="clip scene" data-start="5.19" data-duration="2.97" data-track-index="1">
+      <!-- S3：包車 10 小時時間軸（4.78–7.82） -->
+      <section id="g3" class="clip scene" data-start="4.78" data-duration="3.04" data-track-index="1">
         <div id="s3-dim" class="dim"></div>
         <div id="s3-hrs" class="abs" style="left:0;right:0;top:470px;text-align:center;line-height:1">
           <span style="font-size:96px;font-weight:900">包車</span>
@@ -65,29 +65,29 @@
       </section>
 
       <!-- S4：勝尾寺 11:15 -->
-      <section id="g4" class="clip scene" data-start="8.16" data-duration="2.08" data-track-index="1">
+      <section id="g4" class="clip scene" data-start="7.82" data-duration="2.58" data-track-index="1">
         <div id="s4-tag" class="abs tag"><span class="emo">⛩️</span>11:15</div>
       </section>
 
       <!-- S7：箕面 午餐 -->
-      <section id="g7" class="clip scene" data-start="15.51" data-duration="2.07" data-track-index="1">
-        <div id="s7-tag" class="abs tag"><span class="emo">🍛</span>箕面</div>
+      <section id="g7" class="clip scene" data-start="15.42" data-duration="3.06" data-track-index="1">
+        <div id="s7-tag" class="abs tag"><span class="emo">🍛</span>Kush Kush・箕面</div>
       </section>
 
       <!-- S8：環球影城 -->
-      <section id="g8" class="clip scene" data-start="17.58" data-duration="2.08" data-track-index="1">
+      <section id="g8" class="clip scene" data-start="18.48" data-duration="2.47" data-track-index="1">
         <div id="s8-tag" class="abs tag"><span class="emo">🎢</span>16:00</div>
       </section>
 
       <!-- S12：20:00 收工 -->
-      <section id="g12" class="clip scene" data-start="27.23" data-duration="3.41" data-track-index="1">
+      <section id="g12" class="clip scene" data-start="27.32" data-duration="3.15" data-track-index="1">
         <div id="s12-tag" class="abs tag"><span class="emo">🌙</span>20:00</div>
       </section>
 
-      <!-- S13：CTA（30.64–35.01） -->
-      <section id="g13" class="clip scene" data-start="30.64" data-duration="4.37" data-track-index="1">
+      <!-- S13：CTA（30.47–35.16） -->
+      <section id="g13" class="clip scene" data-start="30.47" data-duration="4.69" data-track-index="1">
         <div id="s13-dim" class="dim"></div>
-        <div id="s13-q" class="abs" data-cta="question" style="left:65px;right:65px;top:520px;text-align:center;font-size:92px;font-weight:900;line-height:1.3">想要這條路線？</div>
+        <div id="s13-q" class="abs" data-cta="question" style="left:65px;right:65px;top:520px;text-align:center;font-size:92px;font-weight:900;line-height:1.3">想知道包車資訊？</div>
         <div id="s13-card" class="abs" style="left:110px;top:780px;width:860px;height:360px;border-radius:48px;background:var(--hi);color:var(--bg);display:flex;align-items:center;justify-content:center;gap:28px">
           <span class="emo" style="font-size:110px">💬</span>
           <span style="font-size:84px;font-weight:900">留言</span>
@@ -96,22 +96,25 @@
       </section>
 
       <!-- 字幕（prepare-composition.py 依 transcript.srt 產生）；CTA 出現後隱藏 -->
-      <div id="captions" class="clip" data-start="0" data-duration="35.01" data-track-index="5" data-hide-from="30.64">
+      <div id="captions" class="clip" data-start="0" data-duration="35.16" data-track-index="5" data-hide-from="30.47">
         <!-- CAPTIONS:BEGIN -->
-        <p data-s="0.00" data-e="2.60">早上還在山上看紅葉</p>
-        <p data-s="2.60" data-e="5.34">晚上已經站在霍格華茲前</p>
-        <p data-s="5.34" data-e="8.31">包車10小時，10:00 出發</p>
-        <p data-s="8.31" data-e="10.39">第一站｜箕面・勝尾寺</p>
-        <p data-s="10.39" data-e="13.36" style="font-size:71px">11月底，楓葉紅滿整條步道</p>
-        <p data-s="13.36" data-e="15.66">整面牆都是「勝」字達摩</p>
-        <p data-s="15.66" data-e="17.73" style="font-size:71px">中午｜Kush Kush 印度咖哩</p>
-        <p data-s="17.73" data-e="19.81">下午｜大阪環球影城</p>
-        <p data-s="19.81" data-e="22.11">侏羅紀乘船＋雲霄飛車</p>
-        <p data-s="22.11" data-e="25.08" style="font-size:66px">傍晚的碼頭，天空變成粉紅色</p>
-        <p data-s="25.08" data-e="27.38">天黑後，城堡投影開場</p>
-        <p data-s="27.38" data-e="28.71">20:00 收工</p>
-        <p data-s="28.71" data-e="30.79">全程不用自己轉車</p>
-        <p data-s="30.79" data-e="33.41" style="font-size:66px">想要這條路線？留言「包車」</p>
+        <p data-s="0.00" data-e="2.12">早上還在山上看紅葉</p>
+        <p data-s="2.12" data-e="4.74">晚上就站在霍格華茲前了</p>
+        <p data-s="4.74" data-e="6.54">這是我包車10小時的</p>
+        <p data-s="6.54" data-e="8.24">大阪一日路線</p>
+        <p data-s="8.24" data-e="10.24">第一站，箕面勝尾寺</p>
+        <p data-s="10.24" data-e="13.24" style="font-size:66px">11月底，楓葉還紅滿整條步道</p>
+        <p data-s="13.24" data-e="15.42">整面牆都是「勝」字達摩</p>
+        <p data-s="15.42" data-e="16.70">中午吃了一頓</p>
+        <p data-s="16.70" data-e="18.26">超道地的印度咖哩</p>
+        <p data-s="18.26" data-e="20.68">下午直接殺去環球影城</p>
+        <p data-s="20.68" data-e="22.76">侏羅紀、雲霄飛車都玩到</p>
+        <p data-s="22.76" data-e="25.34" style="font-size:66px">傍晚的碼頭，天空變成粉紅色</p>
+        <p data-s="25.34" data-e="27.50">天黑後，城堡投影開場</p>
+        <p data-s="27.50" data-e="28.82">晚上8點收工</p>
+        <p data-s="28.82" data-e="30.58">全程不用自己轉車</p>
+        <p data-s="30.58" data-e="32.20">想知道包車資訊的</p>
+        <p data-s="32.20" data-e="33.96">留言「包車」我傳給你！</p>
         <!-- CAPTIONS:END -->
       </div>
     </div>
@@ -128,24 +131,24 @@
       };
 
       // S3 時間軸
-      fadeIn("#s3-dim", 5.19, 0.55, 0.3);
-      pop("#s3-hrs", 5.34);
-      fadeIn(["#s3-track", "#s3-d0", "#s3-t0"], 5.6);
-      tl.fromTo("#s3-bar", { scaleX: 0 }, { scaleX: 1, duration: 1.4, ease: "power1.inOut" }, 5.8);
-      fadeIn(["#s3-d1", "#s3-t1"], 6.9);
-      fadeUp("#s3-stops", 6.1);
+      fadeIn("#s3-dim", 4.78, 0.55, 0.3);
+      pop("#s3-hrs", 4.86);
+      fadeIn(["#s3-track", "#s3-d0", "#s3-t0"], 5.1);
+      tl.fromTo("#s3-bar", { scaleX: 0 }, { scaleX: 1, duration: 1.4, ease: "power1.inOut" }, 5.3);
+      fadeIn(["#s3-d1", "#s3-t1"], 6.4);
+      fadeUp("#s3-stops", 5.6);
 
       // 小標籤
-      slideIn("#s4-tag", 8.31);
-      slideIn("#s7-tag", 15.66);
-      slideIn("#s8-tag", 17.73);
-      slideIn("#s12-tag", 27.38);
+      slideIn("#s4-tag", 7.95);
+      slideIn("#s7-tag", 15.5);
+      slideIn("#s8-tag", 18.56);
+      slideIn("#s12-tag", 27.4);
 
       // S13 CTA
-      fadeIn("#s13-dim", 30.64, 0.6, 0.4);
-      fadeUp("#s13-q", 30.79);
-      pop("#s13-card", 31.6);
-      breathe("#s13-kw", 32.1, 34.9);
+      fadeIn("#s13-dim", 30.47, 0.6, 0.4);
+      fadeUp("#s13-q", 30.55);
+      pop("#s13-card", 31.3);
+      breathe("#s13-kw", 31.8, 35.0);
 
       // 字幕
       const hideFrom = +document.getElementById("captions").dataset.hideFrom || Infinity;
@@ -156,7 +159,7 @@
         tl.set(p, { opacity: 0 }, e);
       });
 
-      tl.set({}, {}, 35.01);
+      tl.set({}, {}, 35.16);
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;
     </script>

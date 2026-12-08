@@ -2,11 +2,11 @@
   "title": "包車10小時：勝尾寺＋環球影城一日遊",
   "brand": "（未設定：單次旅遊影片）",
   "mode": "A",
-  "silent": true,
+  "silent": false,
   "footage": "實拍片段＋照片（使用者上傳，不進 Git）",
   "target_seconds": 35,
   "cta": {
-    "question": "想要這條路線？",
+    "question": "想知道包車資訊？",
     "action": "留言「包車」",
     "keyword": "包車"
   },
@@ -14,5 +14,6 @@
     "px": 76,
     "line_units": 11.3,
     "keywords": []
-  }
+  },
+  "voice": "inputs/voice-self.m4a（本人錄音，一句一檔接成，整體加快 8%）"
 }
