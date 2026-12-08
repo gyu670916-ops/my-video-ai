@@ -80,6 +80,15 @@ body.parent .add{display:block}
 .chart{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:6px;background:var(--tile);border-radius:20px;padding:14px}
 .dot{aspect-ratio:1;border-radius:50%;border:2px dashed var(--line)}
 .dot.on{border:0;background:var(--yel);box-shadow:inset 0 -3px 0 #e6b400}
+.boxw{display:flex;align-items:center;gap:14px;margin-top:12px;background:var(--tile);border-radius:20px;padding:12px 14px}
+.boxw svg{width:64px;height:64px;flex:none}
+.boxw.ready svg{animation:wig 1.2s ease-in-out infinite}
+.boxw .bt{flex:1;font-weight:700}
+.boxw button{background:var(--cor);color:#fff}
+.boxw button:disabled{background:var(--line);color:var(--soft);cursor:default}
+@keyframes wig{0%,60%,100%{transform:rotate(0)}70%{transform:rotate(-8deg)}80%{transform:rotate(8deg)}90%{transform:rotate(-4deg)}}
+#dBox{display:none;margin:0 auto 6px;width:110px;height:110px}#dBox.show{display:block;animation:pop .5s cubic-bezier(.3,1.6,.5,1)}
+@media(prefers-reduced-motion:reduce){.boxw.ready svg{animation:none}}
 .hint{color:var(--soft);font-size:14px;margin:8px 0 0}
 .log{list-style:none;margin:12px 0 0;padding:0;display:grid;gap:4px;font-size:15px}
 .log li{display:flex;justify-content:space-between;gap:10px;border-bottom:1px solid var(--line);padding:4px 0}
@@ -99,6 +108,11 @@ body.parent .panel{display:grid}
 .cf{position:fixed;top:-20px;width:12px;height:16px;border-radius:3px;z-index:10;animation:fall 1.6s ease-in forwards;pointer-events:none}
 @keyframes fall{to{transform:translateY(105vh) rotate(540deg)}}
 @media(prefers-reduced-motion:reduce){.bub,.cf{display:none!important}}
+.kids{display:flex;gap:8px;flex-wrap:wrap;flex:1 1 100%;order:3}
+.kid{background:rgba(255,255,255,.2);color:#fff;border:2px solid rgba(255,255,255,.6);padding:6px 16px;font-size:16px}
+.kid.on{background:#fff;color:var(--aqd);border-color:#fff}
+.kids:has(.kid:only-child){display:none}
+body.parent .kids{display:flex}
 footer{color:var(--soft);font-size:13px}
 </style>
 </head>
@@ -106,6 +120,7 @@ footer{color:var(--soft);font-size:13px}
 <header class="band"><div class="wrap">
   <h1>小任務大冒險</h1>
   <div class="jar" aria-live="polite"><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="21" fill="currentColor"/><circle cx="24" cy="24" r="15" fill="#ffe27a"/><path d="M24 13l3.4 7 7.6.8-5.7 5.1 1.6 7.6L24 29.6l-6.9 3.9 1.6-7.6-5.7-5.1 7.6-.8z" fill="#e6a700"/></svg><b class="num" id="pts">0</b><span>點</span></div>
+  <div class="kids" id="kids" role="tablist" aria-label="選擇孩子"></div>
   <button class="pbtn" id="pbtn" title="按住 1 秒進入家長模式">家長模式</button>
 </div></header>
 
@@ -139,6 +154,7 @@ footer{color:var(--soft);font-size:13px}
   <div>
     <h2>集點卡</h2>
     <div class="chart" id="chart"></div>
+    <div class="boxw" id="boxw"><svg viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="20" width="34" height="23" rx="3" fill="#ff6b5b"/><rect x="5" y="14" width="38" height="9" rx="2" fill="#ff8a7d"/><rect x="21" y="14" width="6" height="29" fill="#ffd23f"/><path d="M24 14c-3-7-12-9-11-3 1 3 7 3 11 3zM24 14c3-7 12-9 11-3-1 3-7 3-11 3z" fill="#ffd23f"/><text x="24" y="38" text-anchor="middle" font-size="11" font-weight="900" fill="#fff">?</text></svg><div class="bt" id="boxTxt"></div><button id="openBox">開盲盒！</button></div>
     <p class="hint" id="chartHint"></p>
     <ul class="log" id="log"></ul>
   </div>
@@ -148,10 +164,17 @@ footer{color:var(--soft);font-size:13px}
   <div class="panel">
     <h2 style="margin:0">家長設定</h2>
     <div class="row">
+      <label>這位孩子的名字<input id="kidName" type="text" maxlength="10"></label>
+      <button id="kidAdd">＋ 加一位孩子</button>
+      <button class="del" id="kidDel">刪除這位孩子</button>
+    </div>
+    <p class="hint" style="margin:0">每位孩子的任務、點數、集點卡、盲盒都是分開的。新增時會先複製目前這位的任務和獎勵，再自己改。</p>
+    <div class="row">
       <label>超過時間才完成，給多少點？<select id="late"><option value="half">一半（無條件進位）</option><option value="full">全部照給</option><option value="zero">不給，下次再挑戰</option></select></label>
       <label>提早完成，每早 1 分鐘多給<select id="early"><option value="0">不加分</option><option value="1">1 點</option><option value="2">2 點</option><option value="3">3 點</option></select></label>
-      <label>集點卡每張幾格<select id="card"><option>10</option><option>20</option><option>30</option></select></label>
+      <label>集點卡每張幾格（集滿開盲盒）<select id="card"><option>5</option><option>10</option><option>20</option></select></label>
     </div>
+    <label>盲盒裡的驚喜（一行一個，開的時候隨機抽一個）<textarea id="prizes" rows="4"></textarea></label>
     <div class="row">
       <label>手動加減點數<input id="adj" type="number" inputmode="numeric" value="5"></label>
       <label>原因<input id="adjWhy" type="text" value="主動幫忙收碗"></label>
@@ -167,7 +190,7 @@ footer{color:var(--soft);font-size:13px}
   <footer><p>小提醒：獎勵是用來「幫忙開始」，不是交換條件。孩子做到了，先給擁抱和一句具體的稱讚，點數是加碼。</p></footer>
 </div></section>
 
-<div class="dlg" id="dlg" role="dialog" aria-modal="true"><div class="box"><div id="dStars"></div><div class="big2 num" id="dBig"></div><p id="dTxt" style="font-size:18px;font-weight:700"></p><div class="ctl" id="dBtns"></div></div></div>
+<div class="dlg" id="dlg" role="dialog" aria-modal="true"><div class="box"><svg id="dBox" viewBox="0 0 48 48" aria-hidden="true"><rect x="7" y="22" width="34" height="21" rx="3" fill="#ff6b5b"/><rect x="21" y="22" width="6" height="21" fill="#ffd23f"/><rect x="4" y="8" width="40" height="9" rx="2" fill="#ff8a7d" transform="rotate(-18 4 17)"/><path d="M24 4l2 5 5 .5-4 3.5 1 5-4-3-4 3 1-5-4-3.5 5-.5z" fill="#ffd23f"/></svg><div id="dStars"></div><div class="big2 num" id="dBig"></div><p id="dTxt" style="font-size:18px;font-weight:700"></p><div class="ctl" id="dBtns"></div></div></div>
 
 <script>
 {
@@ -183,7 +206,13 @@ box:'<path d="M5 17l19-9 19 9v21l-19 9-19-9z"/><path d="M5 17l19 9 19-9M24 26v21
 star:'<path d="M24 3l6 13 14 1.5-10.5 9.5 3 14L24 34l-12.5 7 3-14L4 17.5 18 16z"/>'};
 const INAMES={bath:'洗澡',tooth:'刷牙',shirt:'換衣服',book:'看書',bag:'書包',moon:'睡覺',bowl:'吃飯',box:'收玩具',star:'其他'};
 const GIFT='<svg viewBox="0 0 48 48" fill="currentColor" aria-hidden="true"><rect x="5" y="17" width="38" height="10" rx="2"/><rect x="8" y="27" width="32" height="17" rx="2" opacity=".75"/><path d="M24 17v27" stroke="#fff" stroke-width="4"/><path d="M24 17c-4-8-15-11-13-3 1 3 9 3 13 3zM24 17c4-8 15-11 13-3-1 3-9 3-13 3z"/></svg>';
-const K='kid-quest-v1';
+const K0='kid-quest-v1',KK='kid-quest-kids';
+let KIDS;try{KIDS=JSON.parse(localStorage.getItem(KK))}catch(e){}
+if(!KIDS||!Array.isArray(KIDS.list)||!KIDS.list.length)KIDS={list:[{id:'k1',name:'荳荳'}],cur:'k1'};
+if(!KIDS.list.some(k=>k.id===KIDS.cur))KIDS.cur=KIDS.list[0].id;
+const keyOf=id=>id==='k1'?K0:K0+'-'+id;
+let K=keyOf(KIDS.cur);
+const saveKids=()=>{try{localStorage.setItem(KK,JSON.stringify(KIDS))}catch(e){}};
 const today=()=>{const d=new Date();return d.getFullYear()+'-'+(d.getMonth()+1)+'-'+d.getDate()};
 const uid=()=>Math.random().toString(36).slice(2,9);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -191,19 +220,32 @@ const now=Date.now();
 const SAMPLE={
  tasks:[{id:'t0',name:'吃早餐',icon:'bowl',min:20,pts:5},{id:'t1',name:'洗澡',icon:'bath',min:15,pts:10},{id:'t2',name:'刷牙',icon:'tooth',min:3,pts:3},{id:'t3',name:'換睡衣',icon:'shirt',min:5,pts:3},{id:'t4',name:'收書包',icon:'bag',min:10,pts:5},{id:'t5',name:'睡前看一本書',icon:'book',min:15,pts:5}],
  rewards:[{id:'r1',name:'挑一張貼紙',cost:10},{id:'r2',name:'睡前多聽一個故事',cost:15},{id:'r3',name:'決定明天晚餐一道菜',cost:30},{id:'r4',name:'週末去公園玩',cost:40},{id:'r5',name:'小玩具一個',cost:80}],
- points:23,late:'half',early:1,card:10,day:today(),done:['t2'],
+ points:23,late:'half',early:1,card:5,stamps:3,prizes:['挑一張貼紙','多玩 10 分鐘','睡前多聽一個故事','小點心一份','跟爸媽玩一局桌遊'],day:today(),done:['t2'],
  log:[{t:now-6e5,n:'刷牙（準時）',p:3},{t:now-864e5,n:'洗澡（準時）',p:10},{t:now-864e5-6e5,n:'收書包（準時）',p:5},{t:now-1728e5,n:'換到：挑一張貼紙',p:-10},{t:now-1728e5-6e5,n:'洗澡（準時）',p:10}],
  run:null};
 let S;
 const hot=window.claude&&window.claude.hot;
+function loadKid(fresh){
+ if(!fresh){try{S=JSON.parse(localStorage.getItem(K))}catch(e){S=null}}
+ if(!S||!Array.isArray(S.tasks))S=JSON.parse(JSON.stringify(SAMPLE));
+ fixS();
+}
 function boot(data){
  S=data&&data.tasks?data:null;
- if(!S){try{S=JSON.parse(localStorage.getItem(K))}catch(e){S=null}}
- if(!S||!Array.isArray(S.tasks))S=JSON.parse(JSON.stringify(SAMPLE));
- if(S.day!==today()){S.day=today();S.done=[];S.stars={}}
- S.added=S.added||[];if(!S.added.includes('breakfast')){S.added.push('breakfast');if(!S.tasks.some(t=>t.name==='吃早餐'))S.tasks.unshift({id:'t0',name:'吃早餐',icon:'bowl',min:20,pts:5})}
+ loadKid(!!S);
  if(hot&&hot.snapshot)hot.snapshot(()=>S);
  renderAll();setInterval(tick,250);
+}
+function fixS(){
+ if(S.day!==today()){S.day=today();S.done=[];S.stars={}}
+ S.added=S.added||[];if(!S.added.includes('box5')){S.added.push('box5');S.card=5;if(S.stamps==null)S.stamps=Math.min(5,S.log.filter(l=>l.p>0).length%5);if(!Array.isArray(S.prizes))S.prizes=['挑一張貼紙','多玩 10 分鐘','睡前多聽一個故事','小點心一份','跟爸媽玩一局桌遊']}
+ if(!S.added.includes('breakfast')){S.added.push('breakfast');if(!S.tasks.some(t=>t.name==='吃早餐'))S.tasks.unshift({id:'t0',name:'吃早餐',icon:'bowl',min:20,pts:5})}
+}
+function switchKid(id){if(id===KIDS.cur)return;save();KIDS.cur=id;K=keyOf(id);saveKids();S=null;loadKid(false);renderAll()}
+function renderKids(){
+ $('kids').innerHTML=KIDS.list.map(k=>`<button class="kid${k.id===KIDS.cur?' on':''}" role="tab" aria-selected="${k.id===KIDS.cur}" data-kid="${k.id}">${esc(k.name)}</button>`).join('');
+ const me=KIDS.list.find(k=>k.id===KIDS.cur);if(document.activeElement!==$('kidName'))$('kidName').value=me.name;
+ $('kidDel').disabled=KIDS.list.length<2;
 }
 function save(){try{localStorage.setItem(K,JSON.stringify(S))}catch(e){}}
 const $=id=>document.getElementById(id);
@@ -235,9 +277,12 @@ function renderShop(){
   <div class="ed"><label>獎勵<input data-g="name" value="${esc(r.name)}"></label><label>需要點數<input data-g="cost" type="number" min="1" inputmode="numeric" value="${r.cost}"></label><button class="del" data-delr="${esc(r.id)}">刪除</button></div></div>`).join('')||'<p class="hint">還沒有獎勵，進家長模式新增一個吧。</p>';
 }
 function renderChart(){
- const n=+S.card||10,earned=S.log.filter(l=>l.p>0).reduce((a,l)=>a+1,0),filled=earned%n||(earned?n:0);
+ const n=+S.card||5,filled=Math.min(n,S.stamps||0),ready=filled>=n&&(S.prizes||[]).length>0;
+ $('chart').style.gridTemplateColumns=`repeat(${Math.min(n,10)},minmax(0,1fr))`;
  $('chart').innerHTML=Array.from({length:n},(_,i)=>`<div class="dot${i<filled?' on':''}"></div>`).join('');
- $('chartHint').textContent=`每完成一個任務貼一格。這張已經貼了 ${filled} / ${n} 格，集滿可以跟爸媽換一個驚喜。`;
+ $('boxw').classList.toggle('ready',ready);$('openBox').disabled=!ready;
+ $('boxTxt').textContent=ready?'集滿了！可以開盲盒囉':`再完成 ${n-filled} 個任務就能開盲盒`;
+ $('chartHint').textContent=`每完成一個任務蓋一格，蓋滿 ${n} 格開一次盲盒。`;
  $('log').innerHTML=S.log.slice(0,8).map(l=>{const d=new Date(l.t);return `<li><span>${d.getMonth()+1}/${d.getDate()} ${esc(l.n)}</span><span class="p num ${l.p>=0?'pos':'neg'}">${l.p>=0?'+':''}${l.p}</span></li>`}).join('');
 }
 function renderStage(){
@@ -259,14 +304,14 @@ function renderStage(){
  else if(r.paused)$('msg').textContent='暫停中，準備好就按繼續。';
  else $('msg').textContent=left<60000?'最後一分鐘，加油加油！':`現在完成可以拿 ${t.pts+bonusOf(left)} 點，衝呀！`;
 }
-function renderAll(){$('pts').textContent=S.points;renderTasks();renderShop();renderChart();renderStage();$('late').value=S.late;$('early').value=String(ER());$('card').value=String(S.card);save()}
+function renderAll(){renderKids();$('pts').textContent=S.points;renderTasks();renderShop();renderChart();renderStage();$('late').value=S.late;if(document.activeElement!==$('prizes'))$('prizes').value=(S.prizes||[]).join('\n');$('early').value=String(ER());$('card').value=String(S.card);save()}
 
 let audio;
 function beep(){try{audio=audio||new (window.AudioContext||window.webkitAudioContext)();[0,.25,.5].forEach((d,i)=>{const o=audio.createOscillator(),g=audio.createGain();o.frequency.value=[660,880,1100][i];g.gain.setValueAtTime(.25,audio.currentTime+d);g.gain.exponentialRampToValueAtTime(.001,audio.currentTime+d+.22);o.connect(g).connect(audio.destination);o.start(audio.currentTime+d);o.stop(audio.currentTime+d+.25)})}catch(e){}}
 function tick(){const r=S.run;if(!r||r.paused)return;if(!r.rang&&r.end<=Date.now()){r.rang=true;beep();save()}renderStage()}
 
 function confetti(){const c=['#ffd23f','#ff6b5b','#1fb1c3','#2fbf71','#ffffff'];for(let i=0;i<36;i++){const d=document.createElement('div');d.className='cf';d.style.left=Math.random()*100+'vw';d.style.background=c[i%c.length];d.style.animationDelay=Math.random()*.4+'s';document.body.appendChild(d);setTimeout(()=>d.remove(),2200)}}
-function dialog(big,txt,btns){if(!/點$/.test(big)||big.indexOf('+')!==0)$('dStars').innerHTML='';$('dBig').textContent=big;$('dTxt').textContent=txt;$('dBtns').innerHTML='';btns.forEach(([label,cls,fn])=>{const b=document.createElement('button');b.className='big '+cls;b.textContent=label;b.onclick=()=>{$('dlg').classList.remove('show');fn&&fn()};$('dBtns').appendChild(b)});$('dlg').classList.add('show');$('dBtns').firstChild.focus()}
+function dialog(big,txt,btns){$('dBox').classList.remove('show');if(!/點$/.test(big)||big.indexOf('+')!==0)$('dStars').innerHTML='';$('dBig').textContent=big;$('dTxt').textContent=txt;$('dBtns').innerHTML='';btns.forEach(([label,cls,fn])=>{const b=document.createElement('button');b.className='big '+cls;b.textContent=label;b.onclick=()=>{$('dlg').classList.remove('show');fn&&fn()};$('dBtns').appendChild(b)});$('dlg').classList.add('show');$('dBtns').firstChild.focus()}
 
 document.addEventListener('click',e=>{
  const b=e.target.closest('button');if(!b)return;
@@ -286,21 +331,31 @@ $('bdone').onclick=()=>{const r=S.run;if(!r||!r.started)return;const t=task(r.id
  const bn=bonusOf(left),early=Math.floor(left/60000),st=starsOf(left);
  S.stars=S.stars||{};S.stars[t.id]=Math.max(S.stars[t.id]||0,st);
  const p=on?t.pts+bn:S.late==='full'?t.pts:S.late==='half'?Math.ceil(t.pts/2):0;
- S.points+=p;if(!S.done.includes(t.id))S.done.push(t.id);S.log.unshift({t:Date.now(),n:t.name+(!on?'（超時完成）':bn?`（提早 ${early} 分鐘）`:'（準時）')+' '+'★'.repeat(st),p});S.run=null;renderAll();
+ S.points+=p;S.stamps=(S.stamps||0)+1;if(!S.done.includes(t.id))S.done.push(t.id);S.log.unshift({k:'task',t:Date.now(),n:t.name+(!on?'（超時完成）':bn?`（提早 ${early} 分鐘）`:'（準時）')+' '+'★'.repeat(st),p});S.run=null;renderAll();
  if(on)confetti();
  $('dStars').innerHTML=starRow(st);
  dialog('+'+p+' 點',on?(bn?`${t.name}完成！提早 ${early} 分鐘，準時 ${t.pts} 點，再加碼 ${bn} 點！`:`${t.name}完成！還剩 ${fmt(left)} 就做完了，超厲害！`):p?`${t.name}完成！雖然超過時間，還是做到了，給你 ${p} 點。`:`${t.name}完成！這次超過時間，下次一起挑戰準時吧！`,[['耶！','done',null]]);
 };
+$('kids').onclick=e=>{const b=e.target.closest('[data-kid]');if(b)switchKid(b.dataset.kid)};
+$('kidName').onchange=e=>{const v=e.target.value.trim();if(!v)return;KIDS.list.find(k=>k.id===KIDS.cur).name=v;saveKids();renderKids()};
+$('kidAdd').onclick=()=>{save();const id='k'+uid(),n=KIDS.list.length+1,c=JSON.parse(JSON.stringify(S));
+ const ns={tasks:c.tasks,rewards:c.rewards,points:0,late:c.late,early:c.early,card:c.card,stamps:0,prizes:c.prizes,day:today(),done:[],stars:{},log:[],run:null,added:c.added};
+ try{localStorage.setItem(keyOf(id),JSON.stringify(ns))}catch(e){}
+ KIDS.list.push({id,name:'孩子'+n});saveKids();switchKid(id);$('kidName').focus();$('kidName').select()};
+$('kidDel').onclick=()=>{if(KIDS.list.length<2)return;const me=KIDS.list.find(k=>k.id===KIDS.cur);
+ dialog('刪除「'+me.name+'」？','這位孩子的任務、點數、紀錄都會刪掉，不能復原。',[['確定刪除','del',()=>{try{localStorage.removeItem(K)}catch(e){}KIDS.list=KIDS.list.filter(k=>k.id!==me.id);KIDS.cur=KIDS.list[0].id;K=keyOf(KIDS.cur);saveKids();S=null;loadKid(false);renderAll()}],['算了','',null]])};
+$('openBox').onclick=()=>{const n=+S.card||5,P=(S.prizes||[]).filter(Boolean);if((S.stamps||0)<n||!P.length)return;const prize=P[Math.floor(Math.random()*P.length)];S.stamps-=n;S.log.unshift({k:'box',t:Date.now(),n:'盲盒：'+prize,p:0});renderAll();confetti();dialog('盲盒打開了！','你抽到：'+prize,[['太棒了！','done',null]]);$('dBox').classList.add('show')};
+$('prizes').onchange=e=>{S.prizes=e.target.value.split('\n').map(x=>x.trim()).filter(Boolean);renderAll()};
 $('addT').onclick=()=>{S.tasks.push({id:uid(),name:'新任務',icon:'star',min:5,pts:3});renderAll()};
 $('addR').onclick=()=>{S.rewards.push({id:uid(),name:'新獎勵',cost:20});renderAll()};
 $('late').onchange=e=>{S.late=e.target.value;save()};
 $('early').onchange=e=>{S.early=+e.target.value;renderAll()};
 $('card').onchange=e=>{S.card=+e.target.value;renderAll()};
 $('adjGo').onclick=()=>{const v=Math.round(+$('adj').value||0);if(!v)return;S.points=Math.max(0,S.points+v);S.log.unshift({t:Date.now(),n:$('adjWhy').value.trim()||'家長調整',p:v});renderAll()};
-$('undo').onclick=()=>{const l=S.log.shift();if(!l)return;S.points=Math.max(0,S.points-l.p);$('bkMsg').textContent='已取消：'+l.n;renderAll()};
+$('undo').onclick=()=>{const l=S.log.shift();if(!l)return;S.points=Math.max(0,S.points-l.p);if(l.k==='task')S.stamps=Math.max(0,(S.stamps||0)-1);if(l.k==='box')S.stamps=(S.stamps||0)+(+S.card||5);$('bkMsg').textContent='已取消：'+l.n;renderAll()};
 $('bkCopy').onclick=async()=>{const code=btoa(unescape(encodeURIComponent(JSON.stringify(S))));$('bk').value=code;try{await navigator.clipboard.writeText(code);$('bkMsg').textContent='已複製備份碼，存到記事本就好。'}catch(e){$('bkMsg').textContent='已放進上面的框框，請自己全選複製。'}};
 $('bkLoad').onclick=()=>{try{const d=JSON.parse(decodeURIComponent(escape(atob($('bk').value.trim()))));if(!Array.isArray(d.tasks))throw 0;S=d;S.run=null;if(S.day!==today()){S.day=today();S.done=[];S.stars={}}renderAll();$('bkMsg').textContent='還原好了！'}catch(e){$('bkMsg').textContent='這段備份碼讀不出來，請確認有完整貼上。'}};
-$('wipe').onclick=()=>dialog('清空？','所有任務、獎勵、點數都會回到空白。',[['確定清空','del',()=>{S={tasks:[],rewards:[],points:0,late:'half',early:1,card:10,day:today(),done:[],log:[],run:null};renderAll()}],['算了','',null]]);
+$('wipe').onclick=()=>dialog('清空？','所有任務、獎勵、點數都會回到空白。',[['確定清空','del',()=>{S={tasks:[],rewards:[],points:0,late:'half',early:1,card:5,stamps:0,prizes:['挑一張貼紙','多玩 10 分鐘','睡前多聽一個故事'],day:today(),done:[],log:[],run:null};renderAll()}],['算了','',null]]);
 
 let hold,entered=false;const pb=$('pbtn');
 const setP=on=>{document.body.classList.toggle('parent',on);pb.textContent=on?'完成設定':'家長模式'};
