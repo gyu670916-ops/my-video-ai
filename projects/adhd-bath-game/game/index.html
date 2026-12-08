@@ -189,7 +189,7 @@ const uid=()=>Math.random().toString(36).slice(2,9);
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const now=Date.now();
 const SAMPLE={
- tasks:[{id:'t1',name:'洗澡',icon:'bath',min:15,pts:10},{id:'t2',name:'刷牙',icon:'tooth',min:3,pts:3},{id:'t3',name:'換睡衣',icon:'shirt',min:5,pts:3},{id:'t4',name:'收書包',icon:'bag',min:10,pts:5},{id:'t5',name:'睡前看一本書',icon:'book',min:15,pts:5}],
+ tasks:[{id:'t0',name:'吃早餐',icon:'bowl',min:20,pts:5},{id:'t1',name:'洗澡',icon:'bath',min:15,pts:10},{id:'t2',name:'刷牙',icon:'tooth',min:3,pts:3},{id:'t3',name:'換睡衣',icon:'shirt',min:5,pts:3},{id:'t4',name:'收書包',icon:'bag',min:10,pts:5},{id:'t5',name:'睡前看一本書',icon:'book',min:15,pts:5}],
  rewards:[{id:'r1',name:'挑一張貼紙',cost:10},{id:'r2',name:'睡前多聽一個故事',cost:15},{id:'r3',name:'決定明天晚餐一道菜',cost:30},{id:'r4',name:'週末去公園玩',cost:40},{id:'r5',name:'小玩具一個',cost:80}],
  points:23,late:'half',early:1,card:10,day:today(),done:['t2'],
  log:[{t:now-6e5,n:'刷牙（準時）',p:3},{t:now-864e5,n:'洗澡（準時）',p:10},{t:now-864e5-6e5,n:'收書包（準時）',p:5},{t:now-1728e5,n:'換到：挑一張貼紙',p:-10},{t:now-1728e5-6e5,n:'洗澡（準時）',p:10}],
@@ -201,6 +201,7 @@ function boot(data){
  if(!S){try{S=JSON.parse(localStorage.getItem(K))}catch(e){S=null}}
  if(!S||!Array.isArray(S.tasks))S=JSON.parse(JSON.stringify(SAMPLE));
  if(S.day!==today()){S.day=today();S.done=[];S.stars={}}
+ S.added=S.added||[];if(!S.added.includes('breakfast')){S.added.push('breakfast');if(!S.tasks.some(t=>t.name==='吃早餐'))S.tasks.unshift({id:'t0',name:'吃早餐',icon:'bowl',min:20,pts:5})}
  if(hot&&hot.snapshot)hot.snapshot(()=>S);
  renderAll();setInterval(tick,250);
 }
