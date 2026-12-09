@@ -1,0 +1,288 @@
+<!doctype html>
+<html lang="zh-Hant" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <!-- GSAP 由 prepare-composition.py 從 node_modules 複製（不走 CDN） -->
+    <script src="vendor/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Noto Sans TC"; font-weight: 400; src: url("fonts/NotoSansTC-Regular.otf"); }
+      @font-face { font-family: "Noto Sans TC"; font-weight: 700; src: url("fonts/NotoSansTC-Bold.otf"); }
+      @font-face { font-family: "Noto Sans TC"; font-weight: 900; src: url("fonts/NotoSansTC-Black.otf"); }
+      @font-face { font-family: "Noto Color Emoji"; src: url("fonts/NotoColorEmoji.ttf"); }
+
+      /* 配色：brands/banana-dailylife/brand.md */
+      :root {
+        --bg: #1f1b16; --ink: #f4f1e8; --hi: #ffffff; --muted: #b5ae9f;
+        --r1: #e76f51; --r2: #f4a261; --r3: #ffd23f; --r4: #8a8f98;
+        --soft: rgba(244, 241, 232, 0.1);
+        /* 例外：只用在「貼標商品 7折」貼紙，照門市實物的綠色（分鏡表 Q1） */
+        --sticker: #1f8a5b;
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--bg); }
+      body { font-family: "Noto Sans TC", "Noto Color Emoji", sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+      #root { position: relative; width: 1080px; height: 1920px; background: var(--bg); overflow: hidden; }
+      .scene { position: absolute; inset: 0; }
+      .abs { position: absolute; }
+      .emo { font-family: "Noto Color Emoji", sans-serif; line-height: 1; }
+      .title { left: 65px; right: 65px; top: 300px; font-size: 108px; font-weight: 900; letter-spacing: 0.02em; line-height: 1.2; }
+      .center { left: 0; right: 0; text-align: center; }
+      .pill {
+        display: inline-flex; align-items: center; gap: 12px; white-space: nowrap;
+        background: var(--hi); color: var(--bg); border-radius: 999px;
+        padding: 13px 37px; font-size: 41px; font-weight: 900; line-height: 1.2;
+      }
+      .card {
+        background: var(--soft); border-radius: 36px;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center;
+      }
+      .ring { position: absolute; inset: -17px; border: 10px solid var(--hi); border-radius: 46px; }
+      .row {
+        left: 65px; width: 950px; height: 200px; border-radius: 32px; background: var(--soft);
+        display: flex; align-items: center; justify-content: space-between; padding: 0 36px 0 40px;
+      }
+      .row .lab { display: flex; align-items: center; gap: 24px; font-size: 52px; font-weight: 900; }
+      .row .lab .emo { font-size: 76px; }
+      .tag { border-radius: 28px; color: var(--bg); font-weight: 900; padding: 8px 34px; line-height: 1.15; }
+      .sticker {
+        border-radius: 50%; background: var(--sticker); color: #fff; border: 8px solid #fff;
+        display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1;
+      }
+      .store { width: 150px; height: 150px; border-radius: 50%; background: var(--soft); display: grid; place-items: center; position: relative; }
+      .store .emo { font-size: 80px; }
+      #warn { top: 1300px; font-size: 36px; font-weight: 700; color: var(--muted); }
+      #captions { position: absolute; left: 76px; right: 76px; top: 1375px; height: 205px; }
+      #captions p {
+        position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center;
+        text-align: center; font-size: 75px; font-weight: 700; line-height: 1.35; opacity: 0; white-space: nowrap;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="35.26" data-width="1080" data-height="1920">
+
+      <audio id="voice" src="silent.m4a" data-start="0" data-duration="35.26" data-track-index="9" data-volume="1"></audio>
+
+      <!-- S1＋S2：開場（0–7.18） -->
+      <section id="g1" class="clip scene" data-start="0" data-duration="7.18" data-track-index="1">
+        <div id="s1-call" class="abs" style="left:65px;top:190px"><span class="pill" style="font-size:48px">爸媽們看過來</span></div>
+        <h1 id="s1-title" class="abs title">超商的酒打<span style="color:var(--r3)">7 折</span>？</h1>
+        <h1 id="s2-title" class="abs title">7-11 的酒</h1>
+        <div id="s1-chip" class="abs card" style="left:340px;top:560px;width:400px;height:430px">
+          <span class="emo" style="font-size:190px">🥫</span>
+          <span style="font-size:56px;font-weight:900">罐裝調酒</span>
+          <div id="s2-ring" class="ring"></div>
+          <div id="s1-stk" class="abs sticker" style="right:-70px;top:-70px;width:190px;height:190px">
+            <span style="font-size:80px;font-weight:900">7折</span>
+          </div>
+        </div>
+        <div id="s2-pill" class="abs center" style="top:1060px">
+          <span class="pill" style="background:var(--r3);font-size:84px;padding:14px 56px">也有即期品</span>
+        </div>
+      </section>
+
+      <!-- S3＋S4：層架、貼紙（7.18–14.64） -->
+      <section id="g3" class="clip scene" data-start="7.18" data-duration="7.46" data-track-index="1">
+        <div id="s3body" class="abs" data-layout-allow-occlusion style="inset:0">
+          <h1 id="s3-title" class="abs title" style="top:200px">門市角落的架子</h1>
+          <div id="row1" class="abs row" style="top:420px">
+            <div class="lab"><span class="emo">🍟🍪</span>零食</div>
+            <div id="t1" class="tag" style="background:var(--r2);font-size:64px">5折</div>
+          </div>
+          <div id="row2" class="abs row" style="top:650px">
+            <div class="lab"><span class="emo">🥫🍋🍇</span>罐裝調酒</div>
+            <div id="t2" class="tag" style="background:var(--r3);font-size:84px">7折</div>
+            <div id="s3-ring" class="ring"></div>
+          </div>
+          <div id="row3" class="abs row" style="top:880px">
+            <div class="lab"><span class="emo">🍟🥨</span>零食</div>
+            <div id="t3" class="tag" style="background:var(--r2);font-size:64px">5折</div>
+          </div>
+        </div>
+        <div id="s4-stk" class="abs sticker" data-layout-allow-overlap style="left:300px;top:470px;width:480px;height:480px">
+          <span style="font-size:58px;font-weight:700">貼標商品</span>
+          <span style="font-size:190px;font-weight:900;margin-top:14px">7折</span>
+        </div>
+        <div id="s4-pill" class="abs center" style="top:1030px"><span class="pill" style="font-size:56px">👆 認這張</span></div>
+      </section>
+
+      <!-- S5＋S6：這一袋、不是每間都有（14.64–20.56） -->
+      <section id="g5" class="clip scene" data-start="14.64" data-duration="5.92" data-track-index="1">
+        <div id="s5body" class="abs" style="inset:0">
+          <h1 id="s5-title" class="abs title" style="top:200px">我這一袋</h1>
+          <div id="s5-bag" class="abs card" style="left:240px;top:400px;width:600px;height:500px">
+            <span class="emo" style="font-size:180px">🛍️</span>
+            <div style="display:flex;gap:6px">
+              <span class="can emo" style="font-size:70px">🥫</span><span class="can emo" style="font-size:70px">🥫</span><span class="can emo" style="font-size:70px">🥫</span><span class="can emo" style="font-size:70px">🥫</span><span class="can emo" style="font-size:70px">🥫</span><span class="can emo" style="font-size:70px">🥫</span>
+            </div>
+          </div>
+          <div id="s5-n" class="abs center" style="top:960px;line-height:1.1">
+            <span style="font-size:72px;font-weight:700">結帳 </span><span style="font-size:130px;font-weight:900;color:var(--r3)">$600 多</span>
+          </div>
+        </div>
+        <div id="s6-title" class="abs title" style="top:300px;text-align:center;left:0;right:0;font-size:96px">不是每間都有</div>
+        <div id="s6-stores" class="abs" style="left:65px;right:65px;top:620px;display:flex;justify-content:space-between">
+          <div class="store s6-dim"><span class="emo">🏪</span></div>
+          <div class="store s6-dim"><span class="emo">🏪</span></div>
+          <div id="s6-yes" class="store" style="background:var(--r3)"><span class="emo">🏪</span><div id="s6-ring" class="ring" style="border-radius:50%"></div></div>
+          <div class="store s6-dim"><span class="emo">🏪</span></div>
+          <div class="store s6-dim"><span class="emo">🏪</span></div>
+        </div>
+        <div id="s6-pill" class="abs center" style="top:880px"><span class="pill" style="font-size:56px">以門市標示為準</span></div>
+      </section>
+
+      <!-- S7：看日期（20.56–23.84） -->
+      <section id="g7" class="clip scene" data-start="20.56" data-duration="3.28" data-track-index="1">
+        <h1 id="s7-title" class="abs title" style="top:200px">買之前先看</h1>
+        <div id="s7-can" class="abs card" style="left:340px;top:400px;width:400px;height:400px">
+          <span class="emo" style="font-size:220px">🥫</span>
+        </div>
+        <div id="s7-date" class="abs" style="left:190px;top:880px;width:700px;height:150px">
+          <div class="pill" style="position:absolute;inset:0;justify-content:center;font-size:64px">有效日期 ○○/○○</div>
+          <div id="s7-ring" class="ring" style="border-radius:999px;border-color:var(--r3)"></div>
+        </div>
+        <span id="s7-mag" class="abs emo" style="left:770px;top:760px;font-size:140px">🔍</span>
+      </section>
+
+      <!-- S8：警語（23.84–26.69） -->
+      <section id="g8" class="clip scene" data-start="23.84" data-duration="2.85" data-track-index="1">
+        <div id="s8-a" class="abs center" style="top:460px">
+          <div class="emo" style="font-size:150px">🚗🚫</div>
+          <div style="font-size:120px;font-weight:900;margin-top:30px">禁止酒駕</div>
+        </div>
+        <div id="s8-b" class="abs center" style="top:900px">
+          <span class="emo" style="font-size:90px;vertical-align:middle">🔞</span>
+          <span style="font-size:80px;font-weight:900;vertical-align:middle">未成年請勿飲酒</span>
+        </div>
+      </section>
+
+      <!-- S9：結尾 CTA（26.69–35.26）；文字由 project.json 填入 -->
+      <section id="g9" class="clip scene" data-start="26.69" data-duration="8.57" data-track-index="1">
+        <div id="s9-q" class="abs" data-cta="question" style="left:176px;right:176px;top:380px;text-align:center;font-size:88px;font-weight:900;line-height:1.3">還想知道這週超商還有什麼便宜？</div>
+        <div id="s9-card" class="abs" style="left:110px;top:720px;width:860px;height:340px;border-radius:48px;background:var(--hi);color:var(--bg);display:flex;align-items:center;justify-content:center;gap:28px">
+          <span class="emo" style="font-size:110px">💬</span>
+          <span style="font-size:84px;font-weight:900">留言</span>
+          <span id="s9-kw" data-cta="keyword" style="display:inline-block;background:var(--r3);border-radius:40px;padding:10px 40px;font-size:130px;font-weight:900;line-height:1.15">啤酒</span>
+        </div>
+        <div id="s9-act" class="abs" data-cta="action-tail" style="left:65px;right:65px;top:1120px;text-align:center;font-size:60px;font-weight:700">我私訊你這週超商優惠整理！</div>
+      </section>
+
+      <!-- 全片固定警語 -->
+      <div id="warn" class="clip abs center" data-start="0" data-duration="35.26" data-track-index="4">禁止酒駕・飲酒過量，有害健康</div>
+
+      <!-- 字幕（prepare-composition.py 依 transcript.srt 產生） -->
+      <div id="captions" class="clip" data-start="0" data-duration="35.26" data-track-index="5" data-hide-from="26.69">
+        <!-- CAPTIONS:BEGIN -->
+        <p data-s="0.60" data-e="2.16">酒喝很快的爸媽</p>
+        <p data-s="2.16" data-e="4.56">這個角落你要看一下</p>
+        <p data-s="4.56" data-e="7.18">7-11 的酒，也有即期品</p>
+        <p data-s="7.18" data-e="9.40">這個架子上，零食貼五折</p>
+        <p data-s="9.40" data-e="11.36">罐裝調酒貼七折</p>
+        <p data-s="11.36" data-e="12.91">認這張綠色貼紙</p>
+        <p data-s="12.91" data-e="14.64">貼標商品七折</p>
+        <p data-s="14.64" data-e="17.27">我這一袋結帳六百多元</p>
+        <p data-s="17.27" data-e="18.60">不是每間都有</p>
+        <p data-s="18.60" data-e="20.56">以門市標示為準</p>
+        <p data-s="20.56" data-e="23.84" style="font-size:70px">買之前先看罐子上的有效日期</p>
+        <p data-s="23.84" data-e="26.69">禁止酒駕，未成年請勿飲酒</p>
+        <p data-s="26.69" data-e="28.47">還想知道這週超商</p>
+        <p data-s="28.47" data-e="30.20">還有什麼便宜？</p>
+        <p data-s="30.20" data-e="31.09">留言「啤酒」</p>
+        <p data-s="31.09" data-e="34.16" style="font-size:70px">我私訊你這週超商優惠整理！</p>
+        <!-- CAPTIONS:END -->
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const fadeUp = (s, t) => tl.fromTo(s, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, t);
+      const slideIn = (s, t) => tl.fromTo(s, { opacity: 0, x: -54 }, { opacity: 1, x: 0, duration: 0.45, ease: "power2.out" }, t);
+      const pop = (s, t) => tl.fromTo(s, { opacity: 0, y: -86, scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(2.2)" }, t);
+      const stamp = (s, t) => tl.fromTo(s, { opacity: 0, scale: 1.6 }, { opacity: 1, scale: 1, duration: 0.4, ease: "back.out(1.8)" }, t);
+      const fadeIn = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "none" }, t);
+      const fadeOut = (s, t, to = 0) => tl.to(s, { opacity: to, duration: 0.35, ease: "none" }, t);
+      const breathe = (s, t, end, scale = 1.025) => {
+        const n = Math.max(1, Math.floor((end - t) / 1.1));
+        tl.to(s, { scale, duration: 0.55, ease: "sine.inOut", yoyo: true, repeat: n * 2 - 1 }, t);
+      };
+
+      // S1（0–4.56）：標題第 0 格就在
+      gsap.set(["#s2-title", "#s2-ring", "#s1-stk", "#s2-pill"], { opacity: 0 });
+      pop("#s1-chip", 1.71);
+      stamp("#s1-stk", 2.6);
+      // S2（4.56–7.18）
+      fadeOut(["#s1-call", "#s1-title"], 4.4);
+      fadeUp("#s2-title", 4.6);
+      pop("#s2-pill", 6.11);
+      fadeIn("#s2-ring", 6.11);
+      breathe("#s2-ring", 6.4, 7.1, 1.02);
+
+      // S3（7.18–11.36）
+      gsap.set(["#t1", "#t2", "#t3", "#s3-ring", "#s4-stk", "#s4-pill"], { opacity: 0 });
+      fadeUp("#s3-title", 7.25);
+      slideIn("#row1", 7.62);
+      slideIn("#row2", 8.12);
+      slideIn("#row3", 8.62);
+      pop("#t1", 8.96);
+      pop("#t3", 9.2);
+      tl.to("#row2", { backgroundColor: "rgba(255,210,63,0.22)", duration: 0.35 }, 9.84);
+      stamp("#t2", 10.51);
+      fadeIn("#s3-ring", 10.6);
+      breathe("#s3-ring", 10.9, 11.3, 1.015);
+      // S4（11.36–14.64）
+      fadeOut("#s3body", 11.36, 0.25);
+      stamp("#s4-stk", 12.02);
+      fadeUp("#s4-pill", 12.91);
+
+      // S5（14.64–17.27）
+      gsap.set(["#s6-title", "#s6-stores", "#s6-pill", "#s5-n"], { opacity: 0 });
+      fadeUp("#s5-title", 14.7);
+      pop("#s5-bag", 15.09);
+      gsap.utils.toArray("#s5-bag .can").forEach((c, i) => {
+        tl.fromTo(c, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)" }, 15.3 + i * 0.1);
+      });
+      pop("#s5-n", 15.98);
+      // S6（17.27–20.56）
+      fadeOut("#s5body", 17.27, 0);
+      fadeUp("#s6-title", 17.35);
+      fadeIn("#s6-stores", 17.71);
+      tl.to(".s6-dim", { opacity: 0.35, duration: 0.35 }, 18.1);
+      breathe("#s6-yes", 18.2, 20.5, 1.05);
+      fadeUp("#s6-pill", 18.82);
+
+      // S7（20.56–23.84）
+      gsap.set(["#s7-date", "#s7-mag", "#s7-ring"], { opacity: 0 });
+      fadeUp("#s7-title", 20.62);
+      pop("#s7-can", 21.67);
+      pop("#s7-date", 23.0);
+      tl.fromTo("#s7-mag", { opacity: 0, x: 120 }, { opacity: 1, x: 0, duration: 0.4, ease: "power2.out" }, 23.1);
+      fadeIn("#s7-ring", 23.2);
+
+      // S8（23.84–26.69）
+      gsap.set("#s8-b", { opacity: 0 });
+      fadeUp("#s8-a", 23.86);
+      fadeUp("#s8-b", 24.73);
+
+      // S9 CTA（26.69–35.26）
+      gsap.set(["#s9-card", "#s9-act"], { opacity: 0 });
+      fadeUp("#s9-q", 26.72);
+      pop("#s9-card", 30.2);
+      breathe("#s9-kw", 30.64, 35.2, 1.06);
+      fadeUp("#s9-act", 31.31);
+
+      // 字幕
+      const hideFrom = +document.getElementById("captions").dataset.hideFrom || Infinity;
+      document.querySelectorAll("#captions p").forEach((p) => {
+        const s = +p.dataset.s, e = Math.min(+p.dataset.e, hideFrom);
+        if (s >= hideFrom) return;
+        tl.set(p, { opacity: 1 }, s);
+        tl.set(p, { opacity: 0 }, e);
+      });
+
+      tl.set({}, {}, 35.26);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
