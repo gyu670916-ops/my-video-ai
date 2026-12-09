@@ -16,7 +16,8 @@ def hdr(f): return b"b67" in subprocess.run(["ffprobe", "-v", "error", "-select_
 
 def clip(name, ss, d, slow=1.0):
     f = glob.glob(F + name + "*")[0]; o = out()
-    run(["-ss", str(ss), "-i", f, "-an", "-vf", f"{SDR if hdr(f) else ''}setpts={slow}*PTS,fps=30,{FIT},format=yuv420p", "-t", str(d), *ENC, o]); return o
+    rate = "framerate=30" if slow > 1.8 else "fps=30"   # 放很慢時用補格，動作比較順
+    run(["-ss", str(ss), "-i", f, "-an", "-vf", f"{SDR if hdr(f) else ''}setpts={slow}*PTS,{rate},{FIT},format=yuv420p", "-t", str(d), *ENC, o]); return o
 
 def img(f, d, z0, z1, fy=0.5):
     fr = round(d * 30); o = out()
@@ -34,7 +35,8 @@ G = [
   (group([clip("ce64af16", 0.2, 1.2), clip("8f924b95", 0.2, 0.55), clip("2fefdfe0", 0.5, 0.55),
           clip("97fe3f3b", 0.8, 0.55), clip("0124f023", 0.8, 0.55), clip("bf937505", 2.0, 0.8),
           img("inputs/kids-card.png", 1.45, 1.0, 1.0)]),                    "circleopen", 0.5, 8.2), # S2 門口＋快剪＋牽手 → S3 兒童卡
-  (group([img("inputs/book-cover.jpg", 5.25, 1.0, 1.25, 0.85)]),          "smoothup", 0.4, 13.0),  # S4 繪本封面
+  (group([clip("20ef5b90", 0, 2.85, 2.63),                                # S4 荳荳雙手捧繪本（慢動作）
+          img("inputs/book-cover.jpg", 2.4, 1.1, 1.3, 0.85)]),           "smoothup", 0.4, 13.0),  #    → 繪本封面特寫
   (group([clip("fc952852", 0, 5.4, 1.65)]),                               "fadewhite", 0.4, 18.0), # S5 翻繪本
   (group([clip("e12c451a", 0, 1.55), clip("371449b6", 0.5, 1.85)]),        "radial", 0.5, 21.0),    # S6 星星
   (group([clip("0c5e8e61", 0, 3.35, 1.4)]),                               "smoothleft", 0.3, 24.0), # S7 荳荳比 YA（字在人後面）
