@@ -79,6 +79,13 @@
           <div class="t split" style="font-size:104px;margin-top:14px"><span class="gold">兒童卡</span>耶誕繪本</div>
         </div>
 
+        <!-- 7–8.2 兒童卡（兒童卡畫面閃現時） -->
+        <div id="tk" class="abs block" style="top:1430px">
+          <div class="glass" style="padding:22px 64px 28px;background:rgba(18,26,58,.72)">
+            <div class="t gold" style="font-size:120px;letter-spacing:0.12em">兒童卡</div>
+          </div>
+        </div>
+
         <!-- 8.2–13 📖《魔法百貨尋寶記》 -->
         <div id="t3" class="abs block" style="top:190px">
           <div class="kicker"><span class="emo" style="font-size:40px;letter-spacing:0">📖</span>耶誕繪本</div>
@@ -140,7 +147,7 @@
         const n = Math.max(1, Math.floor((end - t) / 0.9));
         tl.fromTo(s, { opacity: 0.25, scale: 0.7 }, { opacity: 1, scale: 1.15, duration: 0.45, ease: "sine.inOut", yoyo: true, repeat: n * 2 - 1, stagger: 0.25 }, t);
       };
-      gsap.set(["#t2", "#t3", "#t4", "#cta-q", "#cta-big", "#cta"], { opacity: 0 });
+      gsap.set(["#tk", "#t2", "#t3", "#t4", "#cta-q", "#cta-big", "#cta"], { opacity: 0 });
 
       // 0–3：第 0 格就完整顯示，慢慢放大＋星光閃爍
       tl.fromTo("#t1", { scale: 1 }, { scale: 1.06, duration: 2.8, ease: "none" }, 0);
@@ -157,6 +164,9 @@
       tl.fromTo("#flash", { opacity: 0.85 }, { opacity: 0, duration: 0.35, ease: "power1.out", immediateRender: false }, 7.0);
       tl.to(["#shade-top", "#shade-bot"], { opacity: 0, duration: 0.15 }, 6.9);
       tl.to(["#shade-top", "#shade-bot"], { opacity: 1, duration: 0.3 }, 8.2);
+
+      tl.fromTo("#tk", { opacity: 0, scale: 1.15, filter: "blur(12px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "power3.out" }, 7.05);
+      blurOut("#tk", 8.0);
 
       // 8.2–13
       tl.set("#t3", { opacity: 1 }, 8.45);
