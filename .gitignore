@@ -41,3 +41,8 @@ projects/*/storyboard/qa-sheet.jpg
 projects/*/storyboard/qa-final-facebox.jpg
 projects/*/composition-overlay/
 projects/*/composition-captions/
+
+# 使用者照片素材
+projects/*/inputs/*.jpg
+projects/*/inputs/*.png
+projects/*/inputs/footage/
