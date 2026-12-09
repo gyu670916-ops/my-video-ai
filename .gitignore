@@ -6,6 +6,10 @@ projects/*/inputs/*.aac
 projects/*/inputs/*.mp4
 projects/*/inputs/*.mov
 projects/*/inputs/*.MOV
+projects/*/inputs/*.jpg
+projects/*/inputs/*.jpeg
+projects/*/inputs/*.png
+projects/*/inputs/*.heic
 projects/*/output/
 projects/*/storyboard/faces/
 projects/*/composition/renders/
