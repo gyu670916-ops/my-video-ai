@@ -30,7 +30,7 @@ def group(parts):
 
 # 段落：（片段, 進入下一段的轉場, 轉場秒數, 換段時間點）
 G = [
-  (group([clip("f4f375cc", 0.3, 3.2)]),                                   "smoothleft", 0.4, 3.0),   # S1 媽媽說悄悄話（原本的最後一幕）
+  (group([clip("f4f375cc", 1.9, 3.2)]),                                   "smoothleft", 0.4, 3.0),   # S1 媽媽直接對荳荳說悄悄話
   (group([clip("ce64af16", 0.2, 1.2), clip("8f924b95", 0.2, 0.55), clip("2fefdfe0", 0.5, 0.55),
           clip("97fe3f3b", 0.8, 0.55), clip("0124f023", 0.8, 0.55), clip("bf937505", 2.0, 0.8),
           img("inputs/kids-card.png", 1.45, 1.0, 1.0)]),                    "circleopen", 0.5, 8.2), # S2 門口＋快剪＋牽手 → S3 兒童卡
