@@ -23,6 +23,9 @@ def img(f, d, z0, z1, fy=0.5):
     fr = round(d * 30); o = out()
     run(["-loop", "1", "-i", f, "-vf", f"scale=2160:3840,zoompan=z='{z0}+({z1}-{z0})*on/{fr}':x='iw/2-(iw/zoom/2)':y='(ih-ih/zoom)*{fy}':d={fr}:s=1080x1920:fps=30,setsar=1,format=yuv420p", "-frames:v", str(fr), *ENC, o]); return o
 
+def rev(p):
+    o = out(); run(["-i", p, "-vf", "reverse", *ENC, o]); return o
+
 def group(parts):
     if len(parts) == 1: return parts[0]
     o = out(); lst = f"{tmp}/l{n[0]}.txt"
@@ -35,13 +38,12 @@ G = [
   (group([clip("ce64af16", 0.2, 1.2), clip("8f924b95", 0.2, 0.55), clip("2fefdfe0", 0.5, 0.55),
           clip("97fe3f3b", 0.8, 0.55), clip("0124f023", 0.8, 0.55), clip("bf937505", 2.0, 0.8),
           img("inputs/kids-card.png", 1.45, 1.0, 1.0)]),                    "circleopen", 0.5, 8.2), # S2 門口＋快剪＋牽手 → S3 兒童卡
-  (group([clip("20ef5b90", 0, 2.85, 2.63),                                # S4 荳荳雙手捧繪本（慢動作）
-          img("inputs/book-cover.jpg", 2.4, 1.1, 1.3, 0.85)]),           "smoothup", 0.4, 13.0),  #    → 繪本封面特寫
+  (group([(b := clip("20ef5b90", 0, 2.85, 2.63)), rev(b)]),              "smoothup", 0.4, 13.0),  # S4 荳荳雙手捧繪本（慢動作，播完倒回來）
   (group([clip("fc952852", 0, 5.4, 1.65)]),                               "fadewhite", 0.4, 18.0), # S5 翻繪本
   (group([clip("e12c451a", 0, 1.55), clip("371449b6", 0.5, 1.85)]),        "radial", 0.5, 21.0),    # S6 星星
   (group([clip("0c5e8e61", 0, 3.35, 1.4)]),                               "smoothleft", 0.3, 24.0), # S7 荳荳比 YA（字在人後面）
   (group([clip("c187d506", 0, 3.3)]),                                     "smoothleft", 0.3, 27.0), # S8 耶誕樹全景
-  (group([clip("beecfd26", 0, 3.15)]),                                    None, 0, 30.0),          # S9 寶可夢佈景
+  (group([img("inputs/book-cover.jpg", 3.15, 1.0, 1.15, 0.7)]),          None, 0, 30.0),          # S9 結尾：拿繪本在耶誕樹前
 ]
 inputs, chain, prev = [], [], "0:v"
 for i, (p, *_ ) in enumerate(G): inputs += ["-i", p]
