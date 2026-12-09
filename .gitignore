@@ -48,3 +48,6 @@ projects/*/inputs/*.png
 projects/*/inputs/footage/
 projects/*/storyboard/qa/
 projects/*/storyboard/qa2/
+projects/*/inputs/models/
+projects/*/storyboard/qa*/
+projects/*/composition/*.webm

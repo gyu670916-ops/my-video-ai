@@ -51,6 +51,11 @@
         text-align: center; font-size: 66px; font-weight: 900; line-height: 1.35; text-wrap: balance; opacity: 0;
         text-shadow: 0 0 6px rgba(0,0,0,.9), 0 3px 10px rgba(0,0,0,.8);
       }
+      /* 大字（放在人物後面） */
+      .big { left: 0; right: 0; text-align: center; font-weight: 900; line-height: 1.08; color: var(--white);
+        -webkit-text-stroke: 10px var(--navy); paint-order: stroke fill; text-shadow: 0 12px 30px rgba(0,0,0,.45); }
+      .big .hl { color: var(--gold); }
+      .fg { position: absolute; inset: 0; width: 1080px; height: 1920px; }
       #flash { inset: 0; background: #fff; opacity: 0; }
     </style>
   </head>
@@ -68,8 +73,8 @@
         <div id="flash" class="abs"></div>
         <div id="capband" class="abs" style="left:40px;right:40px;top:1440px;height:150px;border-radius:30px;background:rgba(20,30,70,.88);opacity:0"></div>
 
-        <!-- S1–S2 字卡（0–3）：第 0 格就在畫面上 -->
-        <div id="t1" class="abs card">傳說中的<span class="hl">耶誕禮物</span><span class="emo">✨</span></div>
+        <!-- S1 大字（0–3）：第 0 格就在畫面上，人物疊在字前面 -->
+        <div id="t1" class="abs big" style="top:600px;font-size:178px">傳說中的<br /><span class="hl">耶誕禮物</span><span class="emo" style="-webkit-text-stroke:0">✨</span></div>
         <!-- S3 字卡（3–7） -->
         <div id="t2" class="abs card" style="font-size:62px">新光三越<span class="hl">兒童卡</span>耶誕繪本</div>
         <!-- S5 字卡（8.2–13） -->
@@ -79,10 +84,16 @@
         <div id="t4b" class="abs card card2"><span class="emo">📍</span>全台 10 間分店</div>
 
         <!-- S8 CTA（21–30） -->
+        <!-- S7 大字（21–24）：荳荳站在字前面 -->
+        <div id="cta-big" class="abs big" style="top:560px;font-size:300px">「<span class="hl">繪本</span>」</div>
         <div id="cta-q" class="abs cta-q" data-cta="question">想知道怎麼領？</div>
         <div id="cta-box" class="abs cta-box">留言「<span data-cta="keyword">繪本</span>」<span class="emo">📖</span></div>
         <div id="cta-act" class="abs cta-act"><b>追蹤我</b>＋留言<br />我私訊你完整資訊！</div>
       </section>
+
+      <!-- 人物去背（storyboard/build-fg.py 產生），疊在字卡上、字幕下 -->
+      <video id="fg1" class="clip fg" src="fg-1.webm" muted playsinline data-start="0" data-duration="3" data-track-index="2"></video>
+      <video id="fg2" class="clip fg" src="fg-2.webm" muted playsinline data-start="21" data-duration="3" data-track-index="2"></video>
 
       <div id="captions" data-hide-from="21.2">
         <!-- CAPTIONS:BEGIN -->
@@ -113,10 +124,11 @@
       };
       // 置中元素用 xPercent，避免 GSAP 蓋掉 translateX(-50%)
       gsap.set([".card", "#cta-box"], { xPercent: -50 });
-      gsap.set(["#t2", "#t3", "#t4a", "#t4b", "#cta-q", "#cta-box", "#cta-act"], { opacity: 0 });
+      gsap.set(["#t2", "#t3", "#t4a", "#t4b", "#cta-q", "#cta-box", "#cta-act", "#cta-big"], { opacity: 0 });
 
-      // S1–S2（0–3）
-      fadeOut("#t1", 2.75);
+      // S1（0–3）：大字慢慢放大，轉場前淡出
+      tl.fromTo("#t1", { scale: 1 }, { scale: 1.08, duration: 2.8, ease: "none" }, 0);
+      fadeOut("#t1", 2.7);
       // S3（3–7）
       fadeUp("#t2", 3.2);
       fadeOut("#t2", 6.75);
@@ -124,7 +136,6 @@
       tl.fromTo("#flash", { opacity: 0.85 }, { opacity: 0, duration: 0.35, ease: "power1.out", immediateRender: false }, 7.0);
       tl.to(["#shade-top", "#shade-bot"], { opacity: 0, duration: 0.15 }, 6.9);
       tl.to(["#shade-top", "#shade-bot"], { opacity: 1, duration: 0.2 }, 8.2);
-      tl.fromTo("#flash", { opacity: 0.6 }, { opacity: 0, duration: 0.3, ease: "power1.out", immediateRender: false }, 8.2);
       fadeIn("#capband", 7.0);
       fadeOut("#capband", 8.2);
       // S5（8.2–13）
@@ -136,9 +147,11 @@
       fadeOut(["#t4a", "#t4b"], 20.75);
       // S8 CTA（21–30）
       fadeUp("#cta-q", 21.2);
-      pop("#cta-box", 22.6);
-      breathe("#cta-box", 23.2, 29.9, 1.05);
-      fadeUp("#cta-act", 24.0);
+      pop("#cta-big", 21.6);
+      fadeOut("#cta-big", 23.7);
+      pop("#cta-box", 24.1);
+      breathe("#cta-box", 24.7, 29.9, 1.05);
+      fadeUp("#cta-act", 25.0);
 
       // 字幕
       const hideFrom = +document.getElementById("captions").dataset.hideFrom || Infinity;
