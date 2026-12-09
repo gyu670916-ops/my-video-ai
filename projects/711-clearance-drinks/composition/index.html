@@ -37,6 +37,7 @@
         background: var(--soft); border-radius: 36px;
         display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 16px; text-align: center;
       }
+      .photo { display: block; object-fit: cover; border-radius: 36px; }
       .ring { position: absolute; inset: -17px; border: 10px solid var(--hi); border-radius: 46px; }
       .row {
         left: 65px; width: 950px; height: 200px; border-radius: 32px; background: var(--soft);
@@ -69,15 +70,12 @@
         <div id="s1-call" class="abs" style="left:65px;top:190px"><span class="pill" style="font-size:48px">爸媽們看過來</span></div>
         <h1 id="s1-title" class="abs title">超商的酒打<span style="color:var(--r3)">7 折</span>？</h1>
         <h1 id="s2-title" class="abs title">7-11 的酒</h1>
-        <div id="s1-chip" class="abs card" style="left:340px;top:560px;width:400px;height:430px">
-          <span class="emo" style="font-size:190px">🥫</span>
-          <span style="font-size:56px;font-weight:900">罐裝調酒</span>
+        <div id="s1-chip" class="abs" style="left:130px;top:470px;width:820px;height:580px">
+          <img class="photo" src="assets/can.jpg" alt="" style="width:820px;height:580px" />
           <div id="s2-ring" class="ring"></div>
-          <div id="s1-stk" class="abs sticker" style="right:-70px;top:-70px;width:190px;height:190px">
-            <span style="font-size:80px;font-weight:900">7折</span>
-          </div>
+          <div id="s1-stk" class="abs" style="left:300px;top:250px;width:190px;height:190px;border-radius:50%;border:10px solid var(--r3)"></div>
         </div>
-        <div id="s2-pill" class="abs center" style="top:1060px">
+        <div id="s2-pill" class="abs center" style="top:1085px">
           <span class="pill" style="background:var(--r3);font-size:84px;padding:14px 56px">也有即期品</span>
         </div>
       </section>
@@ -85,24 +83,14 @@
       <!-- S3＋S4：層架、貼紙（7.18–14.64） -->
       <section id="g3" class="clip scene" data-start="7.18" data-duration="7.46" data-track-index="1">
         <div id="s3body" class="abs" data-layout-allow-occlusion style="inset:0">
-          <h1 id="s3-title" class="abs title" style="top:200px">門市角落的架子</h1>
-          <div id="row1" class="abs row" style="top:420px">
-            <div class="lab"><span class="emo">🍟🍪</span>零食</div>
-            <div id="t1" class="tag" style="background:var(--r2);font-size:64px">5折</div>
-          </div>
-          <div id="row2" class="abs row" style="top:650px">
-            <div class="lab"><span class="emo">🥫🍋🍇</span>罐裝調酒</div>
-            <div id="t2" class="tag" style="background:var(--r3);font-size:84px">7折</div>
-            <div id="s3-ring" class="ring"></div>
-          </div>
-          <div id="row3" class="abs row" style="top:880px">
-            <div class="lab"><span class="emo">🍟🥨</span>零食</div>
-            <div id="t3" class="tag" style="background:var(--r2);font-size:64px">5折</div>
-          </div>
+          <h1 id="s3-title" class="abs title" style="top:190px">門市角落的架子</h1>
+          <img id="s3-photo" class="abs photo" src="assets/rack.jpg" alt="" style="left:65px;top:340px;width:950px;height:795px" />
+          <div id="t1" class="abs tag" style="right:95px;top:370px;background:var(--r2);font-size:64px">零食 5折</div>
+          <div id="s3-ring" class="abs" style="left:65px;top:765px;width:950px;height:370px;border:10px solid var(--hi);border-radius:36px"></div>
+          <div id="t2" class="abs tag" style="right:95px;top:1010px;background:var(--r3);font-size:84px">調酒 7折</div>
         </div>
-        <div id="s4-stk" class="abs sticker" data-layout-allow-overlap style="left:300px;top:470px;width:480px;height:480px">
-          <span style="font-size:58px;font-weight:700">貼標商品</span>
-          <span style="font-size:190px;font-weight:900;margin-top:14px">7折</span>
+        <div id="s4-stk" class="abs" data-layout-allow-overlap style="left:300px;top:450px;width:480px;height:480px;border-radius:50%;overflow:hidden;border:10px solid var(--hi)">
+          <img class="photo" src="assets/sticker.jpg" alt="" style="width:100%;height:100%" />
         </div>
         <div id="s4-pill" class="abs center" style="top:1030px"><span class="pill" style="font-size:56px">👆 認這張</span></div>
       </section>
@@ -111,13 +99,8 @@
       <section id="g5" class="clip scene" data-start="14.64" data-duration="5.92" data-track-index="1">
         <div id="s5body" class="abs" style="inset:0">
           <h1 id="s5-title" class="abs title" style="top:200px">我這一袋</h1>
-          <div id="s5-bag" class="abs card" style="left:240px;top:400px;width:600px;height:500px">
-            <span class="emo" style="font-size:180px">🛍️</span>
-            <div style="display:flex;gap:6px">
-              <span class="can emo" style="font-size:70px">🥫</span><span class="can emo" style="font-size:70px">🥫</span><span class="can emo" style="font-size:70px">🥫</span><span class="can emo" style="font-size:70px">🥫</span><span class="can emo" style="font-size:70px">🥫</span><span class="can emo" style="font-size:70px">🥫</span>
-            </div>
-          </div>
-          <div id="s5-n" class="abs center" style="top:960px;line-height:1.1">
+          <img id="s5-bag" class="abs photo" src="assets/bag.jpg" alt="" style="left:150px;top:330px;width:780px;height:762px" />
+          <div id="s5-n" class="abs center" style="top:1110px;line-height:1.1">
             <span style="font-size:72px;font-weight:700">結帳 </span><span style="font-size:130px;font-weight:900;color:var(--r3)">$600 多</span>
           </div>
         </div>
@@ -209,7 +192,7 @@
 
       // S1（0–4.56）：標題第 0 格就在
       gsap.set(["#s2-title", "#s2-ring", "#s1-stk", "#s2-pill"], { opacity: 0 });
-      pop("#s1-chip", 1.71);
+      // 照片第 0 格就在（縮圖）
       stamp("#s1-stk", 2.6);
       // S2（4.56–7.18）
       fadeOut(["#s1-call", "#s1-title"], 4.4);
@@ -219,17 +202,13 @@
       breathe("#s2-ring", 6.4, 7.1, 1.02);
 
       // S3（7.18–11.36）
-      gsap.set(["#t1", "#t2", "#t3", "#s3-ring", "#s4-stk", "#s4-pill"], { opacity: 0 });
+      gsap.set(["#t1", "#t2", "#s3-ring", "#s4-stk", "#s4-pill"], { opacity: 0 });
       fadeUp("#s3-title", 7.25);
-      slideIn("#row1", 7.62);
-      slideIn("#row2", 8.12);
-      slideIn("#row3", 8.62);
+      fadeIn("#s3-photo", 7.62);
       pop("#t1", 8.96);
-      pop("#t3", 9.2);
-      tl.to("#row2", { backgroundColor: "rgba(255,210,63,0.22)", duration: 0.35 }, 9.84);
+      fadeIn("#s3-ring", 9.84);
       stamp("#t2", 10.51);
-      fadeIn("#s3-ring", 10.6);
-      breathe("#s3-ring", 10.9, 11.3, 1.015);
+      breathe("#s3-ring", 10.9, 11.3, 1.01);
       // S4（11.36–14.64）
       fadeOut("#s3body", 11.36, 0.25);
       stamp("#s4-stk", 12.02);
@@ -238,10 +217,7 @@
       // S5（14.64–17.27）
       gsap.set(["#s6-title", "#s6-stores", "#s6-pill", "#s5-n"], { opacity: 0 });
       fadeUp("#s5-title", 14.7);
-      pop("#s5-bag", 15.09);
-      gsap.utils.toArray("#s5-bag .can").forEach((c, i) => {
-        tl.fromTo(c, { opacity: 0, scale: 0.4 }, { opacity: 1, scale: 1, duration: 0.25, ease: "back.out(2)" }, 15.3 + i * 0.1);
-      });
+      fadeIn("#s5-bag", 15.09);
       pop("#s5-n", 15.98);
       // S6（17.27–20.56）
       fadeOut("#s5body", 17.27, 0);

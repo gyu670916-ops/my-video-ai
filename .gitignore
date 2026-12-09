@@ -17,6 +17,7 @@ projects/*/composition/.hyperframes/
 # prepare-composition.py 會自動複製進來的檔案（字型、GSAP、音檔）
 projects/*/composition/vendor/
 projects/*/composition/fonts/
+projects/*/composition/assets/
 projects/*/composition/*.m4a
 projects/*/composition/*.mp3
 projects/*/composition/*.wav
