@@ -1,0 +1,157 @@
+<!doctype html>
+<html lang="zh-Hant" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="vendor/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Noto Sans TC"; font-weight: 400; src: url("fonts/NotoSansTC-Regular.otf"); }
+      @font-face { font-family: "Noto Sans TC"; font-weight: 700; src: url("fonts/NotoSansTC-Bold.otf"); }
+      @font-face { font-family: "Noto Sans TC"; font-weight: 900; src: url("fonts/NotoSansTC-Black.otf"); }
+      @font-face { font-family: "Noto Color Emoji"; src: url("fonts/NotoColorEmoji.ttf"); }
+
+      /* 配色取自繪本封面：夜空深藍、耶誕紅、星星黃 */
+      :root { --navy: #23346b; --red: #d7262e; --gold: #f6d04d; --white: #ffffff; }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--navy); }
+      body { font-family: "Noto Sans TC", "Noto Color Emoji", sans-serif; color: var(--white); -webkit-font-smoothing: antialiased; }
+      #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--navy); }
+      .scene { position: absolute; inset: 0; }
+      .abs { position: absolute; }
+      .emo { font-family: "Noto Color Emoji", sans-serif; line-height: 1; }
+      #bg { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
+      .shade-top { left: 0; right: 0; top: 0; height: 620px; background: linear-gradient(rgba(10,18,45,.55), rgba(10,18,45,0)); }
+      .shade-bot { left: 0; right: 0; bottom: 0; height: 760px; background: linear-gradient(rgba(10,18,45,0), rgba(10,18,45,.6)); }
+
+      /* 字卡：上方置中 */
+      .card {
+        left: 50%; top: 210px;
+        display: inline-flex; align-items: center; gap: 18px; white-space: nowrap;
+        background: var(--navy); color: var(--white); border: 6px solid var(--gold);
+        border-radius: 999px; padding: 22px 52px; font-size: 70px; font-weight: 900; line-height: 1.2;
+        box-shadow: 0 10px 30px rgba(0,0,0,.35);
+      }
+      .card .hl { color: var(--gold); }
+      .card2 { top: 360px; font-size: 56px; padding: 16px 44px; border-color: var(--white); }
+
+      /* 結尾 CTA */
+      .cta-q { left: 0; right: 0; top: 300px; text-align: center; font-size: 76px; font-weight: 900; text-shadow: 0 4px 16px rgba(0,0,0,.6); }
+      .cta-box {
+        left: 50%; top: 440px; white-space: nowrap;
+        background: var(--red); color: var(--white); border: 8px solid var(--white); border-radius: 48px;
+        padding: 30px 64px; font-size: 104px; font-weight: 900; line-height: 1.15; box-shadow: 0 14px 40px rgba(0,0,0,.4);
+      }
+      .cta-act { left: 60px; right: 60px; top: 690px; text-align: center; font-size: 62px; font-weight: 900; line-height: 1.35; text-shadow: 0 4px 16px rgba(0,0,0,.75); }
+      .cta-act b { color: var(--gold); }
+
+      /* 字幕（無聲版：字幕是主角，加深色底） */
+      #captions { position: absolute; left: 70px; right: 70px; top: 1375px; height: 205px; }
+      #captions p {
+        position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center;
+        text-align: center; font-size: 66px; font-weight: 900; line-height: 1.35; text-wrap: balance; opacity: 0;
+        text-shadow: 0 0 6px rgba(0,0,0,.9), 0 3px 10px rgba(0,0,0,.8);
+      }
+      #flash { inset: 0; background: #fff; opacity: 0; }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="30" data-width="1080" data-height="1920">
+
+      <audio id="voice" src="silent.m4a" data-start="0" data-duration="30" data-track-index="9" data-volume="1"></audio>
+
+      <!-- 背景：storyboard/build-bg.sh 剪好的實拍（S1–S8） -->
+      <video id="bg" class="clip" src="bg.mp4" muted playsinline data-start="0" data-duration="30" data-track-index="0"></video>
+
+      <section id="fx" class="clip scene" data-start="0" data-duration="30" data-track-index="1">
+        <div id="shade-top" class="abs shade-top"></div>
+        <div id="shade-bot" class="abs shade-bot"></div>
+        <div id="flash" class="abs"></div>
+        <div id="capband" class="abs" style="left:40px;right:40px;top:1440px;height:150px;border-radius:30px;background:rgba(20,30,70,.88);opacity:0"></div>
+
+        <!-- S1–S2 字卡（0–3）：第 0 格就在畫面上 -->
+        <div id="t1" class="abs card">傳說中的<span class="hl">耶誕禮物</span><span class="emo">✨</span></div>
+        <!-- S3 字卡（3–7） -->
+        <div id="t2" class="abs card" style="font-size:62px">新光三越<span class="hl">兒童卡</span>耶誕繪本</div>
+        <!-- S5 字卡（8.2–13） -->
+        <div id="t3" class="abs card"><span class="emo">📖</span>《魔法百貨尋寶記》</div>
+        <!-- S6–S7 字卡（13–21） -->
+        <div id="t4a" class="abs card"><span class="emo">🗓️</span>12/3–12/27</div>
+        <div id="t4b" class="abs card card2"><span class="emo">📍</span>全台 10 間分店</div>
+
+        <!-- S8 CTA（21–30） -->
+        <div id="cta-q" class="abs cta-q" data-cta="question">想知道怎麼領？</div>
+        <div id="cta-box" class="abs cta-box">留言「<span data-cta="keyword">繪本</span>」<span class="emo">📖</span></div>
+        <div id="cta-act" class="abs cta-act"><b>追蹤我</b>＋留言<br />我私訊你完整資訊！</div>
+      </section>
+
+      <div id="captions" data-hide-from="21.2">
+        <!-- CAPTIONS:BEGIN -->
+        <p data-s="0.20" data-e="1.60">荳荳，聽說新光三越裡</p>
+        <p data-s="1.60" data-e="3.20">藏著一個耶誕禮物！</p>
+        <p data-s="3.20" data-e="5.40">今年耶誕，走進新光三越</p>
+        <p data-s="5.40" data-e="7.20">有寶可夢還有……</p>
+        <p data-s="7.20" data-e="10.00" style="font-size:54px">只要有新光三越兒童卡＋不限金額消費</p>
+        <p data-s="10.00" data-e="13.40">就能拿到限量的耶誕繪本！</p>
+        <p data-s="13.40" data-e="16.60">故事裡的小恐龍</p>
+        <p data-s="16.60" data-e="21.20">要在魔法百貨裡找一份神秘禮物</p>
+        <p data-s="21.20" data-e="23.40">想知道怎麼領？追蹤我</p>
+        <p data-s="23.40" data-e="25.60">留言「繪本」</p>
+        <p data-s="25.60" data-e="28.90">我私訊你完整資訊！</p>
+        <!-- CAPTIONS:END -->
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const fadeUp = (s, t) => tl.fromTo(s, { opacity: 0, y: 40 }, { opacity: 1, y: 0, duration: 0.4, ease: "power2.out" }, t);
+      const pop = (s, t) => tl.fromTo(s, { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2.2)" }, t);
+      const fadeIn = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.3, ease: "none" }, t);
+      const fadeOut = (s, t) => tl.to(s, { opacity: 0, duration: 0.3, ease: "none" }, t);
+      const breathe = (s, t, end, scale = 1.05) => {
+        const n = Math.max(1, Math.floor((end - t) / 1.1));
+        tl.to(s, { scale, duration: 0.55, ease: "sine.inOut", yoyo: true, repeat: n * 2 - 1 }, t);
+      };
+      // 置中元素用 xPercent，避免 GSAP 蓋掉 translateX(-50%)
+      gsap.set([".card", "#cta-box"], { xPercent: -50 });
+      gsap.set(["#t2", "#t3", "#t4a", "#t4b", "#cta-q", "#cta-box", "#cta-act"], { opacity: 0 });
+
+      // S1–S2（0–3）
+      fadeOut("#t1", 2.75);
+      // S3（3–7）
+      fadeUp("#t2", 3.2);
+      fadeOut("#t2", 6.75);
+      // S4 兒童卡閃現（7–8.2）：白光轉場、暗角拿掉
+      tl.fromTo("#flash", { opacity: 0.85 }, { opacity: 0, duration: 0.35, ease: "power1.out", immediateRender: false }, 7.0);
+      tl.to(["#shade-top", "#shade-bot"], { opacity: 0, duration: 0.15 }, 6.9);
+      tl.to(["#shade-top", "#shade-bot"], { opacity: 1, duration: 0.2 }, 8.2);
+      tl.fromTo("#flash", { opacity: 0.6 }, { opacity: 0, duration: 0.3, ease: "power1.out", immediateRender: false }, 8.2);
+      fadeIn("#capband", 7.0);
+      fadeOut("#capband", 8.2);
+      // S5（8.2–13）
+      pop("#t3", 8.5);
+      fadeOut("#t3", 12.75);
+      // S6–S7（13–21）
+      fadeUp("#t4a", 13.4);
+      fadeUp("#t4b", 13.9);
+      fadeOut(["#t4a", "#t4b"], 20.75);
+      // S8 CTA（21–30）
+      fadeUp("#cta-q", 21.2);
+      pop("#cta-box", 22.6);
+      breathe("#cta-box", 23.2, 29.9, 1.05);
+      fadeUp("#cta-act", 24.0);
+
+      // 字幕
+      const hideFrom = +document.getElementById("captions").dataset.hideFrom || Infinity;
+      document.querySelectorAll("#captions p").forEach((p) => {
+        const s = +p.dataset.s, e = Math.min(+p.dataset.e, hideFrom);
+        if (s >= hideFrom) return;
+        tl.set(p, { opacity: 1 }, s);
+        tl.set(p, { opacity: 0 }, e);
+      });
+
+      tl.set({}, {}, 30);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
