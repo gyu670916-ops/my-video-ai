@@ -70,8 +70,9 @@
       <!-- S2：等一下啦～（4.84–9.20） -->
       <section id="g2" class="clip scene" data-start="4.84" data-duration="4.36" data-track-index="1">
         <h1 id="s2-title" class="abs title" style="text-align:center">等一下啦～</h1>
-        <img id="s2-girl" class="abs" src="assets/doudou-show.svg" style="left:250px;top:370px;width:560px;height:856px" alt="" />
-        <div id="s2-pill" class="abs" style="left:0;right:0;top:1250px;text-align:center"><span class="pill" style="font-size:56px;background:var(--r3)">超級漂亮！</span></div>
+        <img id="s2-girl" class="abs" src="assets/girl.png" style="left:80px;top:360px;width:361px;height:960px;transform-origin:50% 100%" alt="" />
+        <div id="s2-draw" class="abs" style="left:470px;top:520px;width:540px;height:408px;transform:rotate(6deg)"><img src="assets/drawing.svg" style="width:100%;height:100%" alt="" /></div>
+        <div id="s2-pill" class="abs" style="left:470px;width:540px;top:990px;text-align:center"><span class="pill" style="font-size:56px;background:var(--r3)">超級漂亮！</span></div>
       </section>
 
       <!-- S3：不催了，改玩遊戲（9.20–11.42） -->
@@ -200,6 +201,9 @@
       fadeUp("#s2-title", 4.9);
       gsap.set("#s2-pill", { opacity: 0 });
       pop("#s2-girl", 5.0);
+      gsap.set("#s2-draw", { opacity: 0 });
+      pop("#s2-draw", 6.54);
+      breathe("#s2-draw", 7.0, 8.9, 1.05);
       breathe("#s2-girl", 6.54, 8.2, 1.03);
       pop("#s2-pill", 8.18);
 
