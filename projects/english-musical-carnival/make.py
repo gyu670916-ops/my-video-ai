@@ -22,6 +22,18 @@ clips = [
  ("f9e335b4.mp4", 0.0, 3.4, False, "t9"),
  ("END", 0, 3.0, True, "t10"),
 ]
+# 配音版：每句錄音對應一組畫面，畫面長度跟著錄音走（總長補到 35 秒）
+VOICE = len(sys.argv) > 2 and sys.argv[2] == "voice"
+GROUPS = [[0],[1],[2],[3,4,5],[6,7],[8,9,10,11],[12,13],[14],[15]]
+TOTAL = 35.0
+if VOICE:
+    import json
+    vd = json.load(open(f"{P}/storyboard/voice-timing.json"))
+    vd[-1] += TOTAL - sum(vd)
+    for g, d in zip(GROUPS, vd):
+        old = sum(clips[i][2] for i in g)
+        for i in g:
+            c = list(clips[i]); c[2] = round(c[2] * d / old, 3); clips[i] = tuple(c)
 texts = {
  "t1": (["沒學過英語", "也能參與英語音樂劇"], None),
  "t2": (["餅乾劇團", "美語音樂劇嘉年華"], "2026.12.6 臺北基督學院"),
@@ -82,5 +94,13 @@ for n, (src, ss, dur, photo, key) in enumerate(clips):
 with open(f"{T}/list.txt","w") as fh:
     for s in segs: fh.write(f"file '{s}'\n")
 os.makedirs(f"{P}/output", exist_ok=True)
-subprocess.run(["ffmpeg","-y","-v","error","-f","concat","-safe","0","-i",f"{T}/list.txt","-c:v","libx264","-crf","20","-preset","medium","-pix_fmt","yuv420p","-movflags","+faststart",f"{P}/output/english-musical-carnival.mp4"], check=True)
+name = "english-musical-carnival" if VOICE else "english-musical-carnival-silent"
+vid = f"{T}/video.mp4" if VOICE else f"{P}/output/{name}.mp4"
+subprocess.run(["ffmpeg","-y","-v","error","-f","concat","-safe","0","-i",f"{T}/list.txt","-c:v","libx264","-crf","20","-preset","medium","-pix_fmt","yuv420p","-movflags","+faststart",vid], check=True)
+if VOICE:
+    VO = "/tmp/emc-vo"
+    with open(f"{T}/alist.txt","w") as fh:
+        for n in range(1,10): fh.write(f"file '{VO}/v{n}.wav'\n")
+    subprocess.run(["ffmpeg","-y","-v","error","-i",vid,"-f","concat","-safe","0","-i",f"{T}/alist.txt",
+        "-filter_complex","[1:a]apad[a]","-map","0:v","-map","[a]","-t",str(TOTAL),"-c:v","copy","-c:a","aac","-b:a","192k","-movflags","+faststart",f"{P}/output/{name}.mp4"], check=True)
 print("ok")
