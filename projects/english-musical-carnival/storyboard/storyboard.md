@@ -19,8 +19,9 @@
 修改紀錄（12/8）：拿掉開頭的護照照片、字幕移到最上方避免擋到人、總長改為 35 秒；第 2 段（大合照）字幕改放畫面下方。
 
 ## 配音版（12/10）
-- 使用者自己錄了 9 段（inputs/vo-1～9.m4a，一句一段），去頭尾靜音、統一音量、加速 1.07 倍（音調不變）。
+- 使用者自己錄了 9 段（inputs/vo-1～9.m4a，一句一段），去頭尾靜音、統一音量、加速 1.10 倍（音調不變）。
 - 每一組畫面的長度改成跟該句錄音一樣長（storyboard/voice-timing.json），總長仍是 35 秒。
-- 重做：`python3 projects/english-musical-carnival/voice.py projects/english-musical-carnival 1.07`，再 `python3 projects/english-musical-carnival/make.py projects/english-musical-carnival voice`
+- 重做：`python3 projects/english-musical-carnival/voice.py projects/english-musical-carnival 1.10`，再 `python3 projects/english-musical-carnival/make.py projects/english-musical-carnival voice`
 - 無聲版保留為 output/english-musical-carnival-silent.mp4。
 - 錄音和稿子的差異：第 1 句說「我們家豆豆」、最後一句說「說英語」；畫面字幕不受影響。
+- 12/11：最後約 1.1 秒加一段無聲字幕「追蹤我／看更多親子活動」，錄音改加速 1.10 倍讓出時間，總長維持 35 秒。

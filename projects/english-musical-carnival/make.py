@@ -20,16 +20,17 @@ clips = [
  ("30e64951.mp4", 1.5, 2.0, False, None),
  ("p3-party-horn.jpg", 0, 1.3, True, None),
  ("f9e335b4.mp4", 0.0, 3.4, False, "t9"),
- ("END", 0, 3.0, True, "t10"),
+ ("END", 0, 2.0, True, "t10"),
+ ("END", 0, 1.0, True, "t11"),
 ]
 # 配音版：每句錄音對應一組畫面，畫面長度跟著錄音走（總長補到 35 秒）
 VOICE = len(sys.argv) > 2 and sys.argv[2] == "voice"
-GROUPS = [[0],[1],[2],[3,4,5],[6,7],[8,9,10,11],[12,13],[14],[15]]
+GROUPS = [[0],[1],[2],[3,4,5],[6,7],[8,9,10,11],[12,13],[14],[15],[16]]
 TOTAL = 35.0
 if VOICE:
     import json
     vd = json.load(open(f"{P}/storyboard/voice-timing.json"))
-    vd[-1] += TOTAL - sum(vd)
+    vd.append(TOTAL - sum(vd))  # 最後一段（追蹤字幕）無聲，補滿到 35 秒
     for g, d in zip(GROUPS, vd):
         old = sum(clips[i][2] for i in g)
         for i in g:
@@ -43,6 +44,7 @@ texts = {
  "t6": (["戲裡的角色", "走下台來跟孩子玩"], None),
  "t9": (["全美語《小木偶》", "＋雙語《小毛驢》"], None),
  "t10": (["你家小孩", "敢上台說英語嗎？"], "留言告訴我"),
+ "t11": (["追蹤我", "看更多親子活動"], None),
 }
 # 個別字卡的高度（畫面上方有人時改放下方）
 YPOS = {"t2": 1420}
@@ -102,5 +104,5 @@ if VOICE:
     with open(f"{T}/alist.txt","w") as fh:
         for n in range(1,10): fh.write(f"file '{VO}/v{n}.wav'\n")
     subprocess.run(["ffmpeg","-y","-v","error","-i",vid,"-f","concat","-safe","0","-i",f"{T}/alist.txt",
-        "-filter_complex","[1:a]apad[a]","-map","0:v","-map","[a]","-t",str(TOTAL),"-c:v","copy","-c:a","aac","-b:a","192k","-movflags","+faststart",f"{P}/output/{name}.mp4"], check=True)
+        "-filter_complex","[0:v]tpad=stop_mode=clone:stop_duration=1[v];[1:a]apad[a]","-map","[v]","-map","[a]","-t",str(TOTAL),"-c:v","libx264","-crf","20","-pix_fmt","yuv420p","-c:a","aac","-b:a","192k","-movflags","+faststart",f"{P}/output/{name}.mp4"], check=True)
 print("ok")
