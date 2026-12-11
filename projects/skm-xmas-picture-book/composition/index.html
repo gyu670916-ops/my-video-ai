@@ -11,45 +11,45 @@
       @font-face { font-family: "Noto Sans TC"; font-weight: 700; src: url("fonts/NotoSansTC-Bold.otf"); }
       @font-face { font-family: "Noto Color Emoji"; src: url("fonts/NotoColorEmoji.ttf"); }
 
-      /* 質感字卡：襯線字、香檳金、霧面玻璃 */
-      :root {
-        --ivory: #fff8ea; --gold1: #fff1c4; --gold2: #f3d27a; --gold3: #c9973a;
-        --navy: #1d2a57; --glass: rgba(18, 26, 58, 0.42);
-      }
+      /* 歡樂版：貼紙感粗字、耶誕紅綠黃、彈跳出場 */
+      :root { --red: #d62839; --green: #1f8a4c; --yellow: #ffd23f; --navy: #1d2a57; }
       * { margin: 0; padding: 0; box-sizing: border-box; }
       html, body { width: 1080px; height: 1920px; overflow: hidden; background: var(--navy); }
-      body { font-family: "Noto Serif TC", "Noto Color Emoji", serif; color: var(--ivory); -webkit-font-smoothing: antialiased; }
+      body { font-family: "Noto Sans TC", "Noto Color Emoji", sans-serif; color: #fff; -webkit-font-smoothing: antialiased; }
       #root { position: relative; width: 1080px; height: 1920px; overflow: hidden; background: var(--navy); }
       .scene { position: absolute; inset: 0; }
       .abs { position: absolute; }
-      .emo { font-family: "Noto Color Emoji", sans-serif; line-height: 1; }
+      .emo { font-family: "Noto Color Emoji", sans-serif; line-height: 1; -webkit-text-stroke: 0; }
       #bg, .fg { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; }
-      .shade-top { left: 0; right: 0; top: 0; height: 700px; background: linear-gradient(rgba(8,12,32,.55), rgba(8,12,32,0)); }
-      .shade-bot { left: 0; right: 0; bottom: 0; height: 600px; background: linear-gradient(rgba(8,12,32,0), rgba(8,12,32,.35)); }
+      .shade-top { left: 0; right: 0; top: 0; height: 600px; background: linear-gradient(rgba(8,12,32,.35), rgba(8,12,32,0)); }
+      .shade-bot { left: 0; right: 0; bottom: 0; height: 500px; background: linear-gradient(rgba(8,12,32,0), rgba(8,12,32,.25)); }
       #flash { inset: 0; background: #fff; opacity: 0; }
 
-      /* 文字元件 */
       .block { left: 0; right: 0; text-align: center; }
-      .kicker {
-        display: inline-flex; align-items: center; gap: 26px; white-space: nowrap;
-        font-family: "Noto Serif TC", serif; font-weight: 600; font-size: 36px; letter-spacing: 0.42em; text-indent: 0.42em;
-        color: var(--gold2); text-shadow: 0 2px 10px rgba(0,0,0,.55);
+      .pill {
+        display: inline-flex; align-items: center; gap: 14px; white-space: nowrap;
+        background: var(--green); color: #fff; font-weight: 700; font-size: 42px; letter-spacing: 0.12em;
+        padding: 10px 38px 12px; border-radius: 999px; border: 6px solid #fff;
+        box-shadow: 0 8px 0 rgba(0,0,0,.18);
       }
-      .kicker::before, .kicker::after { content: ""; width: 90px; height: 2px; background: linear-gradient(90deg, rgba(243,210,122,0), var(--gold2)); }
-      .kicker::after { background: linear-gradient(90deg, var(--gold2), rgba(243,210,122,0)); }
-      .t { font-weight: 900; line-height: 1.12; letter-spacing: 0.04em; white-space: nowrap;
-        text-shadow: 0 6px 28px rgba(0,0,0,.55), 0 1px 3px rgba(0,0,0,.5); }
-      .gold { background: linear-gradient(180deg, var(--gold1) 0%, var(--gold2) 45%, var(--gold3) 100%);
-        -webkit-background-clip: text; background-clip: text; color: transparent;
-        filter: drop-shadow(0 6px 18px rgba(0,0,0,.55)); text-shadow: none; }
+      .pill.red { background: var(--red); }
+      .t { font-weight: 700; line-height: 1.15; white-space: nowrap; letter-spacing: 0.02em;
+        color: #fff; -webkit-text-stroke: 18px var(--red); paint-order: stroke fill;
+        text-shadow: 0 12px 0 rgba(0,0,0,.2); }
+      .gold, .t .gold { color: var(--yellow); }
+      .t.green, .green .t { -webkit-text-stroke-color: var(--green); }
       .ch { display: inline-block; }
       .glass {
-        display: inline-flex; flex-direction: column; align-items: center; gap: 14px;
-        background: var(--glass); -webkit-backdrop-filter: blur(16px); backdrop-filter: blur(16px);
-        border: 2px solid rgba(243,210,122,.75); border-radius: 34px; padding: 30px 56px 34px;
-        box-shadow: 0 18px 50px rgba(0,0,0,.35), inset 0 1px 0 rgba(255,255,255,.18);
+        display: inline-flex; flex-direction: column; align-items: center; gap: 12px;
+        background: #fff; border: 9px solid var(--red); border-radius: 48px; padding: 28px 56px 34px;
+        box-shadow: 0 14px 0 rgba(0,0,0,.18), 0 0 0 9px #fff;
       }
-      .spark { color: var(--gold1); font-family: "Noto Sans TC", sans-serif; text-shadow: 0 0 18px rgba(255,230,160,.95); }
+      .glass .t { -webkit-text-stroke: 0; text-shadow: none; color: var(--red); }
+      .glass .t.gold { color: var(--red); }
+      .glass .t.green { color: var(--green); }
+      .spark { font-family: "Noto Color Emoji", sans-serif; line-height: 1; }
+      .snow { position: absolute; border-radius: 50%; background: #fff; box-shadow: 0 0 8px rgba(255,255,255,.9); }
+      .conf { position: absolute; left: 540px; width: 22px; height: 34px; border-radius: 5px; opacity: 0; }
     </style>
   </head>
   <body>
@@ -63,57 +63,63 @@
         <div id="shade-bot" class="abs shade-bot"></div>
         <div id="flash" class="abs"></div>
 
+        <div id="snow" class="abs" style="inset:0"></div>
+
         <!-- 0–3 傳說中的耶誕禮物（人物在字前面；第 0 格就在畫面上） -->
         <div id="t1" class="abs block" style="top:700px">
-          <div class="kicker">CHRISTMAS</div>
-          <div class="t" style="font-size:112px;margin-top:18px">傳說中的</div>
-          <div class="t gold" style="font-size:196px">耶誕禮物</div>
-          <span class="abs spark s1" style="left:860px;top:190px;font-size:64px">✦</span>
-          <span class="abs spark s1" style="left:150px;top:120px;font-size:40px">✦</span>
-          <span class="abs spark s1" style="left:930px;top:420px;font-size:34px">✦</span>
+          <div class="pill red"><span class="emo">🎄</span>CHRISTMAS<span class="emo">🎄</span></div>
+          <div class="t green" style="font-size:120px;margin-top:22px">傳說中的</div>
+          <div class="t gold" style="font-size:200px">耶誕禮物</div>
+          <span class="abs spark s1" style="left:880px;top:170px;font-size:96px">⭐</span>
+          <span class="abs spark s1" style="left:90px;top:150px;font-size:84px">🎁</span>
+          <span class="abs spark s1" style="left:910px;top:440px;font-size:70px">✨</span>
         </div>
 
         <!-- 3–7 新光三越兒童卡耶誕繪本 -->
         <div id="t2" class="abs block" style="top:230px">
-          <div class="kicker">新光三越</div>
-          <div class="t split" style="font-size:104px;margin-top:14px"><span class="gold">兒童卡</span>耶誕繪本</div>
+          <div class="pill">新光三越</div>
+          <div class="t split" style="font-size:112px;margin-top:20px"><span class="gold">兒童卡</span>耶誕繪本</div>
+          <span class="abs spark s3" style="left:930px;top:-20px;font-size:80px">🎁</span>
         </div>
 
         <!-- 7–8.2 兒童卡（兒童卡畫面閃現時） -->
-        <div id="tk" class="abs block" style="top:1430px">
-          <div class="glass" style="padding:22px 64px 28px;background:rgba(18,26,58,.72)">
-            <div class="t gold" style="font-size:120px;letter-spacing:0.12em">兒童卡</div>
+        <div id="tk" class="abs block" style="top:1420px">
+          <div class="glass" style="padding:18px 70px 26px">
+            <div class="t" style="font-size:124px;letter-spacing:0.1em">兒童卡</div>
           </div>
         </div>
 
         <!-- 8.2–13 📖《魔法百貨尋寶記》 -->
-        <div id="t3" class="abs block" style="top:190px">
-          <div class="kicker"><span class="emo" style="font-size:40px;letter-spacing:0">📖</span>耶誕繪本</div>
-          <div class="t split" style="font-size:92px;margin-top:14px">《魔法百貨<span class="gold">尋寶記</span>》</div>
+        <div id="t3" class="abs block" style="top:180px">
+          <div class="pill red"><span class="emo">📖</span>耶誕繪本</div>
+          <div class="t green split" style="font-size:96px;margin-top:20px">《魔法百貨<span class="gold">尋寶記</span>》</div>
         </div>
 
-        <!-- 13–21 📅 日期、📍 分店 -->
-        <div id="t4" class="abs block" style="top:200px">
+        <!-- 13–21 🗓️ 日期、📍 分店 -->
+        <div id="t4" class="abs block" style="top:190px">
           <div class="glass">
-            <div class="kicker" style="font-size:32px"><span class="emo" style="font-size:36px;letter-spacing:0">🗓️</span>活動日期</div>
-            <div class="t gold" style="font-size:120px;letter-spacing:0.02em">12.3 – 12.27</div>
-            <div id="t4b" class="t" style="font-size:60px;font-weight:600"><span class="emo" style="font-size:52px">📍</span> 全台 10 間分店</div>
+            <div class="pill" style="font-size:36px"><span class="emo">🗓️</span>活動日期</div>
+            <div class="t" style="font-size:124px">12.3 – 12.27</div>
+            <div id="t4b" class="t green" style="font-size:62px"><span class="emo" style="font-size:54px">📍</span> 全台 10 間分店</div>
           </div>
+          <span id="dino" class="abs spark" style="left:860px;top:-50px;font-size:120px">🦖</span>
         </div>
 
         <!-- 21–24 追蹤＋留言「繪本」（荳荳站在大字前面） -->
-        <div id="cta-q" class="abs block t" style="top:330px;font-size:104px">追蹤＋留言</div>
-        <div id="cta-big" class="abs block t gold" style="top:520px;font-size:300px;line-height:1.1">「繪本」</div>
+        <div id="cta-q" class="abs block t green" style="top:330px;font-size:110px">追蹤＋留言</div>
+        <div id="cta-big" class="abs block t gold" style="top:540px;font-size:250px;line-height:1.1;-webkit-text-stroke-width:22px">「繪本」</div>
 
         <!-- 24–30 追蹤＋留言「繪本」📖 -->
-        <div id="cta" class="abs block" style="top:300px">
-          <div class="glass" style="padding:34px 60px 40px">
-            <div class="kicker">COMMENT</div>
-            <div class="t" style="font-size:84px">追蹤＋留言「<span class="gold" data-cta="keyword">繪本</span>」<span class="emo" style="font-size:72px">📖</span></div>
+        <div id="cta" class="abs block" style="top:290px">
+          <div class="glass" style="padding:28px 54px 36px">
+            <div class="pill red">COMMENT</div>
+            <div class="t" style="font-size:76px">追蹤＋留言「<span class="green" data-cta="keyword" style="color:var(--green)">繪本</span>」<span class="emo" style="font-size:72px">📖</span></div>
           </div>
-          <span class="abs spark s2" style="left:900px;top:-30px;font-size:56px">✦</span>
-          <span class="abs spark s2" style="left:120px;top:230px;font-size:40px">✦</span>
+          <span class="abs spark s2" style="left:900px;top:-50px;font-size:84px">🎄</span>
+          <span class="abs spark s2" style="left:70px;top:240px;font-size:70px">⭐</span>
         </div>
+
+        <div id="confetti" class="abs" style="inset:0"></div>
       </section>
 
       <!-- 人物去背（storyboard/build-fg.py），疊在字上面 -->
@@ -140,54 +146,90 @@
       });
 
       const tl = gsap.timeline({ paused: true });
-      const blurIn = (s, t, d = 0.7) => tl.fromTo(s, { opacity: 0, y: 26, filter: "blur(14px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: d, ease: "power3.out" }, t);
-      const charsIn = (s, t) => tl.fromTo(`${s} .ch`, { opacity: 0, y: 34, filter: "blur(12px)" }, { opacity: 1, y: 0, filter: "blur(0px)", duration: 0.55, ease: "power3.out", stagger: 0.06 }, t);
-      const blurOut = (s, t) => tl.to(s, { opacity: 0, filter: "blur(10px)", duration: 0.35, ease: "power1.in" }, t);
-      const twinkle = (s, t, end) => {
-        const n = Math.max(1, Math.floor((end - t) / 0.9));
-        tl.fromTo(s, { opacity: 0.25, scale: 0.7 }, { opacity: 1, scale: 1.15, duration: 0.45, ease: "sine.inOut", yoyo: true, repeat: n * 2 - 1, stagger: 0.25 }, t);
+      // 固定的亂數，每次渲染都一樣
+      let seed = 7; const rnd = () => ((seed = (seed * 16807) % 2147483647) / 2147483647);
+
+      const popIn = (s, t, d = 0.55) => tl.fromTo(s, { opacity: 0, scale: 0.2, rotation: -10 }, { opacity: 1, scale: 1, rotation: 0, duration: d, ease: "back.out(2.4)", immediateRender: false }, t);
+      const charsIn = (s, t) => tl.fromTo(`${s} .ch`, { opacity: 0, y: -140, scale: 0.6 }, { opacity: 1, y: 0, scale: 1, duration: 0.7, ease: "bounce.out", stagger: 0.06, immediateRender: false }, t);
+      const popOut = (s, t) => tl.to(s, { opacity: 0, scale: 0.6, duration: 0.3, ease: "back.in(2)" }, t);
+      const bob = (s, t, end, amt = 8) => {
+        const n = Math.max(1, Math.floor((end - t) / 0.5));
+        tl.fromTo(s, { y: 0, rotation: -amt }, { y: -18, rotation: amt, duration: 0.5, ease: "sine.inOut", yoyo: true, repeat: n - 1, stagger: 0.15, immediateRender: false }, t);
       };
+
+      // 飄雪：整支影片
+      const snow = document.getElementById("snow");
+      for (let i = 0; i < 70; i++) {
+        const d = document.createElement("div"); d.className = "snow";
+        const r = 8 + rnd() * 14; Object.assign(d.style, { width: r + "px", height: r + "px", left: rnd() * 1080 + "px", top: "-30px", opacity: 0.6 + rnd() * 0.4 });
+        snow.appendChild(d);
+        const fall = 6 + rnd() * 5, y0 = rnd() * 1990, first = fall * (1 - y0 / 1990), drift = (rnd() - 0.5) * 160;
+        tl.fromTo(d, { y: y0, x: 0 }, { y: 1990, x: drift, duration: first, ease: "none" }, 0);
+        tl.fromTo(d, { y: 0, x: 0 }, { y: 1990, x: drift, duration: fall, ease: "none", repeat: Math.ceil((30 - first) / fall), immediateRender: false }, first);
+      }
+
+      // 彩帶爆開
+      const colors = ["#d62839", "#ffd23f", "#1f8a4c", "#ffffff", "#4cc9f0", "#ff8fab"];
+      const burst = (t, y0) => {
+        const box = document.getElementById("confetti");
+        for (let i = 0; i < 44; i++) {
+          const c = document.createElement("div"); c.className = "conf";
+          c.style.background = colors[i % colors.length]; c.style.top = y0 + "px"; box.appendChild(c);
+          const a = rnd() * Math.PI * 2, v = 380 + rnd() * 420;
+          tl.fromTo(c, { opacity: 1, x: 0, y: 0, rotation: 0, scale: 0.6 + rnd() * 0.6 },
+            { x: Math.cos(a) * v, y: Math.sin(a) * v * 0.8 - 120, rotation: rnd() * 720 - 360, duration: 0.6, ease: "power3.out", immediateRender: false }, t);
+          tl.to(c, { y: "+=" + (500 + rnd() * 400), rotation: "+=" + (rnd() * 360), opacity: 0, duration: 1.3, ease: "power1.in" }, t + 0.6);
+        }
+      };
+
       gsap.set(["#tk", "#t2", "#t3", "#t4", "#cta-q", "#cta-big", "#cta"], { opacity: 0 });
 
-      // 0–3：第 0 格就完整顯示，慢慢放大＋星光閃爍
-      tl.fromTo("#t1", { scale: 1 }, { scale: 1.06, duration: 2.8, ease: "none" }, 0);
-      twinkle("#t1 .s1", 0, 2.7);
-      blurOut("#t1", 2.65);
+      // 0–3：第 0 格就在畫面上，彈一彈
+      tl.fromTo("#t1", { scale: 1 }, { scale: 1.07, duration: 0.4, ease: "sine.inOut", yoyo: true, repeat: 5 }, 0);
+      bob("#t1 .s1", 0, 2.7);
+      popOut("#t1", 2.65);
 
       // 3–7
-      blurIn("#t2 .kicker", 3.2, 0.6);
       tl.set("#t2", { opacity: 1 }, 3.2);
+      popIn("#t2 .pill", 3.2);
       charsIn("#t2", 3.35);
-      blurOut("#t2", 6.65);
+      popIn("#t2 .s3", 4.2, 0.5);
+      bob("#t2 .s3", 4.7, 6.6);
+      popOut("#t2", 6.65);
 
-      // 7 兒童卡閃現
+      // 7 兒童卡閃現＋彩帶
       tl.fromTo("#flash", { opacity: 0.85 }, { opacity: 0, duration: 0.35, ease: "power1.out", immediateRender: false }, 7.0);
       tl.to(["#shade-top", "#shade-bot"], { opacity: 0, duration: 0.15 }, 6.9);
       tl.to(["#shade-top", "#shade-bot"], { opacity: 1, duration: 0.3 }, 8.2);
-
-      tl.fromTo("#tk", { opacity: 0, scale: 1.15, filter: "blur(12px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.4, ease: "power3.out" }, 7.05);
-      blurOut("#tk", 8.0);
+      popIn("#tk", 7.05, 0.45);
+      burst(7.05, 1520);
+      popOut("#tk", 8.0);
 
       // 8.2–13
       tl.set("#t3", { opacity: 1 }, 8.45);
-      blurIn("#t3 .kicker", 8.45, 0.6);
+      popIn("#t3 .pill", 8.45);
       charsIn("#t3", 8.6);
-      blurOut("#t3", 12.7);
+      tl.to("#t3 .ch", { y: -14, duration: 0.3, ease: "sine.inOut", yoyo: true, repeat: 1, stagger: 0.05 }, 10.6);
+      popOut("#t3", 12.7);
 
       // 13–21
-      blurIn("#t4", 13.35, 0.8);
-      tl.fromTo("#t4b", { opacity: 0, y: 16 }, { opacity: 1, y: 0, duration: 0.5, ease: "power2.out" }, 14.0);
-      blurOut("#t4", 20.7);
+      popIn("#t4", 13.35, 0.6);
+      tl.fromTo("#t4b", { opacity: 0, scale: 0.5 }, { opacity: 1, scale: 1, duration: 0.5, ease: "back.out(2.5)", immediateRender: false }, 14.0);
+      tl.fromTo("#dino", { opacity: 0, x: 200 }, { opacity: 1, x: 0, duration: 0.6, ease: "back.out(1.8)", immediateRender: false }, 14.4);
+      bob("#dino", 15.0, 20.5, 12);
+      popOut("#t4", 20.7);
 
       // 21–24
-      blurIn("#cta-q", 21.25, 0.6);
-      tl.fromTo("#cta-big", { opacity: 0, scale: 1.25, filter: "blur(18px)" }, { opacity: 1, scale: 1, filter: "blur(0px)", duration: 0.7, ease: "power3.out" }, 21.6);
-      blurOut(["#cta-q", "#cta-big"], 23.7);
+      popIn("#cta-q", 21.25);
+      tl.fromTo("#cta-big", { opacity: 0, scale: 0.1, rotation: -15 }, { opacity: 1, scale: 1, rotation: 0, duration: 0.7, ease: "elastic.out(1, 0.5)", immediateRender: false }, 21.6);
+      burst(21.65, 800);
+      tl.to("#cta-big", { rotation: 4, duration: 0.25, ease: "sine.inOut", yoyo: true, repeat: 5 }, 22.4);
+      popOut(["#cta-q", "#cta-big"], 23.7);
 
       // 24–30
-      blurIn("#cta", 24.1, 0.8);
-      twinkle("#cta .s2", 24.6, 29.9);
-      tl.to("#cta .glass", { scale: 1.03, duration: 0.8, ease: "sine.inOut", yoyo: true, repeat: 5 }, 25.0);
+      popIn("#cta", 24.1, 0.6);
+      bob("#cta .s2", 24.6, 29.9);
+      tl.to("#cta .glass", { scale: 1.05, duration: 0.45, ease: "sine.inOut", yoyo: true, repeat: 9 }, 25.0);
 
       tl.set({}, {}, 30);
       window.__timelines = window.__timelines || {};
