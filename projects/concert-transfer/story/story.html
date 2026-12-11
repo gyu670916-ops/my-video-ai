@@ -1,0 +1,37 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:"Noto Sans TC";font-weight:900;src:url("../../../fonts/NotoSansTC-Black.otf")}
+@font-face{font-family:"Noto Sans TC";font-weight:700;src:url("../../../fonts/NotoSansTC-Bold.otf")}
+@font-face{font-family:"Noto Color Emoji";src:url("../../../fonts/NotoColorEmoji.ttf")}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;font-family:"Noto Sans TC","Noto Color Emoji",sans-serif;color:#F4F1E8}
+.bg{position:absolute;inset:0;background-position:center;background-size:cover}
+.shade{position:absolute;inset:0}
+.pill{display:inline-block;background:#F5D547;color:#1B1F24;border-radius:999px;padding:12px 40px;font-size:50px;font-weight:900}
+.c{position:absolute;left:60px;right:60px;text-align:center}
+.big{font-size:132px;font-weight:900;line-height:1.15;text-shadow:0 8px 32px rgba(0,0,0,.75),0 0 6px rgba(0,0,0,.6);color:#fff}
+.big em{font-style:normal;color:#F5D547}
+.box{display:inline-block;background:rgba(27,31,36,.82);border-radius:28px;padding:16px 40px;font-size:58px;font-weight:900}
+.slot{position:absolute;left:190px;right:190px;border:5px dashed rgba(255,255,255,.75);border-radius:40px;display:flex;align-items:center;justify-content:center;font-size:40px;font-weight:700;color:rgba(255,255,255,.9);background:rgba(0,0,0,.25)}
+</style></head><body>
+<div class="bg" id="bg"></div><div class="shade" id="shade"></div>
+<div id="f1" style="display:none">
+  <div class="c" style="top:300px"><span class="pill">🎬 新影片</span></div>
+  <div class="c big" style="top:410px">演唱會<br><em>來回接送</em></div>
+  <div class="c" style="top:760px"><span class="box">散場<span style="color:#5FD3A5">不用擠地鐵</span> 🚐</span></div>
+  <div class="slot" style="top:1000px;height:440px" data-guide>這裡貼「分享貼文」</div>
+  <div class="c" style="top:1480px"><span class="box" style="font-size:50px">👆 點進去看完整 33 秒</span></div>
+</div>
+<div id="f2" style="display:none">
+  <div class="c" style="top:300px"><span class="pill">📍 大阪京瓷巨蛋</span></div>
+  <div class="c big" style="top:410px;font-size:118px">演唱會散場<br><em>你都怎麼回去？</em></div>
+  <div class="slot" style="top:900px;height:420px" data-guide>這裡貼「投票」貼圖<br>🚇 擠地鐵 ／ 🚐 坐車</div>
+  <div class="c" style="top:1420px"><span class="box" style="font-size:50px">我這次的方法在新影片 👀</span></div>
+</div>
+<script>
+const q=new URLSearchParams(location.search);const f=q.get('f');const guide=q.get('guide')==='1';
+document.getElementById(f).style.display='block';
+document.getElementById('bg').style.backgroundImage=`url(${f==='f1'?'bg1.jpg':'bg2.jpg'})`;
+document.getElementById('bg').style.filter=f==='f2'?'blur(6px) brightness(.8)':'none';
+document.getElementById('shade').style.background='linear-gradient(to bottom,rgba(27,31,36,.6),rgba(27,31,36,.15) 45%,rgba(27,31,36,.55))';
+if(!guide)document.querySelectorAll('[data-guide]').forEach(e=>{e.style.border='none';e.style.background='none';e.textContent=''});
+</script></body></html>
