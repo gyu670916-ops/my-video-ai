@@ -2,5 +2,10 @@
   "title": "關西機場現金退稅",
   "brand": "banana",
   "mode": "A",
-  "cta": { "question": "", "action": "", "keyword": "" }
+  "cta": {
+    "question": "",
+    "action": "",
+    "keyword": ""
+  },
+  "note": "配音版渲染後要剪掉開頭 0.75 秒靜音：ffmpeg -ss 0.75 -i in.mp4 -c:v libx264 -crf 18 -c:a aac out.mp4"
 }
