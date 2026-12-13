@@ -1,0 +1,49 @@
+#!/usr/bin/env bash
+# 漂遊者森林音樂祭 2026：30 秒遊記 Reels（照片＋實拍，保留一點現場聲）
+# 用法：bash projects/roving-nation-2026/build.sh
+set -euo pipefail
+cd "$(dirname "$0")"
+IN=inputs; TMP=output/segments; OUT=output/roving-nation-2026.mp4
+FONT=/usr/share/fonts/truetype/wqy/wqy-zenhei.ttc
+VOL=0.35        # 現場聲音量（1＝原音）
+mkdir -p "$TMP"; rm -f "$TMP"/*.mp4 "$TMP/list.txt"
+
+FIT="scale=1080:1920:force_original_aspect_ratio=increase,crop=1080:1920,setsar=1"
+txt() { # 大字：$1 文字，$2 y 位置，$3 字級
+  local t="${1}" y="${2:-h*0.16}" s="${3:-92}"
+  echo "drawtext=fontfile=$FONT:text='$t':fontsize=$s:fontcolor=white:borderw=8:bordercolor=black@0.85:x=(w-text_w)/2:y=$y"
+}
+n=0
+seg_photo() { # 檔名 秒數 文字濾鏡
+  n=$((n+1)); local fr; fr=$(python3 -c "print(int($2*30))")
+  ffmpeg -v error -y -loop 1 -i "$IN/$1" -f lavfi -i anullsrc=r=48000:cl=stereo -t "$2" \
+    -filter_complex "[0]scale=2160:3840:force_original_aspect_ratio=increase,crop=2160:3840,zoompan=z='1+0.08*on/$fr':x='iw/2-iw/zoom/2':y='ih/2-ih/zoom/2':d=$fr:s=1080x1920:fps=30,setsar=1${3:+,$3},format=yuv420p[v]" \
+    -map "[v]" -map 1:a -c:v libx264 -preset medium -crf 19 -r 30 -c:a aac -b:a 160k -ar 48000 -t "$2" "$TMP/$(printf %02d $n).mp4"
+  echo "file '$(printf %02d $n).mp4'" >> "$TMP/list.txt"
+}
+seg_video() { # 檔名 起點 秒數 文字濾鏡
+  n=$((n+1)); local fo; fo=$(python3 -c "print($3-0.2)")
+  ffmpeg -v error -y -ss "$2" -t "$3" -i "$IN/$1" \
+    -vf "$FIT,fps=30${4:+,$4},format=yuv420p" \
+    -af "volume=$VOL,afade=t=in:d=0.2,afade=t=out:st=$fo:d=0.2,aresample=48000,aformat=channel_layouts=stereo" \
+    -c:v libx264 -preset medium -crf 19 -r 30 -c:a aac -b:a 160k -ar 48000 -t "$3" "$TMP/$(printf %02d $n).mp4"
+  echo "file '$(printf %02d $n).mp4'" >> "$TMP/list.txt"
+}
+
+seg_photo IMG_9316.jpg 2.5 "$(txt '漂遊者森林音樂祭' 'h*0.10' 96),$(txt '2026' 'h*0.10+120' 110)"
+seg_video IMG_9359.mov 0.5 2.0 "$(txt '手環戴上  出發！')"
+seg_photo IMG_9321.jpg 2.0 "$(txt '今天的小導遊' 'h*0.86')"
+seg_video IMG_9357.mov 1.0 2.0 "$(txt '整片草地都是遊樂場')"
+seg_photo IMG_9326.jpg 2.0 "$(txt '哈囉～' 'h*0.10')"
+seg_video IMG_9343.mov 0.0 1.5 ""
+seg_photo IMG_9319.jpg 2.0 "$(txt '攀岩  投籃  射飛鏢' 'h*0.10')"
+seg_photo IMG_9353.jpg 2.0 "$(txt '推車也能玩一下午' 'h*0.10')"
+seg_photo IMG_9335.jpg 2.0 "$(txt '還有拍貼車' 'h*0.72')"
+seg_video IMG_9361.mov 3.5 2.0 "$(txt '耳罩戴好' 'h*0.78')"
+seg_video video_644619943157432595-1B0tHupQ.mp4 4.0 3.0 "$(txt '小小樂迷上線' 'h*0.16')"
+seg_video video_644670047708512516-kPN6fqOd.mp4 1.0 3.5 "$(txt '天黑之後' 'h*0.16')"
+seg_video 20261212_213853.mp4 10.0 3.5 "$(txt '明年還要再來！' 'h*0.16')"
+
+ffmpeg -v error -y -f concat -safe 0 -i "$TMP/list.txt" -c copy -movflags +faststart "$OUT"
+ffprobe -v error -show_entries format=duration -of csv=p=0 "$OUT"
+echo "完成：$OUT"
