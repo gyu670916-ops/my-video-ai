@@ -24,20 +24,20 @@ seg_photo() { # 檔名 秒數 文字濾鏡
 seg_video() { # 檔名 起點 秒數 文字濾鏡
   n=$((n+1)); local fo; fo=$(python3 -c "print($3-${FADE:-0.2})")
   ffmpeg -v error -y -ss "$2" -t "$3" -i "$IN/$1" \
-    -vf "$FIT,fps=30${4:+,$4},format=yuv420p" \
+    -vf "$FIT,tpad=stop_mode=clone:stop_duration=1,fps=30${4:+,$4},format=yuv420p" \
     -af "volume=$VOL,afade=t=in:d=0.2,afade=t=out:st=$fo:d=${FADE:-0.2},aresample=48000,aformat=channel_layouts=stereo" \
     -c:v libx264 -preset medium -crf 19 -r 30 -c:a aac -b:a 160k -ar 48000 -t "$3" "$TMP/$(printf %02d $n).mp4"
   echo "file '$(printf %02d $n).mp4'" >> "$TMP/list.txt"
 }
 
-seg_photo IMG_9316.jpg 2.5 "$(txt '漂遊者森林音樂祭' 'h*0.10' 96),$(txt '2026' 'h*0.10+120' 110)"
+seg_video LIVE_9316.mov 0.3 2.5 "$(txt '漂遊者森林音樂祭' 'h*0.10' 96),$(txt '2026' 'h*0.10+120' 110)"
 seg_video IMG_9359.mov 0.5 2.0 "$(txt '裝備就緒  出發！')"
-seg_photo IMG_9321.jpg 2.0 "$(txt '今天的小導遊' 'h*0.86')"
+seg_video LIVE_9321.mov 0.0 2.0 "$(txt '今天的小導遊' 'h*0.86')"
 seg_video IMG_9357.mov 1.0 2.0 "$(txt '整片草地都是遊樂場')"
-seg_photo IMG_9326.jpg 1.5 "$(txt '哈囉～' 'h*0.10')"
-seg_photo IMG_9319.jpg 2.0 "$(txt '攀岩  投籃  射飛鏢' 'h*0.10')"
-seg_photo IMG_9353.jpg 1.5 "$(txt '推車也能玩一下午' 'h*0.10')"
-seg_photo IMG_9335.jpg 2.0 "$(txt '還有拍貼車' 'h*0.72')"
+seg_video LIVE_9326.mov 0.6 1.5 "$(txt '哈囉～' 'h*0.10')"
+seg_video LIVE_9319.mov 0.2 2.0 "$(txt '攀岩  投籃  射飛鏢' 'h*0.10')"
+seg_video LIVE_9353.mov 0.6 1.5 "$(txt '推車也能玩一下午' 'h*0.10')"
+seg_video LIVE_9335.mov 0.0 2.0 "$(txt '還有拍貼車' 'h*0.72')"
 seg_video IMG_9361.mov 3.5 2.0 "$(txt '耳罩戴好' 'h*0.78')"
 seg_video video_644619943157432595-1B0tHupQ.mp4 4.0 3.0 "$(txt '小小樂迷上線' 'h*0.16')"
 seg_video 20261212_213853.mp4 0.0 3.5 "$(txt '天黑之後' 'h*0.16')"
