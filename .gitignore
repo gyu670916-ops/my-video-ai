@@ -47,3 +47,4 @@ projects/*/inputs/*.jpg
 projects/*/inputs/*.jpeg
 projects/*/inputs/*.png
 projects/*/inputs/*.heic
+projects/*/inputs/**/*.m4a
