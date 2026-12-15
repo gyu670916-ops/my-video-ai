@@ -1,0 +1,25 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:"B";font-weight:900;src:url("../../composition/fonts/NotoSansTC-Black.otf")}
+@font-face{font-family:"E";src:url("../../composition/fonts/NotoColorEmoji.ttf")}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;font-family:"B","E",sans-serif;background:#1d2a57 url(blur.jpg) center/cover}
+.abs{position:absolute}.c{left:0;right:0;text-align:center}
+.pill{display:inline-block;background:#1f8a4c;color:#fff;font-size:58px;letter-spacing:.08em;padding:12px 46px 16px;border-radius:999px;border:7px solid #fff;box-shadow:0 10px 0 rgba(0,0,0,.2)}
+.t{font-weight:900;white-space:nowrap;color:#ffd23f;-webkit-text-stroke:26px #d62839;paint-order:stroke fill;text-shadow:0 14px 0 rgba(0,0,0,.25)}
+.sub{color:#fff;-webkit-text-stroke:16px #1f8a4c}
+.photo{left:190px;top:640px;width:700px;height:1011px;border:16px solid #fff;border-radius:28px;background:url(photo.jpg) center/cover;transform:rotate(-3deg);box-shadow:0 24px 50px rgba(0,0,0,.45)}
+.badge{left:740px;top:600px;width:300px;height:300px;border-radius:50%;background:#d62839;border:10px solid #fff;color:#fff;transform:rotate(12deg);display:flex;flex-direction:column;align-items:center;justify-content:center;box-shadow:0 14px 0 rgba(0,0,0,.2)}
+.badge b{font-size:64px;line-height:1}.badge i{font-style:normal;font-size:96px;line-height:1.1;color:#ffd23f}
+.emo{font-family:"E"}
+.snow{position:absolute;border-radius:50%;background:#fff;opacity:.85}
+</style></head><body>
+<div id="snow"></div>
+<div class="abs c" style="top:270px"><span class="pill">新光三越兒童卡</span></div>
+<div class="abs c t" style="top:370px;font-size:200px;line-height:1.1">耶誕繪本</div>
+<div class="abs photo"></div>
+<div class="abs badge"><b>加碼抽</b><i>2本</i></div>
+<div class="abs emo" style="left:70px;top:610px;font-size:120px;transform:rotate(-14deg)">🎁</div>
+<div class="abs emo" style="left:90px;top:1500px;font-size:110px">🎄</div>
+<div class="abs c t sub" style="top:1690px;font-size:84px">消費不限金額就能換！</div>
+<script>let s=3;const r=()=>((s=s*16807%2147483647)/2147483647);for(let i=0;i<60;i++){const d=document.createElement('div');d.className='snow';const z=6+r()*14;Object.assign(d.style,{width:z+'px',height:z+'px',left:r()*1080+'px',top:r()*1920+'px'});document.getElementById('snow').appendChild(d)}</script>
+</body></html>
