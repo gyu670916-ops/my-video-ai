@@ -48,20 +48,21 @@
     </style>
   </head>
   <body>
-    <div id="root" data-composition-id="main" data-start="0" data-duration="16.4" data-width="1080" data-height="1920">
+    <div id="root" data-composition-id="main" data-start="0" data-duration="20" data-width="1080" data-height="1920">
 
-      <audio id="voice" src="silent.m4a" data-start="0" data-duration="16.4" data-track-index="9" data-volume="1"></audio>
+      <audio id="voice" src="voice.m4a" data-start="0" data-duration="19.6" data-track-index="9" data-volume="1"></audio>
+      <audio id="sfx" src="sfx.m4a" data-start="0" data-duration="19.6" data-track-index="8" data-volume="1"></audio>
 
       <!-- 錄影：正常人（3.0–6.6）、老公（6.6–16.4） -->
       <div id="ph1" class="phone">
-        <video id="v1" src="normal.mp4" muted data-start="3" data-duration="3.6" data-track-index="0"></video>
+        <video id="v1" src="normal.mp4" muted data-start="4.5" data-duration="4" data-track-index="0"></video>
       </div>
       <div id="ph2" class="phone">
-        <video id="v2" src="adhd.mp4" muted data-start="6.6" data-duration="9.8" data-track-index="0"></video>
+        <video id="v2" src="adhd.mp4" muted data-start="8.5" data-duration="11.5" data-track-index="0"></video>
       </div>
 
       <!-- S1：3 個 vs 27 個（0–3） -->
-      <section id="g1" class="clip scene" data-start="0" data-duration="3" data-track-index="1" style="background:var(--bg)">
+      <section id="g1" class="clip scene" data-start="0" data-duration="4.5" data-track-index="1" style="background:var(--bg)">
         <div id="s1-top" class="abs" style="left:0;right:0;top:170px;text-align:center">
           <div style="font-size:84px;font-weight:900">正常人</div>
           <div style="font-size:250px;font-weight:900;line-height:1.1;color:var(--r2)">3 <span style="font-size:120px">個</span></div>
@@ -76,7 +77,7 @@
       </section>
 
       <!-- S2：正常人的鬧鐘（3.0–6.6） -->
-      <section id="g2" class="clip scene" data-start="3" data-duration="3.6" data-track-index="2">
+      <section id="g2" class="clip scene" data-start="4.5" data-duration="4" data-track-index="2">
         <div class="abs label"><span style="background:var(--r2)">正常人的鬧鐘</span></div>
         <div id="s2-end" class="abs" data-layout-allow-overlap style="left:0;right:0;top:1520px;text-align:center">
           <span class="shout" style="display:inline-block;font-size:96px;color:var(--r2)">3 個，結束。<span class="emo">✅</span></span>
@@ -84,7 +85,7 @@
       </section>
 
       <!-- S3：ADHD老公的鬧鐘（6.6–13.4） -->
-      <section id="g3" class="clip scene" data-start="6.6" data-duration="6.8" data-track-index="2">
+      <section id="g3" class="clip scene" data-start="8.5" data-duration="8.1" data-track-index="2">
         <div class="abs label"><span style="background:var(--r1)">ADHD老公的鬧鐘</span></div>
         <div id="s3-bar" class="abs" style="left:902px;top:330px;width:18px;height:80px;border-radius:9px;background:var(--r3)"></div>
         <div id="s3-a" class="abs shout" data-layout-allow-overlap style="left:560px;top:1420px;font-size:84px;color:var(--ink);transform:rotate(-6deg)">往下滑 <span class="emo">👇</span></div>
@@ -93,7 +94,7 @@
       </section>
 
       <!-- S4：全部響完，他還在睡（13.4–16.4） -->
-      <section id="g4" class="clip scene" data-start="13.4" data-duration="3" data-track-index="3">
+      <section id="g4" class="clip scene" data-start="16.6" data-duration="3.4" data-track-index="3">
         <div id="s4-dim" class="abs" style="inset:0;background:rgba(20,16,12,0.78)"></div>
         <div id="s4-a" class="abs" style="left:0;right:0;top:700px;text-align:center;font-size:110px;font-weight:900">全部響完，</div>
         <div id="s4-b" class="abs" style="left:0;right:0;top:860px;text-align:center;font-size:150px;font-weight:900;color:var(--r3)">他還在睡</div>
@@ -103,8 +104,8 @@
         <div id="z3" class="abs" style="left:840px;top:1120px;font-size:52px;font-weight:900;color:var(--muted)">z</div>
       </section>
 
-      <!-- 無聲版：畫面大字就是字幕，不另外顯示底部字幕 -->
-      <div id="captions" class="clip" data-start="0" data-duration="16.4" data-track-index="5" data-hide-from="0">
+      <!-- 畫面大字就是字幕，不另外顯示底部字幕 -->
+      <div id="captions" class="clip" data-start="0" data-duration="20" data-track-index="5" data-hide-from="0">
         <!-- CAPTIONS:BEGIN -->
         <p data-s="0.00" data-e="1.20">正常人：3 個鬧鐘</p>
         <p data-s="1.20" data-e="3.00">我老公：27 個鬧鐘</p>
@@ -127,35 +128,35 @@
       const shake = (s, t, n, amp = 6) => tl.fromTo(s, { x: -amp }, { x: amp, duration: 0.06, ease: "none", yoyo: true, repeat: n * 2 - 1 }, t);
 
       // S1：「3 個」第 0 格就在（縮圖）
-      fadeUp("#s1-bot", 1.2);
-      tl.fromTo("#s1-27", { scale: 0.5 }, { scale: 1, duration: 0.45, ease: "back.out(2.6)" }, 1.2);
-      shake("#s1-27", 1.7, 8, 8);
+      fadeUp("#s1-bot", 3.07);
+      tl.fromTo("#s1-27", { scale: 0.5 }, { scale: 1, duration: 0.45, ease: "back.out(2.6)" }, 3.07);
+      shake("#s1-27", 3.55, 6, 8);
 
       // S2
-      fadeIn("#ph1", 3.0);
-      fadeUp("#s2-end", 4.6);
+      fadeIn("#ph1", 4.5);
+      fadeUp("#s2-end", 6.56);
 
       // S3：捲軸越拉越長、三句越來越大
-      tl.fromTo("#s3-bar", { height: 80 }, { height: 1430, duration: 5.6, ease: "power1.in" }, 7.8);
+      tl.fromTo("#s3-bar", { height: 80 }, { height: 1430, duration: 4.28, ease: "power1.in" }, 10.84);
       gsap.set(["#s3-a", "#s3-b", "#s3-c"], { opacity: 0 });
-      pop("#s3-a", 7.8, -6);
-      pop("#s3-b", 9.7, 7);
-      tl.fromTo("#ph2", { scale: 1 }, { scale: 1.04, duration: 0.4, ease: "power2.out" }, 9.7);
-      pop("#s3-c", 11.6, -10);
-      shake("#ph2", 11.6, 14, 5);
+      pop("#s3-a", 10.84, -6);
+      pop("#s3-b", 12.09, 7);
+      tl.fromTo("#ph2", { scale: 1 }, { scale: 1.04, duration: 0.4, ease: "power2.out" }, 12.09);
+      pop("#s3-c", 13.54, -10);
+      shake("#ph2", 13.54, 14, 5);
 
       // S4
-      fadeIn("#s4-dim", 13.4);
+      fadeIn("#s4-dim", 16.6);
       gsap.set(["#s4-b", "#s4-emo", "#z1", "#z2", "#z3"], { opacity: 0 });
-      fadeUp("#s4-a", 13.45);
-      tl.fromTo("#s4-b", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2.2)" }, 13.9);
-      fadeIn("#s4-emo", 14.2);
+      fadeUp("#s4-a", 16.75);
+      tl.fromTo("#s4-b", { opacity: 0, scale: 0.6 }, { opacity: 1, scale: 1, duration: 0.45, ease: "back.out(2.2)" }, 17.75);
+      fadeIn("#s4-emo", 18.0);
       ["#z1", "#z2", "#z3"].forEach((z, i) => {
-        tl.fromTo(z, { opacity: 0, y: 30 }, { opacity: 1, y: -20, duration: 0.6, ease: "sine.out" }, 14.4 + i * 0.25);
+        tl.fromTo(z, { opacity: 0, y: 30 }, { opacity: 1, y: -20, duration: 0.6, ease: "sine.out" }, 18.2 + i * 0.25);
       });
-      tl.to("#s4-emo", { scale: 1.06, duration: 0.55, ease: "sine.inOut", yoyo: true, repeat: 1 }, 15.0);
+      tl.to("#s4-emo", { scale: 1.06, duration: 0.55, ease: "sine.inOut", yoyo: true, repeat: 1 }, 18.75);
 
-      tl.set({}, {}, 16.4);
+      tl.set({}, {}, 20);
       window.__timelines = window.__timelines || {};
       window.__timelines["main"] = tl;
     </script>
