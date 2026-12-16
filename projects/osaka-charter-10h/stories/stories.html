@@ -1,0 +1,54 @@
+<!doctype html>
+<html lang="zh-Hant"><head><meta charset="UTF-8">
+<!-- 限時動態 4 張（1080x1920）。素材與字型借用 ../cover/（不進 Git） -->
+<style>
+@font-face { font-family: "Noto Sans TC"; font-weight: 700; src: url("../cover/fonts/NotoSansTC-Bold.otf"); }
+@font-face { font-family: "Noto Sans TC"; font-weight: 900; src: url("../cover/fonts/NotoSansTC-Black.otf"); }
+@font-face { font-family: "Noto Color Emoji"; src: url("../cover/fonts/NotoColorEmoji.ttf"); }
+:root { --bg:#172a3a; --ink:#f4f1e8; --r3:#e9c46a; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { width:1080px; height:1920px; overflow:hidden; font-family:"Noto Sans TC","Noto Color Emoji",sans-serif; color:var(--ink); background:#000; }
+.c { position:relative; width:1080px; height:1920px; overflow:hidden; display:none; }
+.img { position:absolute; inset:0; background-size:cover; background-position:center; }
+.shade { position:absolute; inset:0; background:linear-gradient(to bottom, rgba(10,18,28,.75), rgba(10,18,28,.15) 38%, rgba(10,18,28,.15) 62%, rgba(10,18,28,.85)); }
+.pill { display:inline-block; padding:12px 34px; border-radius:999px; font-size:50px; font-weight:900; color:var(--bg); background:var(--r3); }
+.t { position:absolute; left:70px; right:70px; text-align:center; text-shadow:0 4px 24px rgba(0,0,0,.6); }
+.big { font-size:120px; font-weight:900; line-height:1.15; }
+.big b { color:var(--r3); }
+.mid { font-size:60px; font-weight:700; line-height:1.35; }
+/* 貼圖預留區（虛線框，只是示意位置；上傳前用 IG 貼圖蓋上） */
+.slot { display:none !important; position:absolute; left:140px; right:140px; border:5px dashed rgba(244,241,232,.75); border-radius:40px;
+  display:flex; align-items:center; justify-content:center; font-size:44px; font-weight:700; color:rgba(244,241,232,.9); background:rgba(10,18,28,.35); }
+</style></head>
+<body>
+<!-- 1 預告 -->
+<div class="c" id="s1">
+  <div class="img" style="background-image:url(../cover/assets/night.jpg)"></div><div class="shade"></div>
+  <div class="t" style="top:300px"><span class="pill">🎬 新影片</span></div>
+  <div class="t big" style="top:430px">包車<b>10</b>小時</div>
+  <div class="t mid" style="top:600px">一天跑完<br>勝尾寺紅葉＋環球影城</div>
+  <div class="slot" style="top:1150px;height:330px">把 Reels 分享到這裡</div>
+</div>
+<!-- 2 投票 -->
+<div class="c" id="s2">
+  <div class="img" style="background-image:url(../cover/assets/daruma.jpg);background-position:22% 50%"></div><div class="shade"></div>
+  <div class="t big" style="top:300px;font-size:104px">去大阪玩<br>你會怎麼移動？</div>
+  <div class="slot" style="top:1240px;height:300px">投票貼圖：包車 🚐 ／ 自己搭車 🚃</div>
+</div>
+<!-- 3 美食 -->
+<div class="c" id="s3">
+  <div class="img" style="background-image:url(../cover/assets/curry.jpg)"></div><div class="shade"></div>
+  <div class="t" style="top:300px"><span class="pill">🍛 中午吃這個</span></div>
+  <div class="t big" style="top:420px;font-size:104px">Kush Kush<br>印度咖哩</div>
+  <div class="t mid" style="top:690px">箕面・勝尾寺之後的午餐</div>
+  <div class="slot" style="top:1300px;height:240px">位置貼圖：Kush Kush 箕面店</div>
+</div>
+<!-- 4 行動呼籲 -->
+<div class="c" id="s4">
+  <div class="img" style="background-image:url(../cover/assets/pier.jpg)"></div><div class="shade"></div>
+  <div class="t big" style="top:330px;font-size:100px">想知道<br><b>包車資訊</b>？</div>
+  <div class="t mid" style="top:640px">到影片留言「包車」<br>我傳給你</div>
+  <div class="slot" style="top:1250px;height:280px">連結貼圖：連到這支 Reels</div>
+</div>
+<script>document.getElementById(location.hash.slice(1)||'s1').style.display='block'</script>
+</body></html>
