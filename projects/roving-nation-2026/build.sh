@@ -30,9 +30,16 @@ seg_video() { # 檔名 起點 秒數 文字濾鏡
   echo "file '$(printf %02d $n).mp4'" >> "$TMP/list.txt"
 }
 
+# Logo 看板動圖會往下飄：先做穩定（固定畫面）＋自動放大裁掉黑邊
+if [ ! -f "$IN/LIVE_9321_stab.mp4" ]; then
+  ffmpeg -v error -y -i "$IN/LIVE_9321.mov" -vf vidstabdetect=tripod=1:result=$TMP/9321.trf -f null -
+  ffmpeg -v error -y -i "$IN/LIVE_9321.mov" -vf "vidstabtransform=tripod=1:input=$TMP/9321.trf:optzoom=1:interpol=bicubic" \
+    -t 1.6 -c:v libx264 -crf 16 -c:a copy "$IN/LIVE_9321_stab.mp4"
+fi
+
 seg_video LIVE_9316.mov 0.3 2.5 "$(txt '漂遊者森林音樂祭' 'h*0.09' 104 0xE2C08E 0x7B2D35),$(txt '2026' 'h*0.09+135' 120 0xF4EBDD 0x1C1A1C)"
 seg_video LIVE_wristband.mov 0.5 1.5 "$(txt '裝備就緒  出發！')"
-seg_video LIVE_9321.mov 0.0 2.0 "$(txt '今天的小導遊' 'h*0.17')"
+seg_video LIVE_9321_stab.mp4 0.35 2.0 ""
 seg_video IMG_9357.mov 1.0 2.0 "$(txt '整片草地都是遊樂場')"
 seg_video LIVE_9326.mov 0.55 2.1 "$(txt '哈囉～' 'h*0.10')"
 seg_video LIVE_9319.mov 0.0 2.3 "$(txt '攀岩  投籃' 'h*0.10')"
