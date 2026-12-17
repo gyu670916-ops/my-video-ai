@@ -40,6 +40,8 @@
       /* 人物跨出相框：相框內 + 相框上緣以上都看得到，相框下緣以下切掉 */
       .pf-clip { position: absolute; left: -300px; top: -900px; width: 1050px; height: 1438px; clip-path: polygon(0 0, 1050px 0, 1050px 914px, 736px 914px, 736px 1424px, 314px 1424px, 314px 914px, 0 914px); }
       .pf-clip img { transform-origin: 50% 100%; }
+      .xbar { position: absolute; left: 50%; top: 37%; width: 300px; height: 0; margin-left: -150px; }
+      .xbar i { position: absolute; left: 0; right: 0; top: -26px; height: 52px; border-radius: 26px; background: var(--hi); border: 8px solid var(--bg); transform-origin: 0 50%; box-shadow: 0 8px 18px rgba(0,0,0,.3); }
       #captions { position: absolute; left: 76px; right: 76px; top: 1375px; height: 205px; }
       #captions p { position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center; text-align: center; font-size: 69px; font-weight: 700; line-height: 1.35; text-wrap: balance; opacity: 0; }
     </style>
@@ -80,7 +82,7 @@
         <div id="s3-a" class="abs card" style="left:90px;top:620px;width:410px;height:420px;background:var(--r1);color:var(--bg)">
           <span class="emo" style="font-size:170px">📣</span>
           <span style="font-size:64px;font-weight:900">一直催</span>
-          <div id="s3-x" class="strike" style="background:var(--bg);top:52%"></div>
+          <div id="s3-x1" class="xbar" style="transform:rotate(45deg)"><i></i></div><div id="s3-x2" class="xbar" style="transform:rotate(-45deg)"><i></i></div>
         </div>
         <div id="s3-b" class="abs card" style="left:580px;top:620px;width:410px;height:420px;background:var(--r3);color:var(--bg)">
           <span class="emo" style="font-size:170px">🎮</span>
@@ -209,10 +211,11 @@
 
       // S3（9.20–11.42）
       gsap.set(["#s3-a", "#s3-b"], { opacity: 0 });
-      gsap.set("#s3-x", { scaleX: 0 });
+      gsap.set(["#s3-x1 i", "#s3-x2 i"], { scaleX: 0 });
       pop("#s3-a", 9.3);
-      strike("#s3-x", 10.26);
-      fadeOut("#s3-a", 10.6, 0.45);
+      strike("#s3-x1 i", 9.96);
+      strike("#s3-x2 i", 10.2);
+      fadeOut("#s3-a > span", 10.6, 0.45);
       pop("#s3-b", 10.62);
 
       // S4（11.42–20.26）
