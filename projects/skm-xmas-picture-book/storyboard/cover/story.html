@@ -1,0 +1,64 @@
+<!doctype html><html><head><meta charset="utf-8"><style>
+@font-face{font-family:"B";font-weight:900;src:url("../../composition/fonts/NotoSansTC-Black.otf")}
+@font-face{font-family:"E";src:url("../../composition/fonts/NotoColorEmoji.ttf")}
+*{margin:0;padding:0;box-sizing:border-box}
+body{width:1080px;height:1920px;overflow:hidden;position:relative;font-family:"B","E",sans-serif;background:#1d2a57}
+.bg{position:absolute;inset:0;background:url(tblur.jpg) center/cover}
+.abs{position:absolute}.c{left:0;right:0;text-align:center}
+.pill{display:inline-block;background:#1f8a4c;color:#fff;font-size:54px;letter-spacing:.08em;padding:10px 44px 14px;border-radius:999px;border:7px solid #fff;box-shadow:0 10px 0 rgba(0,0,0,.2)}
+.pill.red{background:#d62839}
+.t{white-space:nowrap;color:#ffd23f;-webkit-text-stroke:24px #d62839;paint-order:stroke fill;text-shadow:0 12px 0 rgba(0,0,0,.25)}
+.w{color:#fff;-webkit-text-stroke:16px #1f8a4c}
+.card{left:70px;right:70px;background:#fff;border:10px solid #d62839;border-radius:48px;box-shadow:0 14px 0 rgba(0,0,0,.2),0 0 0 10px #fff;color:#d62839;padding:40px 50px}
+.row{display:flex;align-items:center;gap:26px;font-size:60px;line-height:1.25;margin:14px 0;color:#1d2a57}
+.n{flex:none;width:86px;height:86px;border-radius:50%;background:#1f8a4c;color:#fff;font-size:54px;display:flex;align-items:center;justify-content:center}
+.photo{border:14px solid #fff;border-radius:26px;background:url(tree.jpg) center 70%/cover;box-shadow:0 20px 40px rgba(0,0,0,.45)}
+.snow{position:absolute;border-radius:50%;background:#fff;opacity:.85}
+.line{border-bottom:6px dashed #d62839;height:96px;margin:6px 0 10px;font-size:62px;color:#1d2a57;display:flex;align-items:flex-end;padding-bottom:6px}
+.emo{font-family:"E"}
+.s{display:none}
+</style></head><body>
+<div class="bg"></div><div id="snow"></div>
+
+<!-- 1 宣傳抽獎 -->
+<div class="s" id="s1">
+  <div class="abs c" style="top:230px"><span class="pill red">🎄 新貼文 🎄</span></div>
+  <div class="abs c t" style="top:330px;font-size:150px;line-height:1.15">耶誕繪本<br>抽 2 本！</div>
+  <div class="abs photo" style="left:270px;top:720px;width:540px;height:390px;transform:rotate(-3deg)"></div>
+  <div class="abs card" style="top:1160px;padding:26px 50px">
+    <div class="row"><span class="n">1</span>追蹤我</div>
+    <div class="row"><span class="n">2</span>貼文留言「繪本」</div>
+    <div class="row"><span class="n">3</span>分享到限動並 tag 我</div>
+  </div>
+  <div class="abs c w t" style="top:1575px;font-size:58px">12/24（四）23:59 截止</div>
+</div>
+
+<!-- 2 防詐騙 -->
+<div class="s" id="s2">
+  <div class="abs c" style="top:300px"><span class="pill red">⚠️ 防詐騙提醒</span></div>
+  <div class="abs c t" style="top:420px;font-size:120px;line-height:1.2">中獎只看<br>我本人公告！</div>
+  <div class="abs card" style="top:800px">
+    <div class="row">🗓️ 12/25 我會在限動公布</div>
+    <div class="row">💬 只用這個帳號私訊你</div>
+    <div class="row" style="color:#d62839">🚫 不會要你匯款、付運費</div>
+    <div class="row" style="color:#d62839">🚫 不會要銀行或卡號</div>
+  </div>
+  <div class="abs c w t" style="top:1450px;font-size:62px;line-height:1.35">其他帳號說你中獎<br>都是假的，封鎖檢舉🙏</div>
+</div>
+
+<!-- 3 公布得獎 -->
+<div class="s" id="s3">
+  <div class="abs c" style="top:280px"><span class="pill">🎉 抽獎結果 🎉</span></div>
+  <div class="abs c t" style="top:400px;font-size:130px;line-height:1.15">耶誕繪本<br>得獎的是…</div>
+  <div class="abs card" style="top:800px">
+    <div class="line">🎁 1.</div>
+    <div class="line">🎁 2.</div>
+    <div class="row" style="font-size:46px;margin-top:30px">已私訊你們，請在期限內回覆<br>收件姓名、電話、地址（限台灣）</div>
+  </div>
+  <div class="abs c w t" style="top:1480px;font-size:68px">謝謝大家參加，耶誕快樂🎄</div>
+</div>
+
+<script>
+const n=new URLSearchParams(location.search).get('n')||'1';document.getElementById('s'+n).style.display='block';
+let s=5;const r=()=>((s=s*16807%2147483647)/2147483647);for(let i=0;i<60;i++){const d=document.createElement('div');d.className='snow';const z=6+r()*14;Object.assign(d.style,{width:z+'px',height:z+'px',left:r()*1080+'px',top:r()*1920+'px'});document.getElementById('snow').appendChild(d)}
+</script></body></html>
