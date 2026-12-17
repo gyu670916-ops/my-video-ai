@@ -3,5 +3,13 @@
   "brand": "family-japan-trip",
   "mode": "A",
   "silent": true,
-  "cta": { "question": "", "action": "", "keyword": "" }
+  "cta": {
+    "question": "",
+    "action": "",
+    "keyword": ""
+  },
+  "caption": {
+    "px": 76,
+    "line_units": 12
+  }
 }
