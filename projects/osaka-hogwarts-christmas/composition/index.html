@@ -1,0 +1,155 @@
+<!doctype html>
+<html lang="zh-Hant" data-resolution="portrait">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=1080, height=1920" />
+    <script src="vendor/gsap.min.js"></script>
+    <style>
+      @font-face { font-family: "Noto Sans TC"; font-weight: 400; src: url("fonts/NotoSansTC-Regular.otf"); }
+      @font-face { font-family: "Noto Sans TC"; font-weight: 700; src: url("fonts/NotoSansTC-Bold.otf"); }
+      @font-face { font-family: "Noto Sans TC"; font-weight: 900; src: url("fonts/NotoSansTC-Black.otf"); }
+      @font-face { font-family: "Noto Color Emoji"; src: url("fonts/NotoColorEmoji.ttf"); }
+      /* brands/family-japan-trip/brand.md */
+      :root {
+        --bg: #141b34; --ink: #f4f1e8; --hi: #ffffff; --muted: #c9cdd6;
+        --r1: #f2a65a; --r3: #e9c46a;
+        --card: rgba(20, 27, 52, 0.72);
+      }
+      * { margin: 0; padding: 0; box-sizing: border-box; }
+      html, body { width: 1080px; height: 1920px; overflow: hidden; background: #000; }
+      body { font-family: "Noto Sans TC", "Noto Color Emoji", sans-serif; color: var(--ink); -webkit-font-smoothing: antialiased; }
+      #root { position: relative; width: 1080px; height: 1920px; background: #000; overflow: hidden; }
+      #bg { position: absolute; inset: 0; width: 1080px; height: 1920px; object-fit: cover; z-index: 0; }
+      .scene { position: absolute; inset: 0; z-index: 2; }
+      .abs { position: absolute; }
+      .emo { font-family: "Noto Color Emoji", sans-serif; line-height: 1; }
+      .shade-top { position: absolute; left: 0; right: 0; top: 0; height: 560px; z-index: 1;
+        background: linear-gradient(rgba(0,0,0,0.55), rgba(0,0,0,0)); }
+      .shade-bot { position: absolute; left: 0; right: 0; bottom: 0; height: 760px; z-index: 1;
+        background: linear-gradient(rgba(0,0,0,0), rgba(0,0,0,0.7)); }
+      .shadow { text-shadow: 0 4px 24px rgba(0,0,0,0.65); }
+      .card {
+        left: 90px; right: 90px; top: 230px; padding: 44px 52px; border-radius: 40px;
+        background: var(--card); border: 3px solid rgba(233,196,106,0.55);
+        display: flex; align-items: center; gap: 36px;
+      }
+      .card .emo { font-size: 110px; }
+      .card b { display: block; font-size: 92px; font-weight: 900; color: var(--r3); line-height: 1.1; }
+      .card i { display: block; font-style: normal; font-size: 46px; font-weight: 700; line-height: 1.35; }
+      #captions { position: absolute; left: 70px; right: 70px; top: 1360px; height: 230px; z-index: 3; }
+      #captions p {
+        position: absolute; inset: 0; display: flex; align-items: flex-end; justify-content: center;
+        text-align: center; font-size: 76px; font-weight: 900; line-height: 1.35; text-wrap: balance; opacity: 0;
+        text-shadow: 0 4px 22px rgba(0,0,0,0.8);
+      }
+    </style>
+  </head>
+  <body>
+    <div id="root" data-composition-id="main" data-start="0" data-duration="29.34" data-width="1080" data-height="1920">
+
+      <audio id="voice" src="silent.m4a" data-start="0" data-duration="29.34" data-track-index="9" data-volume="1"></audio>
+      <video id="bg" class="clip" src="bg.mp4" muted playsinline data-start="0" data-duration="29.34" data-media-start="0" data-track-index="0"></video>
+
+      <div class="shade-top"></div>
+      <div class="shade-bot"></div>
+
+      <!-- S1：開頭大字（0–3.47），第 0 格就在畫面上 -->
+      <section id="s1" class="clip scene" data-start="0" data-duration="3.47" data-track-index="1">
+        <div id="s1-kicker" class="abs shadow" style="left:0;right:0;top:250px;text-align:center;font-size:62px;font-weight:700">霍格華茲聖誕秀 🎄</div>
+        <div id="s1-big" class="abs shadow" style="left:0;right:0;top:350px;text-align:center;font-weight:900;line-height:1;color:var(--r3)">
+          <span style="font-size:150px">只到 </span><span style="font-size:230px">1/17</span>
+        </div>
+      </section>
+
+      <!-- S5：約 10 分鐘（13.78–17.51） -->
+      <section id="s5" class="clip scene" data-start="13.78" data-duration="3.73" data-track-index="1">
+        <div id="s5-card" class="abs card">
+          <span class="emo">⏱️</span>
+          <div><b>約 10 分鐘</b><i>天黑後輪流上演</i></div>
+        </div>
+      </section>
+
+      <!-- S6：我們那天（17.51–20.80） -->
+      <section id="s6" class="clip scene" data-start="17.51" data-duration="3.29" data-track-index="1">
+        <div id="s6-card" class="abs card">
+          <span class="emo">🌙</span>
+          <div><i>我們那天</i><b>晚上 6 點多</b><i style="font-size:38px;color:var(--muted)">2026/11/30</i></div>
+        </div>
+      </section>
+
+      <!-- S7：出發前看官網（20.80–24.31） -->
+      <section id="s7" class="clip scene" data-start="20.80" data-duration="3.51" data-track-index="1">
+        <div id="s7-card" class="abs card">
+          <span class="emo">📱</span>
+          <div><i>每天場次不同</i><b style="font-size:72px">出發前看官網</b></div>
+        </div>
+      </section>
+
+      <!-- S8：收尾大字（24.31–29.34） -->
+      <section id="s8" class="clip scene" data-start="24.31" data-duration="5.03" data-track-index="1">
+        <div id="s8-big" class="abs shadow" style="left:0;right:0;top:250px;text-align:center">
+          <div style="font-size:84px;font-weight:900;line-height:1.25">大阪環球影城</div>
+          <div style="font-size:84px;font-weight:900;line-height:1.25;color:var(--r3)">聖誕限定 ✨</div>
+          <div id="s8-date" style="margin-top:28px;font-size:44px;font-weight:700;color:var(--ink)">活動期間 2026/11/13～2027/1/17</div>
+        </div>
+      </section>
+
+      <div id="captions">
+        <!-- CAPTIONS:BEGIN -->
+        <p data-s="0.60" data-e="3.67">這場城堡聖誕秀，只到1/17</p>
+        <p data-s="3.67" data-e="5.67">這是大阪環球影城的</p>
+        <p data-s="5.67" data-e="7.62">聖誕限定燈光秀</p>
+        <p data-s="7.62" data-e="10.47">整座城堡變成投影的畫布</p>
+        <p data-s="10.47" data-e="12.47">聖誕樹、雪花、金色的光</p>
+        <p data-s="12.47" data-e="13.98">一幕接一幕</p>
+        <p data-s="13.98" data-e="15.76">一場大約10分鐘</p>
+        <p data-s="15.76" data-e="17.71">天黑後輪流上演</p>
+        <p data-s="17.71" data-e="21.00">我們那天是晚上6點多看到的</p>
+        <p data-s="21.00" data-e="22.56">每天場次不一樣</p>
+        <p data-s="22.56" data-e="24.51">出發前先看官網</p>
+        <p data-s="24.51" data-e="25.84">帶孩子去大阪</p>
+        <p data-s="25.84" data-e="28.24">這個晚上值得留下來</p>
+        <!-- CAPTIONS:END -->
+      </div>
+    </div>
+
+    <script>
+      const tl = gsap.timeline({ paused: true });
+      const fadeUp = (s, t) => tl.fromTo(s, { opacity: 0, y: 22 }, { opacity: 1, y: 0, duration: 0.45, ease: "power2.out" }, t);
+      const pop = (s, t) => tl.fromTo(s, { opacity: 0, y: -60, scale: 0.7 }, { opacity: 1, y: 0, scale: 1, duration: 0.45, ease: "back.out(2.2)" }, t);
+      const fadeIn = (s, t) => tl.fromTo(s, { opacity: 0 }, { opacity: 1, duration: 0.35, ease: "none" }, t);
+      const fadeOut = (s, t) => tl.to(s, { opacity: 0, duration: 0.35, ease: "none" }, t);
+      const breathe = (s, t, end, scale = 1.04) => {
+        const n = Math.max(1, Math.floor((end - t) / 1.1));
+        tl.to(s, { scale, duration: 0.55, ease: "sine.inOut", yoyo: true, repeat: n * 2 - 1 }, t);
+      };
+
+      // S1：第 0 格就有標題（縮圖）
+      breathe("#s1-big", 0.6, 3.1);
+      fadeOut(["#s1-kicker", "#s1-big"], 3.1);
+      // S5–S7 資訊卡
+      pop("#s5-card", 14.0);
+      fadeOut("#s5-card", 17.15);
+      pop("#s6-card", 17.75);
+      fadeOut("#s6-card", 20.45);
+      pop("#s7-card", 21.05);
+      fadeOut("#s7-card", 23.95);
+      // S8 收尾
+      fadeUp("#s8-big", 24.5);
+      tl.to("#s8-big", { opacity: 0, duration: 1.2, ease: "none" }, 28.0);
+
+      // 字幕：無聲版每則停到下一則出現為止
+      const ps = [...document.querySelectorAll("#captions p")];
+      ps.forEach((p, i) => {
+        const s = +p.dataset.s;
+        const e = i + 1 < ps.length ? +ps[i + 1].dataset.s : Math.min(+p.dataset.e + 0.6, 28.6);
+        tl.set(p, { opacity: 1 }, s);
+        tl.set(p, { opacity: 0 }, e);
+      });
+
+      tl.set({}, {}, 29.34);
+      window.__timelines = window.__timelines || {};
+      window.__timelines["main"] = tl;
+    </script>
+  </body>
+</html>
