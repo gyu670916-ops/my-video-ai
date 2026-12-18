@@ -1,0 +1,20 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Lyric,Noto Serif TC,46,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,2,0,1,4,2,2,40,40,230,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:00.00,0:00:02.90,Lyric,,0,0,0,,{\fad(120,120)}而你也真傻
+Dialogue: 0,0:00:03.00,0:00:05.75,Lyric,,0,0,0,,{\fad(120,120)}我三兩句話
+Dialogue: 0,0:00:05.75,0:00:08.60,Lyric,,0,0,0,,{\fad(120,120)}就讓你氣得飆高血壓
+Dialogue: 0,0:00:11.60,0:00:14.40,Lyric,,0,0,0,,{\fad(120,120)}對啊對啊 貼我標籤吧
+Dialogue: 0,0:00:14.50,0:00:17.40,Lyric,,0,0,0,,{\fad(120,120)}對啊對啊 你說的都對啦
+Dialogue: 0,0:00:17.50,0:00:20.40,Lyric,,0,0,0,,{\fad(120,120)}對啊對啊 我就是個人渣
+Dialogue: 0,0:00:20.50,0:00:24.40,Lyric,,0,0,0,,{\fad(120,120)}對啊對啊 大家講你就跟著講
+Dialogue: 0,0:00:24.50,0:00:26.80,Lyric,,0,0,0,,{\fad(120,120)}哈哈
