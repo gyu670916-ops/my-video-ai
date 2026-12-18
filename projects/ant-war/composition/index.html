@@ -252,22 +252,20 @@
         </div>
       </section>
 
-      <!-- S9：處理完（26.91–30.69）；之後換成使用者拍的乾淨照片 -->
+      <!-- S9：處理前／處理後對比（26.91–30.69）：尾翼、車窗旁兩組 -->
       <section id="g9" class="clip scene" data-start="26.91" data-duration="3.78" data-track-index="1">
-        <h1 id="s9-title" class="abs title egg" style="top:230px;color:var(--r2)">處理完隔天</h1>
-        <svg id="s9-car" class="abs" style="left:200px;top:520px" width="680" height="300" viewBox="-20 0 606 250">
-          <path d="M0,150 Q0,110 40,102 L120,96 L190,42 Q205,32 232,32 L430,32 Q458,32 476,50 L536,100 Q566,106 566,142 L566,176 Q566,192 550,192 L16,192 Q0,192 0,176 Z" fill="#fbfaf6" stroke="#f7f1e6" stroke-width="6" />
-          <path d="M200,50 L236,44 L326,44 L326,98 L146,98 Z" fill="#3b4a55" />
-          <path d="M342,44 L424,44 Q444,44 458,62 L486,98 L342,98 Z" fill="#3b4a55" />
-          <rect x="180" y="20" width="260" height="10" rx="5" fill="#c9bfb2" />
-          <path d="M10,160 L556,160" stroke="#2a2522" stroke-width="14" />
-          <circle cx="122" cy="192" r="46" fill="#111" /><circle cx="122" cy="192" r="20" fill="#c9bfb2" />
-          <circle cx="448" cy="192" r="46" fill="#111" /><circle cx="448" cy="192" r="20" fill="#c9bfb2" />
-        </svg>
-        <div id="s9-sp1" class="abs emo" style="left:170px;top:480px;font-size:90px">✨</div>
-        <div id="s9-sp2" class="abs emo" style="left:820px;top:560px;font-size:70px">✨</div>
-        <div id="s9-ok" class="abs" style="left:0;right:0;top:880px;text-align:center"><span class="pill egg" style="font-size:66px;background:var(--r2);color:var(--bg)"><span class="emo">✅</span> 沒看到螞蟻了</span></div>
-        <div id="s9-war" class="abs" style="left:0;right:0;top:1030px;text-align:center"><span class="pill egg" style="font-size:80px;background:var(--r3);color:var(--bg)">保固 15 天</span></div>
+        <div id="s9-p1" class="abs" style="inset:0">
+          <div class="abs frame" style="left:50px;top:210px;width:480px;height:830px"><img src="assets/spoiler.jpg" style="object-position:55% 60%" /></div>
+          <div class="abs frame" style="left:550px;top:210px;width:480px;height:830px"><img src="assets/after-spoiler.jpg" style="object-position:40% 55%" /></div>
+        </div>
+        <div id="s9-p2" class="abs" style="inset:0">
+          <div class="abs frame" style="left:50px;top:210px;width:480px;height:830px"><img src="assets/pillar.jpg" style="object-position:40% 45%" /></div>
+          <div class="abs frame" style="left:550px;top:210px;width:480px;height:830px"><img src="assets/after-pillar.jpg" style="object-position:45% 55%" /></div>
+        </div>
+        <div class="abs pill egg" data-layout-allow-overlap style="left:80px;top:240px;font-size:50px;background:#b8442f;color:var(--ink)">處理前</div>
+        <div class="abs pill egg" data-layout-allow-overlap style="left:580px;top:240px;font-size:50px;background:var(--r2);color:var(--bg)">處理後 <span class="emo">✨</span></div>
+        <div id="s9-ok" class="abs" style="left:0;right:0;top:1075px;text-align:center"><span class="pill egg" style="font-size:62px;background:var(--r2);color:var(--bg)"><span class="emo">✅</span> 隔天沒看到螞蟻</span></div>
+        <div id="s9-war" class="abs" style="left:0;right:0;top:1205px;text-align:center"><span class="pill egg" style="font-size:72px;background:var(--r3);color:var(--bg)">保固 15 天</span></div>
       </section>
 
       <!-- S10＋S11：5 步清單（30.69–39.55），S11 縮小上移＋CTA -->
@@ -384,9 +382,8 @@
 
       // S9（26.91–30.69）
       gsap.set(["#s9-ok", "#s9-war"], { opacity: 0 });
-      fadeUp("#s9-title", 26.95);
-      pop("#s9-car", 27.1);
-      pop("#s9-sp1", 27.5); pop("#s9-sp2", 27.7);
+      gsap.set("#s9-p2", { opacity: 0 });
+      fadeIn("#s9-p2", 28.75, 0.25);
       pop("#s9-ok", 27.57);
       pop("#s9-war", 29.3);
 
