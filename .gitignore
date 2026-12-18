@@ -41,3 +41,10 @@ projects/*/storyboard/qa-sheet.jpg
 projects/*/storyboard/qa-final-facebox.jpg
 projects/*/composition-overlay/
 projects/*/composition-captions/
+
+# 使用者的照片、截圖、字型（repo 是公開的，素材不上傳）
+projects/*/inputs/*.jpg
+projects/*/inputs/*.jpeg
+projects/*/inputs/*.png
+projects/*/inputs/*.heic
+projects/*/inputs/fonts/

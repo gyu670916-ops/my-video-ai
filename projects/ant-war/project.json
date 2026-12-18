@@ -1,0 +1,8 @@
+{
+  "title": "除蟻大作戰",
+  "brand": "banana-dailylife",
+  "mode": "A",
+  "silent": true,
+  "cta": { "question": "你的車也常停樹下嗎？", "action": "先收藏，下次車上有螞蟻照著做", "keyword": "收藏" },
+  "fonts": { "display": "inputs/fonts/eggfree.ttf（使用者提供，不進 Git）", "body": "Noto Sans TC" }
+}
