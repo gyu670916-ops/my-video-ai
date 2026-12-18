@@ -1,7 +1,7 @@
 # 分鏡表：除蟻大作戰
 
-- 模式：A 無聲版（silent-timing.py，閱讀速度 4.6 字／秒）
-- 長度：34.75 秒（2026-12-18 字幕改成簡短版；表格秒數為第一版，最新以 composition/index.html 為準）
+- 模式：A（本人配音；原為無聲版）
+- 長度：39.6 秒（2026-12-18 換成本人配音 inputs/voice-self.m4a，12 段錄音接成一條；無聲版時間保留在 timing-silent/；表格秒數為第一版，最新以 composition/index.html 為準）
 - 時間來源：timing/lines.json
 - 品牌：banana-dailylife（深可可底 `--bg #2A2522`、香蕉黃 `--r3`、番茄紅 `--r1` 問題、薄荷綠 `--r2` 解決）
 - 字型：大字／標題 = 蛋捲體 Eggfree（使用者提供）；字幕、註腳 = Noto Sans TC

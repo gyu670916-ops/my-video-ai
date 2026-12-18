@@ -51,3 +51,4 @@ projects/*/inputs/fonts/
 # 處理過的使用者素材（馬賽克照片、剪好的片段）也不進 Git
 projects/*/composition/assets/
 projects/*/storyboard/qa/
+projects/*/inputs/voice-lines/

@@ -1,0 +1,686 @@
+[
+{
+"text": "音",
+"start": 0.6,
+"end": 0.85,
+"line": 1
+},
+{
+"text": "樂",
+"start": 0.85,
+"end": 1.1,
+"line": 1
+},
+{
+"text": "祭",
+"start": 1.1,
+"end": 1.35,
+"line": 1
+},
+{
+"text": "散",
+"start": 1.35,
+"end": 1.6,
+"line": 1
+},
+{
+"text": "場",
+"start": 1.6,
+"end": 1.85,
+"line": 1
+},
+{
+"text": "整",
+"start": 1.85,
+"end": 2.1,
+"line": 1
+},
+{
+"text": "台",
+"start": 2.1,
+"end": 2.35,
+"line": 1
+},
+{
+"text": "車",
+"start": 2.35,
+"end": 2.6,
+"line": 1
+},
+{
+"text": "都",
+"start": 2.6,
+"end": 2.85,
+"line": 1
+},
+{
+"text": "是",
+"start": 2.85,
+"end": 3.1,
+"line": 1
+},
+{
+"text": "螞",
+"start": 3.1,
+"end": 3.35,
+"line": 1
+},
+{
+"text": "蟻",
+"start": 3.35,
+"end": 3.6,
+"line": 1
+},
+{
+"text": "車",
+"start": 3.95,
+"end": 4.2,
+"line": 2
+},
+{
+"text": "頂",
+"start": 4.2,
+"end": 4.45,
+"line": 2
+},
+{
+"text": "尾",
+"start": 4.45,
+"end": 4.7,
+"line": 2
+},
+{
+"text": "翼",
+"start": 4.7,
+"end": 4.95,
+"line": 2
+},
+{
+"text": "車",
+"start": 4.95,
+"end": 5.2,
+"line": 2
+},
+{
+"text": "窗",
+"start": 5.2,
+"end": 5.45,
+"line": 2
+},
+{
+"text": "到",
+"start": 5.45,
+"end": 5.7,
+"line": 2
+},
+{
+"text": "處",
+"start": 5.7,
+"end": 5.95,
+"line": 2
+},
+{
+"text": "爬",
+"start": 5.95,
+"end": 6.2,
+"line": 2
+},
+{
+"text": "車",
+"start": 6.55,
+"end": 6.8,
+"line": 3
+},
+{
+"text": "停",
+"start": 6.8,
+"end": 7.05,
+"line": 3
+},
+{
+"text": "樹",
+"start": 7.05,
+"end": 7.3,
+"line": 3
+},
+{
+"text": "下",
+"start": 7.3,
+"end": 7.55,
+"line": 3
+},
+{
+"text": "牠",
+"start": 7.55,
+"end": 7.8,
+"line": 3
+},
+{
+"text": "們",
+"start": 7.8,
+"end": 8.05,
+"line": 3
+},
+{
+"text": "就",
+"start": 8.05,
+"end": 8.3,
+"line": 3
+},
+{
+"text": "上",
+"start": 8.3,
+"end": 8.55,
+"line": 3
+},
+{
+"text": "車",
+"start": 8.55,
+"end": 8.8,
+"line": 3
+},
+{
+"text": "了",
+"start": 8.8,
+"end": 9.05,
+"line": 3
+},
+{
+"text": "週",
+"start": 9.4,
+"end": 9.65,
+"line": 4
+},
+{
+"text": "一",
+"start": 9.65,
+"end": 9.9,
+"line": 4
+},
+{
+"text": "想",
+"start": 9.9,
+"end": 10.15,
+"line": 4
+},
+{
+"text": "處",
+"start": 10.15,
+"end": 10.4,
+"line": 4
+},
+{
+"text": "理",
+"start": 10.4,
+"end": 10.65,
+"line": 4
+},
+{
+"text": "怕",
+"start": 10.65,
+"end": 10.9,
+"line": 4
+},
+{
+"text": "貴",
+"start": 10.9,
+"end": 11.15,
+"line": 4
+},
+{
+"text": "拖",
+"start": 11.15,
+"end": 11.4,
+"line": 4
+},
+{
+"text": "到",
+"start": 11.4,
+"end": 11.65,
+"line": 4
+},
+{
+"text": "週",
+"start": 11.65,
+"end": 11.9,
+"line": 4
+},
+{
+"text": "四",
+"start": 11.9,
+"end": 12.15,
+"line": 4
+},
+{
+"text": "自",
+"start": 12.5,
+"end": 12.75,
+"line": 5
+},
+{
+"text": "己",
+"start": 12.75,
+"end": 13.0,
+"line": 5
+},
+{
+"text": "放",
+"start": 13.0,
+"end": 13.25,
+"line": 5
+},
+{
+"text": "螞",
+"start": 13.25,
+"end": 13.5,
+"line": 5
+},
+{
+"text": "蟻",
+"start": 13.5,
+"end": 13.75,
+"line": 5
+},
+{
+"text": "藥",
+"start": 13.75,
+"end": 14.0,
+"line": 5
+},
+{
+"text": "效",
+"start": 14.0,
+"end": 14.25,
+"line": 5
+},
+{
+"text": "果",
+"start": 14.25,
+"end": 14.5,
+"line": 5
+},
+{
+"text": "有",
+"start": 14.5,
+"end": 14.75,
+"line": 5
+},
+{
+"text": "限",
+"start": 14.75,
+"end": 15.0,
+"line": 5
+},
+{
+"text": "問",
+"start": 15.35,
+"end": 15.6,
+"line": 6
+},
+{
+"text": "AI",
+"start": 15.6,
+"end": 15.85,
+"line": 6
+},
+{
+"text": "找",
+"start": 15.85,
+"end": 16.1,
+"line": 6
+},
+{
+"text": "到",
+"start": 16.1,
+"end": 16.35,
+"line": 6
+},
+{
+"text": "汽",
+"start": 16.35,
+"end": 16.6,
+"line": 6
+},
+{
+"text": "車",
+"start": 16.6,
+"end": 16.85,
+"line": 6
+},
+{
+"text": "美",
+"start": 16.85,
+"end": 17.1,
+"line": 6
+},
+{
+"text": "容",
+"start": 17.1,
+"end": 17.35,
+"line": 6
+},
+{
+"text": "店",
+"start": 17.35,
+"end": 17.6,
+"line": 6
+},
+{
+"text": "車",
+"start": 17.95,
+"end": 18.2,
+"line": 7
+},
+{
+"text": "外",
+"start": 18.2,
+"end": 18.45,
+"line": 7
+},
+{
+"text": "約",
+"start": 18.45,
+"end": 18.7,
+"line": 7
+},
+{
+"text": "六",
+"start": 18.7,
+"end": 18.95,
+"line": 7
+},
+{
+"text": "千",
+"start": 18.95,
+"end": 19.2,
+"line": 7
+},
+{
+"text": "評",
+"start": 19.2,
+"end": 19.45,
+"line": 7
+},
+{
+"text": "估",
+"start": 19.45,
+"end": 19.7,
+"line": 7
+},
+{
+"text": "免",
+"start": 19.7,
+"end": 19.95,
+"line": 7
+},
+{
+"text": "費",
+"start": 19.95,
+"end": 20.2,
+"line": 7
+},
+{
+"text": "蟻",
+"start": 20.55,
+"end": 20.8,
+"line": 8
+},
+{
+"text": "窩",
+"start": 20.8,
+"end": 21.05,
+"line": 8
+},
+{
+"text": "在",
+"start": 21.05,
+"end": 21.3,
+"line": 8
+},
+{
+"text": "右",
+"start": 21.3,
+"end": 21.55,
+"line": 8
+},
+{
+"text": "前",
+"start": 21.55,
+"end": 21.8,
+"line": 8
+},
+{
+"text": "葉",
+"start": 21.8,
+"end": 22.05,
+"line": 8
+},
+{
+"text": "子",
+"start": 22.05,
+"end": 22.3,
+"line": 8
+},
+{
+"text": "板",
+"start": 22.3,
+"end": 22.55,
+"line": 8
+},
+{
+"text": "隔",
+"start": 22.9,
+"end": 23.15,
+"line": 9
+},
+{
+"text": "天",
+"start": 23.15,
+"end": 23.4,
+"line": 9
+},
+{
+"text": "沒",
+"start": 23.4,
+"end": 23.65,
+"line": 9
+},
+{
+"text": "螞",
+"start": 23.65,
+"end": 23.9,
+"line": 9
+},
+{
+"text": "蟻",
+"start": 23.9,
+"end": 24.15,
+"line": 9
+},
+{
+"text": "保",
+"start": 24.15,
+"end": 24.4,
+"line": 9
+},
+{
+"text": "固",
+"start": 24.4,
+"end": 24.65,
+"line": 9
+},
+{
+"text": "1",
+"start": 24.65,
+"end": 24.9,
+"line": 9
+},
+{
+"text": "5",
+"start": 24.9,
+"end": 25.15,
+"line": 9
+},
+{
+"text": "天",
+"start": 25.15,
+"end": 25.4,
+"line": 9
+},
+{
+"text": "清",
+"start": 25.75,
+"end": 26.0,
+"line": 10
+},
+{
+"text": "碎",
+"start": 26.0,
+"end": 26.25,
+"line": 10
+},
+{
+"text": "屑",
+"start": 26.25,
+"end": 26.5,
+"line": 10
+},
+{
+"text": "換",
+"start": 26.5,
+"end": 26.75,
+"line": 10
+},
+{
+"text": "車",
+"start": 26.75,
+"end": 27.0,
+"line": 10
+},
+{
+"text": "位",
+"start": 27.0,
+"end": 27.25,
+"line": 10
+},
+{
+"text": "試",
+"start": 27.25,
+"end": 27.5,
+"line": 10
+},
+{
+"text": "餌",
+"start": 27.5,
+"end": 27.75,
+"line": 10
+},
+{
+"text": "劑",
+"start": 27.75,
+"end": 28.0,
+"line": 10
+},
+{
+"text": "找",
+"start": 28.0,
+"end": 28.25,
+"line": 10
+},
+{
+"text": "店",
+"start": 28.25,
+"end": 28.5,
+"line": 10
+},
+{
+"text": "家",
+"start": 28.5,
+"end": 28.75,
+"line": 10
+},
+{
+"text": "最",
+"start": 29.1,
+"end": 29.35,
+"line": 11
+},
+{
+"text": "重",
+"start": 29.35,
+"end": 29.6,
+"line": 11
+},
+{
+"text": "要",
+"start": 29.6,
+"end": 29.85,
+"line": 11
+},
+{
+"text": "不",
+"start": 29.85,
+"end": 30.1,
+"line": 11
+},
+{
+"text": "要",
+"start": 30.1,
+"end": 30.35,
+"line": 11
+},
+{
+"text": "拖",
+"start": 30.35,
+"end": 30.6,
+"line": 11
+},
+{
+"text": "常",
+"start": 30.95,
+"end": 31.2,
+"line": 12
+},
+{
+"text": "停",
+"start": 31.2,
+"end": 31.45,
+"line": 12
+},
+{
+"text": "樹",
+"start": 31.45,
+"end": 31.7,
+"line": 12
+},
+{
+"text": "下",
+"start": 31.7,
+"end": 31.95,
+"line": 12
+},
+{
+"text": "嗎",
+"start": 31.95,
+"end": 32.2,
+"line": 12
+},
+{
+"text": "先",
+"start": 32.2,
+"end": 32.45,
+"line": 12
+},
+{
+"text": "收",
+"start": 32.45,
+"end": 32.7,
+"line": 12
+},
+{
+"text": "藏",
+"start": 32.7,
+"end": 32.95,
+"line": 12
+}
+]
