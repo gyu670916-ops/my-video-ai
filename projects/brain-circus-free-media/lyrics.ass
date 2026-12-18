@@ -1,0 +1,20 @@
+[Script Info]
+ScriptType: v4.00+
+PlayResX: 720
+PlayResY: 1280
+WrapStyle: 2
+
+[V4+ Styles]
+Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
+Style: Lyric,Noto Serif TC,46,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,2,0,1,4,2,2,40,40,230,1
+
+[Events]
+Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
+Dialogue: 0,0:00:10.40,0:00:13.40,Lyric,,0,0,0,,{\fad(120,120)}我是自由媒體
+Dialogue: 0,0:00:13.50,0:00:17.60,Lyric,,0,0,0,,{\fad(120,120)}我才是時代的力量
+Dialogue: 0,0:00:18.40,0:00:21.00,Lyric,,0,0,0,,{\fad(120,120)}我控制主流市場
+Dialogue: 0,0:00:21.10,0:00:24.80,Lyric,,0,0,0,,{\fad(120,120)}我強暴大眾的思想
+Dialogue: 0,0:00:29.90,0:00:32.80,Lyric,,0,0,0,,{\fad(120,120)}你想聽我就講
+Dialogue: 0,0:00:32.90,0:00:36.60,Lyric,,0,0,0,,{\fad(120,120)}你最愛的真相
+Dialogue: 0,0:00:37.10,0:00:38.40,Lyric,,0,0,0,,{\fad(120,120)}真相是
+Dialogue: 0,0:00:38.50,0:00:42.60,Lyric,,0,0,0,,{\fad(120,120)}以上言論不代表本台立場
