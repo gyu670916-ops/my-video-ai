@@ -77,14 +77,6 @@
         </div>
       </section>
 
-      <!-- S7：出發前看官網（20.80–24.31） -->
-      <section id="s7" class="clip scene" data-start="20.80" data-duration="3.51" data-track-index="1">
-        <div id="s7-card" class="abs card">
-          <span class="emo">📱</span>
-          <div><i>每天場次不同</i><b style="font-size:72px">出發前看官網</b></div>
-        </div>
-      </section>
-
       <!-- S8：收尾大字（24.31–29.34） -->
       <section id="s8" class="clip scene" data-start="24.31" data-duration="5.03" data-track-index="1">
         <div id="s8-big" class="abs shadow" style="left:0;right:0;top:250px;text-align:center">
@@ -105,8 +97,6 @@
         <p data-s="13.98" data-e="15.76">一場大約10分鐘</p>
         <p data-s="15.76" data-e="17.71">天黑後輪流上演</p>
         <p data-s="17.71" data-e="21.00" style="font-size:66px">我們那天是晚上6點多看到的</p>
-        <p data-s="21.00" data-e="22.56">每天場次不一樣</p>
-        <p data-s="22.56" data-e="24.51">出發前先看官網</p>
         <p data-s="24.51" data-e="25.84">帶孩子去大阪</p>
         <p data-s="25.84" data-e="28.24">這個晚上值得留下來</p>
         <!-- CAPTIONS:END -->
@@ -132,8 +122,6 @@
       fadeOut("#s5-card", 17.15);
       pop("#s6-card", 17.75);
       fadeOut("#s6-card", 20.45);
-      pop("#s7-card", 21.05);
-      fadeOut("#s7-card", 23.95);
       // S8 收尾
       fadeUp("#s8-big", 24.5);
       tl.to("#s8-big", { opacity: 0, duration: 1.2, ease: "none" }, 28.0);
@@ -142,7 +130,7 @@
       const ps = [...document.querySelectorAll("#captions p")];
       ps.forEach((p, i) => {
         const s = +p.dataset.s;
-        const e = i + 1 < ps.length ? +ps[i + 1].dataset.s : Math.min(+p.dataset.e + 0.6, 28.6);
+        const e = i + 1 < ps.length ? Math.min(+ps[i + 1].dataset.s, +p.dataset.e + 0.6) : Math.min(+p.dataset.e + 0.6, 28.6);
         tl.set(p, { opacity: 1 }, s);
         tl.set(p, { opacity: 0 }, e);
       });
