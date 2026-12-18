@@ -41,3 +41,7 @@ projects/*/storyboard/qa-sheet.jpg
 projects/*/storyboard/qa-final-facebox.jpg
 projects/*/composition-overlay/
 projects/*/composition-captions/
+
+# 實拍素材的定格畫面不進 Git
+projects/*/composition/*.jpg
+projects/*/storyboard/qa/
