@@ -47,7 +47,7 @@
   <body>
     <div id="root" data-composition-id="main" data-start="0" data-duration="29.34" data-width="1080" data-height="1920">
 
-      <audio id="voice" src="silent.m4a" data-start="0" data-duration="29.34" data-track-index="9" data-volume="1"></audio>
+      <audio id="voice" src="voice-self.m4a" data-start="0" data-duration="29.34" data-track-index="9" data-volume="1"></audio>
       <video id="bg" class="clip" src="bg.mp4" muted playsinline data-start="0" data-duration="29.34" data-media-start="0" data-track-index="0"></video>
 
       <div class="shade-top"></div>
@@ -88,17 +88,18 @@
 
       <div id="captions">
         <!-- CAPTIONS:BEGIN -->
-        <p data-s="0.60" data-e="3.67">這場城堡聖誕秀，只到1/17</p>
-        <p data-s="3.67" data-e="5.67">這是大阪環球影城的</p>
-        <p data-s="5.67" data-e="7.62">聖誕限定燈光秀</p>
-        <p data-s="7.62" data-e="10.47">整座城堡變成投影的畫布</p>
-        <p data-s="10.47" data-e="12.47">聖誕樹、雪花、金色的光</p>
-        <p data-s="12.47" data-e="13.98">一幕接一幕</p>
-        <p data-s="13.98" data-e="15.76">一場大約10分鐘</p>
-        <p data-s="15.76" data-e="17.71">天黑後輪流上演</p>
-        <p data-s="17.71" data-e="21.00" style="font-size:66px">我們那天是晚上6點多看到的</p>
-        <p data-s="24.51" data-e="25.84">帶孩子去大阪</p>
-        <p data-s="25.84" data-e="28.24">這個晚上值得留下來</p>
+        <p data-s="0.25" data-e="1.58">這個城堡聖誕秀</p>
+        <p data-s="1.58" data-e="3.40">只到1月17號喔！</p>
+        <p data-s="3.65" data-e="6.30" style="font-size:64px">這裡是大阪環球影城的霍格華茲</p>
+        <p data-s="7.55" data-e="8.30">天一黑</p>
+        <p data-s="8.30" data-e="10.27">整座城堡就開始變魔術</p>
+        <p data-s="10.45" data-e="11.79">聖誕樹、雪花</p>
+        <p data-s="11.79" data-e="13.50">金色的光，一直變</p>
+        <p data-s="14.00" data-e="15.35">一場大概10分鐘</p>
+        <p data-s="15.35" data-e="17.00">天黑後輪流演</p>
+        <p data-s="17.70" data-e="20.30" style="font-size:66px">我們那天是晚上6點多看到的</p>
+        <p data-s="24.60" data-e="26.14">帶小朋友去大阪的話</p>
+        <p data-s="26.14" data-e="28.20">晚上真的值得留下來看</p>
         <!-- CAPTIONS:END -->
       </div>
     </div>
@@ -130,7 +131,7 @@
       const ps = [...document.querySelectorAll("#captions p")];
       ps.forEach((p, i) => {
         const s = +p.dataset.s;
-        const e = i + 1 < ps.length ? Math.min(+ps[i + 1].dataset.s, +p.dataset.e + 0.6) : Math.min(+p.dataset.e + 0.6, 28.6);
+        const e = i + 1 < ps.length ? Math.min(+ps[i + 1].dataset.s, +p.dataset.e + 0.3) : Math.min(+p.dataset.e + 0.6, 28.6);
         tl.set(p, { opacity: 1 }, s);
         tl.set(p, { opacity: 0 }, e);
       });
