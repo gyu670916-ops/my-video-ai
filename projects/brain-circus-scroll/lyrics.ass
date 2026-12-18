@@ -6,18 +6,18 @@ WrapStyle: 2
 
 [V4+ Styles]
 Format: Name, Fontname, Fontsize, PrimaryColour, SecondaryColour, OutlineColour, BackColour, Bold, Italic, Underline, StrikeOut, ScaleX, ScaleY, Spacing, Angle, BorderStyle, Outline, Shadow, Alignment, MarginL, MarginR, MarginV, Encoding
-Style: Lyric,Noto Sans TC Black,46,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,0,0,0,0,100,100,1,0,1,4,2,2,40,40,230,1
+Style: Lyric,Noto Serif TC,46,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0,0,100,100,2,0,1,4,2,2,40,40,230,1
 
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
-Dialogue: 0,0:00:00.00,0:00:03.00,Lyric,,0,0,0,,{\fad(120,120)}媽的像是嗑了藥
-Dialogue: 0,0:00:03.80,0:00:06.60,Lyric,,0,0,0,,{\fad(120,120)}噢那些好笑的迷因影片
+Dialogue: 0,0:00:00.00,0:00:03.00,Lyric,,0,0,0,,{\an3\pos(680,1050)\fad(120,120)}Ｘ的像是\N嗑了藥
+Dialogue: 0,0:00:03.80,0:00:06.60,Lyric,,0,0,0,,{\an3\pos(680,1050)\fad(120,120)}噢那些好笑的\N迷因影片
 Dialogue: 0,0:00:06.60,0:00:09.60,Lyric,,0,0,0,,{\fad(120,120)}像是某種精神興奮劑
 Dialogue: 0,0:00:11.20,0:00:13.90,Lyric,,0,0,0,,{\fad(120,120)}就算明天必須得早起
-Dialogue: 0,0:00:13.90,0:00:16.40,Lyric,,0,0,0,,{\fad(120,120)}我他媽的就是沒有辦法停
+Dialogue: 0,0:00:13.90,0:00:16.40,Lyric,,0,0,0,,{\fad(120,120)}我他Ｘ的就是沒有辦法停
 Dialogue: 0,0:00:19.50,0:00:22.20,Lyric,,0,0,0,,{\fad(120,120)}噢30秒的影片
 Dialogue: 0,0:00:22.20,0:00:25.00,Lyric,,0,0,0,,{\fad(120,120)}不會佔用你太多時間
-Dialogue: 0,0:00:25.00,0:00:29.90,Lyric,,0,0,0,,{\fad(120,120)}噢幹天又快亮了
+Dialogue: 0,0:00:25.00,0:00:29.90,Lyric,,0,0,0,,{\fad(120,120)}噢Ｘ天又快亮了
 Dialogue: 0,0:00:29.90,0:00:33.50,Lyric,,0,0,0,,{\fad(120,120)}怎麼不知不覺現在才發現
 Dialogue: 0,0:00:36.00,0:00:38.00,Lyric,,0,0,0,,{\fad(120,120)}再一則就好
 Dialogue: 0,0:00:38.10,0:00:39.60,Lyric,,0,0,0,,{\fad(120,120)}再一則就好
