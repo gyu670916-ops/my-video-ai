@@ -11,7 +11,7 @@ Style: Lyric,Noto Serif TC,46,&H00FFFFFF,&H00FFFFFF,&H00000000,&H80000000,-1,0,0
 [Events]
 Format: Layer, Start, End, Style, Name, MarginL, MarginR, MarginV, Effect, Text
 Dialogue: 0,0:00:00.00,0:00:03.50,Lyric,,0,0,0,,{\an3\pos(690,1050)\fs42\fad(120,120)}我看見人們\N慢性中毒的依賴我
-Dialogue: 0,0:00:03.60,0:00:08.60,Lyric,,0,0,0,,{\an3\pos(690,1050)\fs42\fad(120,120)}我看見黑白的邊緣\N和法律的漏洞
+Dialogue: 0,0:00:03.60,0:00:10.30,Lyric,,0,0,0,,{\an3\pos(690,1050)\fs42\fad(120,120)}我看見黑白的邊緣\N和法律的漏洞
 Dialogue: 0,0:00:10.40,0:00:13.40,Lyric,,0,0,0,,{\fad(120,120)}我是自由媒體
 Dialogue: 0,0:00:13.50,0:00:17.60,Lyric,,0,0,0,,{\fad(120,120)}我才是時代的力量
 Dialogue: 0,0:00:18.40,0:00:21.00,Lyric,,0,0,0,,{\fad(120,120)}我控制主流市場
