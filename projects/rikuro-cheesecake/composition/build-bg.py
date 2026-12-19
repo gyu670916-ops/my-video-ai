@@ -3,16 +3,17 @@ U="/root/.claude/uploads/75090549-ed13-59f1-8fed-5540da644512/"
 F={n:U+f for f in os.listdir(U) if f.endswith('.mov') for n in [f.split('-')[1][4:8]]}
 OUT=sys.argv[1]; W=os.path.dirname(OUT)+"/seg"; os.makedirs(W,exist_ok=True)
 # (clip, start, src_dur, speed, out_dur)
-segs=[("8794",1.5,None,1.0,4.56),
-("8786",0.0,None,1.0,5.24),
-("8788",0.0,1.685,0.5,3.37),("8789",0.0,None,0.5,1.25),
-("8794",0.0,1.5,0.4,3.74),
-("8790",0.0,1.885,0.65,None),("8791",0.0,None,0.65,None),  # fill to 4.84
-("FREEZE8787",0.3,None,None,6.84),
-("8795",0.0,2.5,0.6,4.14),
-("8792",0.3,None,1.0,1.95),
-("8794",6.5,None,1.0,3.73)]
-s5=4.84; a=1.885/0.65; segs[5]=("8790",0,1.885,0.65,round(a,3)); segs[6]=("8791",0,None,0.65,round(s5-a,3))
+# 35 秒版：每段長度以影格計（30fps），累加剛好等於各畫面的換場點
+f=lambda n: n/30
+segs=[("8794",1.5,None,1.0,f(122)),
+("8786",0.0,None,1.0,f(140)),
+("8788",0.0,1.685,0.6,f(84)),("8789",0.0,None,0.6,f(37)),
+("8794",0.0,1.5,0.45,f(99)),
+("8790",0.0,1.885,0.744,f(76)),("8791",0.0,None,0.744,f(51)),
+("FREEZE8787",0.3,None,None,f(191)),
+("8795",0.0,2.5,0.75,f(99)),
+("8792",0.3,None,1.0,f(57)),
+("8794",6.5,None,1.0,f(94))]
 total=sum(s[4] for s in segs); print("total",total)
 V="scale=1080:1920,setsar=1,fps=30,format=yuv420p"
 parts=[]
